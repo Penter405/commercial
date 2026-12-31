@@ -241,7 +241,10 @@ window.COMMERCIAL_CHAPTERS.push({
     // unit: orgs（只考商號與公司型態）
     { id: 'c1-p07', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '獨資', b: '1 人出資・無限清償責任' },
     { id: 'c1-p08', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '合夥', b: '2 人+・連帶無限責任' },
+    { id: 'c1-p08b', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '有限合夥', b: '普通無限＋有限合夥人' },
+    { id: 'c1-p08c', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '無限公司', b: '全體連帶無限・全體同意轉讓' },
     { id: 'c1-p09', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '有限公司', b: '出資額為限・過半同意轉讓' },
+    { id: 'c1-p09b', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '兩合公司', b: '無限責任＋有限責任兩類股東' },
     { id: 'c1-p10', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '股份有限公司', b: '1 股 1 權・可自由轉讓' },
     { id: 'c1-p11', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '閉鎖性股份有限公司', b: '股東 ≤ 50 人・不可公開發行' },
     // unit: juridical（只考法人二分）
@@ -250,11 +253,19 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c1-p14', topicId: 'orgs', unit: 'u1-juridical', unitName: '社團 vs 財團法人', a: '營利社團法人代表', b: '各類公司組織' },
     { id: 'c1-p15', topicId: 'orgs', unit: 'u1-juridical', unitName: '社團 vs 財團法人', a: '財團法人代表', b: '文教公益基金會' },
     // unit: traits（只考現代商業特質與數位科技）
+    { id: 'c1-p16a', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '分工專業化', b: '拆分流程各司其職提效率' },
+    { id: 'c1-p16b', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '生產標準化', b: '統一規格・品質穩定便量產' },
     { id: 'c1-p16', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '資本大眾化', b: '股票公開發行・兩權分離' },
+    { id: 'c1-p16c', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '經營國際化', b: '跨國採購設廠與全球行銷' },
     { id: 'c1-p17', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '業際整合化', b: '跨產業合作互補資源' },
+    { id: 'c1-p17b', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '管理人性化', b: '重視員工需求與彈性工時' },
     { id: 'c1-p18', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '商品客製化', b: '依個別喜好打造專屬品' },
+    { id: 'c1-p18b', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '經營多角化', b: '跨足多元事業以分散風險' },
     { id: 'c1-p19', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '大數據（Big Data）', b: '分析海量資料挖出商機' },
+    { id: 'c1-p19b', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '金融科技（FinTech）', b: '數位金融與行動支付創新' },
     { id: 'c1-p20', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '物聯網（IoT）', b: '裝置聯網・自動控管互動' },
+    { id: 'c1-p20b', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '工業 4.0', b: '機器間自動通訊智慧製造' },
+    { id: 'c1-p20c', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '共享經濟', b: '閒置資源分享給需求者換報酬' },
     // unit: csr（只考 CSR 四層責任）
     { id: 'c1-p21', topicId: 'csr', unit: 'u1-csr', unitName: 'CSR 四層責任', a: '經濟責任', b: '最基本生存・合理利潤' },
     { id: 'c1-p22', topicId: 'csr', unit: 'u1-csr', unitName: 'CSR 四層責任', a: '法律責任', b: '義務層・遵守法令規範' },
@@ -355,6 +366,22 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '不使用劣質原料欺客', bucket: '倫理責任' },
         { text: '捐款贊助偏鄉圖書館', bucket: '自由裁量責任' },
         { text: '員工假日投入淨灘志工', bucket: '自由裁量責任' }
+      ]
+    },
+    {
+      id: 'c1-s05',
+      topicId: 'traits',
+      unit: 'u1-traits',
+      unitName: '現代商業特質',
+      title: '商業現代特質 vs 科技創新歸隊',
+      buckets: ['經營管理特質', '數位科技創新'],
+      items: [
+        { text: '管理人性化（彈性工時）', bucket: '經營管理特質' },
+        { text: '資本大眾化（公開發行）', bucket: '經營管理特質' },
+        { text: '經營多角化（分散風險）', bucket: '經營管理特質' },
+        { text: '物聯網（IoT）', bucket: '數位科技創新' },
+        { text: '金融科技（FinTech）', bucket: '數位科技創新' },
+        { text: '工業 4.0（智慧製造）', bucket: '數位科技創新' }
       ]
     }
   ]

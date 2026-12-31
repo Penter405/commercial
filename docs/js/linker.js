@@ -516,6 +516,9 @@
       if (typeof config.onChecked === 'function') {
         config.onChecked({ rightCount: rightCount, total: items.length, wrongItems: wrongItems });
       }
+      if (typeof config.onRoundComplete === 'function') {
+        config.onRoundComplete(items.map(function (it) { return it.id; }));
+      }
     }
 
     function renderResultBanner(rightCount, results, wrongItems) {
@@ -982,6 +985,10 @@
       });
       var rightCount = results.filter(function (r) { return r.ok; }).length;
       var perfect = rightCount === leftItems.length;
+
+      if (typeof config.onRoundComplete === 'function') {
+        config.onRoundComplete();
+      }
 
       var rowsHtml = results.map(function (r) {
         return '<div class="result-row ' + (r.ok ? 'ok' : 'err') + '">' +

@@ -152,6 +152,9 @@
         if (checked || !allPlaced) return;
         checked = true;
         selectedId = null;
+        if (typeof config.onRoundComplete === 'function') {
+          config.onRoundComplete();
+        }
         draw();
       });
 
@@ -252,6 +255,9 @@
               matchedCount++;
               open = [];
               lock = false;
+              if (matchedCount === pairs.length && typeof config.onRoundComplete === 'function') {
+                config.onRoundComplete(pairs.map(function (p) { return p.id; }));
+              }
               draw();
             } else {
               c1.mismatch = c2.mismatch = true;
@@ -392,7 +398,11 @@
         nextBtn.addEventListener('click', function () {
           idx++;
           picked = null;
-          if (idx < pool.length) currentOpts = buildOptions(pool[idx]);
+          if (idx < pool.length) {
+            currentOpts = buildOptions(pool[idx]);
+          } else if (typeof config.onRoundComplete === 'function') {
+            config.onRoundComplete(pool.map(function (p) { return p.id; }));
+          }
           draw();
         });
       }

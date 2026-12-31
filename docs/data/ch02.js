@@ -205,11 +205,25 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c2-p02', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '預警性（前瞻性）', b: '提前察覺市場變化趨勢' },
     { id: 'c2-p03', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '資源整合者（角色）', b: '統籌資金、人力與技術' },
     { id: 'c2-p03b', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '決策者（仲裁者）', b: '拍板方向・化解歧見' },
-    // u2-startup（只考 SOHO 與網路開業）
+    // u2-startup（完整涵蓋 SOHO 四性質、四型態與網路開業）
+    { id: 'c2-p04a', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '創意型 SOHO', b: '圖文設計・影音與音樂創作' },
+    { id: 'c2-p04b', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '資訊型 SOHO', b: '軟體開發・網頁與網管維護' },
+    { id: 'c2-p04c', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '諮詢型 SOHO', b: '管理顧問・心理諮詢・代書' },
+    { id: 'c2-p04d', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '業務型 SOHO', b: '保險・房仲・商品銷售推廣' },
+    { id: 'c2-p04e', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '創業型 SOHO', b: '自行創業並聘雇少數員工' },
+    { id: 'c2-p04f', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '自雇型 SOHO', b: '未聘員工・身兼老闆與夥計' },
+    { id: 'c2-p04g', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '兼差型 SOHO', b: '有正職・下班時間另外接案' },
+    { id: 'c2-p04h', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '在職型 SOHO', b: '受僱公司・遠端連網在家工作' },
     { id: 'c2-p04', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '斜槓族（Slasher）', b: '同時具備多重專業身分' },
+    { id: 'c2-p04i', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '自由工作者（Freelancer）', b: '無固定雇主・彈性接案' },
+    { id: 'c2-p04j', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '宅經濟', b: '居家工作與居家消費衍生商機' },
     { id: 'c2-p05', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '業配', b: '廠商付費的業務配合置入' },
     { id: 'c2-p06', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '抖內（Donate）', b: '觀眾自願打賞贊助創作者' },
-    { id: 'c2-p07', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: 'Podcaster', b: '網路聲音節目創作者' },
+    { id: 'c2-p06b', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: 'KOL（意見領袖）', b: '網路上具影響力的指標人物' },
+    { id: 'c2-p07', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: 'Podcaster（播客）', b: '網路聲音廣播節目創作者' },
+    { id: 'c2-p07b', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '架設電商平台收入', b: '成交手續費・廣告・管理費' },
+    { id: 'c2-p07c', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '入口網站收入來源', b: '以刊登廠商廣告費為主' },
+    { id: 'c2-p07d', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '拍賣賣家收入來源', b: '以銷售商品的銷貨收入為主' },
     // u2-risks（只考創業風險）
     { id: 'c2-p08', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '市場風險（外部）', b: '景氣變差・競爭者湧入' },
     { id: 'c2-p09', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '法律風險（外部）', b: '政策法規突然修改' },
@@ -307,6 +321,38 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '誠實對外召開說明會', bucket: '爆發處置期（發生時）' },
         { text: '檢討成因修訂內部制度', bucket: '善後期（發生後）' },
         { text: '公開改善報告重建信譽', bucket: '善後期（發生後）' }
+      ]
+    },
+    {
+      id: 'c2-s05',
+      topicId: 'startup-modes',
+      unit: 'u2-startup',
+      unitName: 'SOHO 與網路開業',
+      title: 'SOHO 工作性質四大分類歸隊',
+      buckets: ['創意型', '資訊型', '諮詢型', '業務型'],
+      items: [
+        { text: '插畫與影音剪輯接案', bucket: '創意型' },
+        { text: '品牌視覺與音樂創作', bucket: '創意型' },
+        { text: 'App 開發與網頁設計', bucket: '資訊型' },
+        { text: '電腦維修與網管維護', bucket: '資訊型' },
+        { text: '心理諮商與企業顧問', bucket: '諮詢型' },
+        { text: '保險與房仲業務推廣', bucket: '業務型' }
+      ]
+    },
+    {
+      id: 'c2-s06',
+      topicId: 'startup-modes',
+      unit: 'u2-startup',
+      unitName: 'SOHO 與網路開業',
+      title: 'SOHO 工作型態（自主程度）歸隊',
+      buckets: ['創業型（有聘人）', '自雇型（一人老闆）', '兼差型（下班接案）', '在職型（遠端受僱）'],
+      items: [
+        { text: '開事務所並聘 3 位助理', bucket: '創業型（有聘人）' },
+        { text: '獨立接案無雇用員工', bucket: '自雇型（一人老闆）' },
+        { text: '白天上班晚上剪片賺外快', bucket: '兼差型（下班接案）' },
+        { text: '正職員工線上打卡在家辦公', bucket: '在職型（遠端受僱）' },
+        { text: '一人工作室自負盈虧', bucket: '自雇型（一人老闆）' },
+        { text: '小團隊創辦工作室聘 2 人', bucket: '創業型（有聘人）' }
       ]
     }
   ]

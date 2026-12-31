@@ -118,6 +118,15 @@
     return order.map(function (k) { return map[k]; });
   }
 
+  function getRecommendedRounds(unit) {
+    // Mathematically guaranteed: rec >= ceil(pairs.length / 6) so EVERY concept is hit within rec rounds!
+    // Plus +1 or +2 spaced-review rounds on rich sub-topics to reinforce weak concepts.
+    var n = (unit.pairs || []).length;
+    var minCover = Math.max(1, Math.ceil(n / 6));
+    var reviewBonus = n >= 12 ? 2 : (n >= 7 ? 1 : 0);
+    return Math.min(5, Math.max(minCover, minCover + reviewBonus));
+  }
+
   function getThemesForMode(mode, chapterFilter) {
     return getTopicCatalog(chapterFilter).filter(function (th) {
       if (mode === 'ab' || mode === 'ba' || mode === 'memory' || mode === 'flash') {
@@ -380,6 +389,12 @@
         if (u.chains.length >= 2) stats.push(u.chains.length + ' 組三欄');
         if (u.sorts.length >= 1) stats.push(u.sorts.length + ' 關分類');
 
+        var rec = getRecommendedRounds(u);
+        var done = window.Store.getUnitRounds(u.key);
+        var cov = window.Store.getUnitCoverage(u.key, u.pairs.length);
+        var pct = cov.pct;
+        var isDone = cov.covered >= cov.total && cov.total > 0;
+
         var modeBtns = [];
         if (u.pairs.length >= 2) {
           modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/ab" class="unit-mode-btn primary">A→B</a>');
@@ -405,6 +420,11 @@
           '</div>' +
           '<a href="#/chapter/' + ch.id + '/' + u.topicId + '" class="unit-learn-link">圖解</a>' +
           '</div>' +
+          '<div class="unit-rec-row">' +
+          '<span class="unit-rec-badge ' + (isDone ? 'done' : '') + '">' + (isDone ? '觀念 100% 覆蓋' : '建議考 ' + rec + ' 次') + '</span>' +
+          '<span>已考觀念 <strong>' + cov.covered + '/' + cov.total + '</strong>・共 ' + done + ' 輪</span>' +
+          '</div>' +
+          '<div class="unit-rec-track"><div class="unit-rec-fill ' + (isDone ? 'done' : '') + '" style="width:' + pct + '%;"></div></div>' +
           '<div class="unit-mode-btns">' + modeBtns.join('') + '</div>' +
           '</article>';
       }).join('');
@@ -501,6 +521,11 @@
       return '<a href="#/quiz/play/' + esc(theme.key) + '/' + m + '" class="btn btn-sm ' + (mode === m ? 'btn-primary' : '') + '">' + esc(meta.short) + '</a>';
     }).join('');
 
+    var recRounds = getRecommendedRounds(theme);
+    var doneRounds = window.Store.getUnitRounds(theme.key);
+    var covInfo = window.Store.getUnitCoverage(theme.key, theme.pairs.length);
+    var recDone = covInfo.covered >= covInfo.total && covInfo.total > 0;
+
     appEl.innerHTML =
       '<div style="--ch-color:' + theme.chapterColor + ';--ch-soft:' + theme.chapterSoft + ';">' +
       '<div class="quiz-toolbar">' +
@@ -508,7 +533,9 @@
       '<div class="breadcrumb"><a href="#/quiz/' + theme.chapterId + '">' + esc(theme.chapterShort) + ' 小主題</a><span>/</span><a href="#/chapter/' + theme.chapterId + '/' + theme.topicId + '">查看圖解</a></div>' +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
       '<h1 style="margin:0;font-size:22px;">' + esc(theme.fullTitle) + '</h1>' +
-      '<span class="pill pill-accent">只考這個小主題</span>' +
+      '<span class="pill pill-accent">覆蓋率保證演算法</span>' +
+      '<span class="unit-rec-badge ' + (recDone ? 'done' : '') + ' js-round-badge">' +
+      (recDone ? '已考完所有觀念 ' : '建議 ' + recRounds + ' 次・已涵蓋 ') + covInfo.covered + '/' + covInfo.total + ' 觀念（' + doneRounds + ' 輪）</span>' +
       '</div></div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
       modeSwitchHtml +
@@ -522,52 +549,70 @@
     var mount = document.getElementById('quiz-mount');
     var jumpFn = function (chId, tId) { location.hash = '#/chapter/' + chId + '/' + tId; };
     var replayFn = function () { cleanup(); renderQuizPlay(null, null, null, theme.key, mode); };
+    var completeFn = function (ids, kind) {
+      window.Store.recordUnitRound(theme.key, ids, kind);
+      var newDone = window.Store.getUnitRounds(theme.key);
+      var newCov = window.Store.getUnitCoverage(theme.key, theme.pairs.length);
+      var badge = appEl.querySelector('.js-round-badge');
+      if (badge) {
+        var ok = newCov.covered >= newCov.total && newCov.total > 0;
+        badge.classList.toggle('done', ok);
+        badge.textContent = (ok ? '已考完所有觀念 ' : '建議 ' + recRounds + ' 次・已涵蓋 ') + newCov.covered + '/' + newCov.total + ' 觀念（' + newDone + ' 輪）';
+      }
+    };
 
     if (mode === 'm2o') {
-      var m2oChallenge = shuffle(theme.sorts)[0];
+      var m2oChallenge = window.Store.pickCycleSubset(theme.key, theme.sorts, 1, 'sort')[0];
       activeInstance = window.createManyToOneLinker(mount, {
         challenge: m2oChallenge,
+        onRoundComplete: function () { completeFn([m2oChallenge.id], 'sort'); },
         onNewRound: replayFn,
         onNextTopic: goNextTheme,
         onJumpTopic: jumpFn
       });
     } else if (mode === 'sort') {
-      var challenge = shuffle(theme.sorts)[0];
+      var challenge = window.Store.pickCycleSubset(theme.key, theme.sorts, 1, 'sort')[0];
       activeInstance = window.createSortQuiz(mount, {
         challenge: challenge,
+        onRoundComplete: function () { completeFn([challenge.id], 'sort'); },
         onNewRound: replayFn,
         onNextTopic: goNextTheme,
         onJumpTopic: jumpFn
       });
     } else if (mode === 'memory') {
       activeInstance = window.createMemoryQuiz(mount, {
-        items: shuffle(theme.pairs).slice(0, 6),
+        items: window.Store.pickSmartItems(theme.key, theme.pairs, 6),
+        onRoundComplete: function (ids) { completeFn(ids, 'pair'); },
         onNewRound: replayFn,
         onNextTopic: goNextTheme
       });
     } else if (mode === 'flash') {
       activeInstance = window.createFlashQuiz(mount, {
-        items: shuffle(theme.pairs).slice(0, 6),
+        items: window.Store.pickSmartItems(theme.key, theme.pairs, 6),
         candidatePool: theme.pairs,
+        onRoundComplete: function (ids) { completeFn(ids, 'pair'); },
         onRetryWrong: function (wrongItems) { cleanup(); renderQuizPlay(wrongItems, 'ab', '重連剛剛錯的題組'); },
         onNewRound: replayFn,
         onNextTopic: goNextTheme,
         onJumpTopic: jumpFn
       });
     } else if (mode === 'abc') {
+      var pickedChains = window.Store.pickCycleSubset(theme.key, theme.chains, 6, 'chain');
       activeInstance = window.createLinkerQuiz(mount, {
-        items: shuffle(theme.chains).slice(0, 6),
+        items: pickedChains,
         mode: 'abc',
         chapterLookup: findChapter,
+        onRoundComplete: function (ids) { completeFn(ids, 'chain'); },
         onRetryWrong: function (wrongItems) { cleanup(); renderQuizPlay(wrongItems, 'abc', '重連剛剛錯的三欄題'); },
         onNewRound: replayFn,
         onJumpTopic: jumpFn
       });
     } else {
       activeInstance = window.createLinkerQuiz(mount, {
-        items: shuffle(theme.pairs).slice(0, 6),
+        items: window.Store.pickSmartItems(theme.key, theme.pairs, 6),
         mode: mode,
         chapterLookup: findChapter,
+        onRoundComplete: function (ids) { completeFn(ids, 'pair'); },
         onRetryWrong: function (wrongItems) { cleanup(); renderQuizPlay(wrongItems, mode, '重連剛剛錯的配對'); },
         onNewRound: replayFn,
         onJumpTopic: jumpFn

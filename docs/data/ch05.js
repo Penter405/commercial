@@ -224,7 +224,7 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c5-p07', topicId: '3s', unit: 'u5-3s', unitName: '連鎖 3S 原則', a: '專業化（Specialization）', b: '總部與門市分工・各司其職' },
     { id: 'c5-p08', topicId: '3s', unit: 'u5-3s', unitName: '連鎖 3S 原則', a: '標準化（Standardization）', b: 'CIS 統一形象・中央廚房品質' },
     { id: 'c5-p08b', topicId: '3s', unit: 'u5-3s', unitName: '連鎖 3S 原則', a: '企業識別系統（CIS）', b: '統一招牌裝潢制服（標準化）' },
-    // u5-alliance（只考異業結盟七大型態）
+    // u5-alliance（只考異業結盟七大型態與核心特性）
     { id: 'c5-p09', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '生產製造型結盟', b: '聯合採購・合資設廠壓低成本' },
     { id: 'c5-p10', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '技術研發型結盟', b: '專利共享・共同開發新技術' },
     { id: 'c5-p11', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '行銷及售後服務型結盟', b: '跨品牌聯名・互導優惠促銷' },
@@ -232,6 +232,10 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c5-p13', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '財務型結盟', b: '資金挹注・協助融資擴張' },
     { id: 'c5-p14', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '資訊型結盟', b: '交換顧客情報（須守個資法）' },
     { id: 'c5-p15', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '通路型（流通型）結盟', b: '結合外送或專業物流配送' },
+    { id: 'c5-p15b', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '綜效（Synergy）', b: '合作整體價值 1＋1＞2' },
+    { id: 'c5-p15c', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '結盟契約時效性', b: '合約到期合作關係即結束' },
+    { id: 'c5-p15d', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '結盟資源互補性', b: '以對方優勢補強己方不足' },
+    { id: 'c5-p15e', topicId: 'alliance', unit: 'u5-alliance', unitName: '異業結盟七型態', a: '組織文化一致', b: '減少認知差異・結盟易成功' },
     // u5-micro（只考微型企業籌設）
     { id: 'c5-p16', topicId: 'micro', unit: 'u5-micro', unitName: '微型企業籌設', a: '微型企業規模定義', b: '員工（不含負責人）未滿 5 人' },
     { id: 'c5-p17', topicId: 'micro', unit: 'u5-micro', unitName: '微型企業籌設', a: '創業評估階段', b: '創業性向測驗・確認抗壓性' },

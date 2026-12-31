@@ -252,7 +252,11 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c4-p04', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '超級市場', b: '生鮮蔬果為主・社區採買' },
     { id: 'c4-p05', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '量販店', b: '數萬種大包裝・單價較低' },
     { id: 'c4-p06', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '百貨公司', b: '流行精緻・同類同樓層' },
+    { id: 'c4-p06a', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '購物中心', b: '零售＋餐飲＋娛樂一站體驗' },
     { id: 'c4-p06b', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '專賣店', b: '單一類別或特定品牌深度' },
+    { id: 'c4-p06c', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '同商品單價最高通路', b: '便利商店（賣時間地點便利）' },
+    { id: 'c4-p06d', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '同商品單價最低通路', b: '量販店（大包裝大量採購）' },
+    { id: 'c4-p06e', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '收費式會員制量販代表', b: '好市多（Costco）' },
     // u4-mlm（只考合法傳銷 vs 老鼠會）
     { id: 'c4-p07', topicId: 'mlm-vs-pyramid', unit: 'u4-mlm', unitName: '傳銷 vs 老鼠會', a: '合法多層次傳銷（報備）', b: '有向公平會合法報備' },
     { id: 'c4-p07b', topicId: 'mlm-vs-pyramid', unit: 'u4-mlm', unitName: '傳銷 vs 老鼠會', a: '合法多層次傳銷（收入）', b: '零售獎金與組織銷售佣金' },
@@ -271,8 +275,12 @@ window.COMMERCIAL_CHAPTERS.push({
     // u4-wholesaler（只考盤商代理經銷）
     { id: 'c4-p15', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '代理商', b: '無商品所有權・賺取佣金' },
     { id: 'c4-p16', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '經銷商', b: '買斷取得所有權・賺價差' },
+    { id: 'c4-p16b', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '銷售代理商', b: '代售商品・對價格有影響力' },
     { id: 'c4-p17', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '製造代理商', b: '代售 2 家+ 互補商品' },
-    { id: 'c4-p18', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '大盤商', b: '向製造商進貨（一次批發）' }
+    { id: 'c4-p17b', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '採購代理商', b: '受託收貨驗貨與倉儲採購' },
+    { id: 'c4-p17c', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '廣告代理商', b: '代為規劃設計與執行廣告' },
+    { id: 'c4-p18', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '大盤商', b: '向製造商進貨（一次批發）' },
+    { id: 'c4-p18b', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '中盤商', b: '向大盤商進貨（二次批發）' }
   ],
 
   chains: [

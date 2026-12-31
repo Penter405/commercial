@@ -9,7 +9,12 @@
     return {
       readTopics: {},     // { "ch01:topicId": true }
       pairStats: {},      // { "pairId": { right: n, wrong: n, streak: n } }
-      mistakes: {}        // { "pairId": { chapterId, topicId, isChain, item, wrongCount, lastAt } }
+      mistakes: {},       // { "pairId": { chapterId, topicId, isChain, item, wrongCount, lastAt } }
+      unitRounds: {},     // { "u2-startup": completedRoundsCount }
+      seenIds: {},        // { "u2-startup": [...] } cycle bag for non-repeating pair sampling
+      coveredIds: {},     // { "u2-startup": [...] } permanent union of tested concept IDs (never wiped on wrap)
+      seenSorts: {},      // { "u2-startup": [...] } cycle bag for sort/m2o challenges
+      seenChains: {}      // { "u2-startup": [...] } cycle bag for A->B->C chains
     };
   }
 
@@ -21,7 +26,12 @@
       return {
         readTopics: parsed.readTopics || {},
         pairStats: parsed.pairStats || {},
-        mistakes: parsed.mistakes || {}
+        mistakes: parsed.mistakes || {},
+        unitRounds: parsed.unitRounds || {},
+        seenIds: parsed.seenIds || {},
+        coveredIds: parsed.coveredIds || parsed.seenIds || {},
+        seenSorts: parsed.seenSorts || {},
+        seenChains: parsed.seenChains || {}
       };
     } catch (e) {
       return defaultState();
@@ -152,6 +162,118 @@
       state.mistakes = {};
       save(state);
       notify();
+    },
+
+    getUnitRounds: function (unitKey) {
+      return state.unitRounds[unitKey] || 0;
+    },
+
+    recordUnitRound: function (unitKey, itemIds, kind) {
+      if (!unitKey) return;
+      state.unitRounds[unitKey] = (state.unitRounds[unitKey] || 0) + 1;
+
+      function mergeUnique(mapObj, key, ids) {
+        var existing = mapObj[key] || [];
+        var seen = {};
+        existing.forEach(function (id) { seen[id] = true; });
+        ids.forEach(function (id) { seen[id] = true; });
+        mapObj[key] = Object.keys(seen);
+      }
+
+      if (itemIds && itemIds.length) {
+        if (kind === 'sort') {
+          mergeUnique(state.seenSorts, unitKey, itemIds);
+        } else if (kind === 'chain') {
+          mergeUnique(state.seenChains, unitKey, itemIds);
+        } else {
+          // Pair modes (ab, ba, memory, flash) update BOTH cycle bag & permanent coverage
+          mergeUnique(state.seenIds, unitKey, itemIds);
+          mergeUnique(state.coveredIds, unitKey, itemIds);
+        }
+      }
+      save(state);
+      notify();
+    },
+
+    getUnitCoverage: function (unitKey, totalPairs) {
+      if (!totalPairs) return { covered: 0, total: 0, pct: 0 };
+      var list = state.coveredIds[unitKey] || [];
+      var covered = Math.min(totalPairs, list.length);
+      return { covered: covered, total: totalPairs, pct: Math.round((covered / totalPairs) * 100) };
+    },
+
+    // Smart cycle sampler for pair modes:
+    // 1. Always picks UNSEEN items first (guaranteeing 100% coverage in ceil(N / count) rounds).
+    // 2. Once full coverage cycle finishes, resets cycle bag & prioritizes WEAK items (wrong > 0 / low streak).
+    pickSmartItems: function (unitKey, pool, count) {
+      function shuf(arr) {
+        var out = arr.slice();
+        for (var i = out.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = out[i]; out[i] = out[j]; out[j] = t;
+        }
+        return out;
+      }
+      function weaknessRank(it) {
+        var st = state.pairStats[it.id];
+        if (!st) return 2;
+        if (state.mistakes[it.id]) return 0; // Active mistake -> highest priority
+        if (st.wrong > st.right) return 1;
+        if (st.streak === 0) return 1;
+        return 2;
+      }
+      if (!pool || !pool.length) return [];
+      var targetCount = Math.min(count, pool.length);
+      var seenList = state.seenIds[unitKey] || [];
+      var seenMap = {};
+      seenList.forEach(function (id) { seenMap[id] = true; });
+
+      var unseen = shuf(pool.filter(function (it) { return !seenMap[it.id]; }));
+      if (unseen.length >= targetCount) {
+        return unseen.slice(0, targetCount);
+      }
+      if (unseen.length === 0) {
+        // Full cycle complete: reset cycle bag (keep coveredIds!) and prioritize weak items first
+        state.seenIds[unitKey] = [];
+        save(state);
+        return shuf(pool).sort(function (a, b) {
+          return weaknessRank(a) - weaknessRank(b);
+        }).slice(0, targetCount);
+      }
+      // Partial tail of cycle: take ALL remaining unseen items first, pad with weakest seen items
+      var rest = shuf(pool.filter(function (it) { return seenMap[it.id]; })).sort(function (a, b) {
+        return weaknessRank(a) - weaknessRank(b);
+      });
+      return unseen.concat(rest.slice(0, targetCount - unseen.length));
+    },
+
+    // Non-repeating cycle picker for sort / m2o challenges and A->B->C chains
+    pickCycleSubset: function (unitKey, pool, count, kind) {
+      function shuf(arr) {
+        var out = arr.slice();
+        for (var i = out.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = out[i]; out[i] = out[j]; out[j] = t;
+        }
+        return out;
+      }
+      if (!pool || !pool.length) return [];
+      var mapObj = kind === 'sort' ? state.seenSorts : state.seenChains;
+      var seenMap = {};
+      (mapObj[unitKey] || []).forEach(function (id) { seenMap[id] = true; });
+
+      var unseen = shuf(pool.filter(function (it) { return !seenMap[it.id]; }));
+      var targetCount = Math.min(count, pool.length);
+      if (unseen.length >= targetCount) {
+        return unseen.slice(0, targetCount);
+      }
+      if (unseen.length === 0) {
+        mapObj[unitKey] = [];
+        save(state);
+        return shuf(pool).slice(0, targetCount);
+      }
+      var rest = shuf(pool.filter(function (it) { return seenMap[it.id]; }));
+      return unseen.concat(rest.slice(0, targetCount - unseen.length));
     },
 
     resetAll: function () {
