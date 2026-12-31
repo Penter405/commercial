@@ -8,6 +8,7 @@
   var appEl = document.getElementById('app');
   var mistakeBadge = document.getElementById('mistake-badge');
   var themeToggle = document.getElementById('theme-toggle');
+  var deviceToggle = document.getElementById('device-mode-toggle');
   var activeInstance = null;
 
   var chapters = window.COMMERCIAL_CHAPTERS || [];
@@ -118,11 +119,25 @@
     return order.map(function (k) { return map[k]; });
   }
 
+  function updateDeviceButton() {
+    if (!deviceToggle) return;
+    var isDesktop = window.Store.getDeviceMode() === 'desktop';
+    deviceToggle.classList.toggle('is-desktop', isDesktop);
+    var lbl = deviceToggle.querySelector('.js-device-label');
+    if (lbl) lbl.textContent = isDesktop ? '💻 電腦模式' : '📱 手機模式';
+    deviceToggle.title = isDesktop
+      ? '目前：電腦模式（一局一次載入該小主題全部觀念，點此切換手機模式）'
+      : '目前：手機模式（每局 6 組精簡版，點此切換電腦完整模式）';
+  }
+
   function getRecommendedRounds(unit) {
-    // Mathematically guaranteed: rec >= ceil(pairs.length / 6) so EVERY concept is hit within rec rounds!
-    // Plus +1 or +2 spaced-review rounds on rich sub-topics to reinforce weak concepts.
     var n = (unit.pairs || []).length;
-    var minCover = Math.max(1, Math.ceil(n / 6));
+    var perRound = window.Store.getRoundLimit(n);
+    var minCover = Math.max(1, Math.ceil(n / perRound));
+    if (window.Store.getDeviceMode() === 'desktop') {
+      // In desktop mode, 1 full board covers ALL pairs; suggest 1 round (or 2 for very large pools > 10)
+      return n > 10 ? 2 : 1;
+    }
     var reviewBonus = n >= 12 ? 2 : (n >= 7 ? 1 : 0);
     return Math.min(5, Math.max(minCover, minCover + reviewBonus));
   }
@@ -521,6 +536,8 @@
       return '<a href="#/quiz/play/' + esc(theme.key) + '/' + m + '" class="btn btn-sm ' + (mode === m ? 'btn-primary' : '') + '">' + esc(meta.short) + '</a>';
     }).join('');
 
+    var isDesktop = window.Store.getDeviceMode() === 'desktop';
+    var roundLimit = window.Store.getRoundLimit(theme.pairs.length);
     var recRounds = getRecommendedRounds(theme);
     var doneRounds = window.Store.getUnitRounds(theme.key);
     var covInfo = window.Store.getUnitCoverage(theme.key, theme.pairs.length);
@@ -533,7 +550,7 @@
       '<div class="breadcrumb"><a href="#/quiz/' + theme.chapterId + '">' + esc(theme.chapterShort) + ' 小主題</a><span>/</span><a href="#/chapter/' + theme.chapterId + '/' + theme.topicId + '">查看圖解</a></div>' +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
       '<h1 style="margin:0;font-size:22px;">' + esc(theme.fullTitle) + '</h1>' +
-      '<span class="pill pill-accent">覆蓋率保證演算法</span>' +
+      '<span class="pill pill-accent">' + (isDesktop ? '💻 電腦全題版（一次考完 ' + theme.pairs.length + ' 組）' : '📱 手機精簡版（每局最多 6 組）') + '</span>' +
       '<span class="unit-rec-badge ' + (recDone ? 'done' : '') + ' js-round-badge">' +
       (recDone ? '已考完所有觀念 ' : '建議 ' + recRounds + ' 次・已涵蓋 ') + covInfo.covered + '/' + covInfo.total + ' 觀念（' + doneRounds + ' 輪）</span>' +
       '</div></div>' +
@@ -580,15 +597,17 @@
         onJumpTopic: jumpFn
       });
     } else if (mode === 'memory') {
+      var memCap = isDesktop ? 8 : 6;
       activeInstance = window.createMemoryQuiz(mount, {
-        items: window.Store.pickSmartItems(theme.key, theme.pairs, 6),
+        maxPairs: memCap,
+        items: window.Store.pickSmartItems(theme.key, theme.pairs, memCap),
         onRoundComplete: function (ids) { completeFn(ids, 'pair'); },
         onNewRound: replayFn,
         onNextTopic: goNextTheme
       });
     } else if (mode === 'flash') {
       activeInstance = window.createFlashQuiz(mount, {
-        items: window.Store.pickSmartItems(theme.key, theme.pairs, 6),
+        items: window.Store.pickSmartItems(theme.key, theme.pairs, roundLimit),
         candidatePool: theme.pairs,
         onRoundComplete: function (ids) { completeFn(ids, 'pair'); },
         onRetryWrong: function (wrongItems) { cleanup(); renderQuizPlay(wrongItems, 'ab', '重連剛剛錯的題組'); },
@@ -597,7 +616,8 @@
         onJumpTopic: jumpFn
       });
     } else if (mode === 'abc') {
-      var pickedChains = window.Store.pickCycleSubset(theme.key, theme.chains, 6, 'chain');
+      var chainLimit = window.Store.getRoundLimit(theme.chains.length);
+      var pickedChains = window.Store.pickCycleSubset(theme.key, theme.chains, chainLimit, 'chain');
       activeInstance = window.createLinkerQuiz(mount, {
         items: pickedChains,
         mode: 'abc',
@@ -609,7 +629,7 @@
       });
     } else {
       activeInstance = window.createLinkerQuiz(mount, {
-        items: window.Store.pickSmartItems(theme.key, theme.pairs, 6),
+        items: window.Store.pickSmartItems(theme.key, theme.pairs, roundLimit),
         mode: mode,
         chapterLookup: findChapter,
         onRoundComplete: function (ids) { completeFn(ids, 'pair'); },
@@ -700,8 +720,16 @@
   }
 
   themeToggle.addEventListener('click', function () { window.Store.toggleTheme(); });
+  if (deviceToggle) {
+    deviceToggle.addEventListener('click', function () {
+      window.Store.toggleDeviceMode();
+      updateDeviceButton();
+      route();
+    });
+  }
   window.Store.subscribe(updateMistakeBadge);
   window.addEventListener('hashchange', route);
+  updateDeviceButton();
   updateMistakeBadge();
   route();
 })();

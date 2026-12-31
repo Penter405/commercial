@@ -2974,3 +2974,58 @@ a:focus-visible,
 .unit-rec-fill.done {
   background: var(--success);
 }
+
+/* ---------- Computer Mode Toggle & Dense Full-Board ---------- */
+.mode-pill-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.mode-pill-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.mode-pill-btn.is-desktop {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.linker-board.is-dense .link-item {
+  min-height: 44px;
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.linker-board.is-dense .linker-col {
+  gap: 7px;
+}
+
+.linker-board.cols-2.is-dense {
+  grid-template-columns: minmax(0, 1fr) 116px minmax(0, 1fr);
+}
+
+.linker-board.cols-3.is-dense {
+  grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 72px minmax(0, 1fr);
+}
+
+@media (max-width: 680px) {
+  .mode-pill-btn {
+    padding: 0 8px;
+    font-size: 11.5px;
+    height: 34px;
+  }
+}

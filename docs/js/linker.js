@@ -619,7 +619,7 @@
         '<span class="pill">已連 <strong class="js-link-count">0 / ' + totalRequiredLinks() + '</strong></span>' +
         '</div>' +
         '<div class="linker-board-wrap">' +
-        '<div class="linker-board cols-' + numCols + '">' +
+        '<div class="linker-board cols-' + numCols + (items.length >= 8 ? ' is-dense' : '') + '">' +
         '<svg class="linker-svg" aria-hidden="true"></svg>' +
         gridParts.join('') +
         '</div>' +
@@ -1048,7 +1048,7 @@
       '<span class="pill">已連 <strong class="js-link-count">0 / ' + leftItems.length + '</strong></span>' +
       '</div>' +
       '<div class="linker-board-wrap">' +
-      '<div class="linker-board cols-m2o">' +
+      '<div class="linker-board cols-m2o' + (leftItems.length >= 8 ? ' is-dense' : '') + '">' +
       '<svg class="linker-svg" aria-hidden="true"></svg>' +
       '<div class="linker-col"><div class="linker-col-head">項目／實例（' + leftItems.length + '）</div>' + leftHtml + '</div>' +
       '<div class="linker-gutter" aria-hidden="true"></div>' +

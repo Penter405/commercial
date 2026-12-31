@@ -188,7 +188,8 @@
      2. Memory Flip Card Matching (記憶翻牌配對)
      ========================================================================== */
   window.createMemoryQuiz = function (container, config) {
-    var pairs = (config.items || []).slice(0, 6);
+    var maxPairs = config.maxPairs || 6;
+    var pairs = (config.items || []).slice(0, maxPairs);
     var cards = [];
     pairs.forEach(function (p) {
       cards.push({ uid: p.id + '-a', pairId: p.id, side: 'A 概念', text: p.a, flipped: false, matched: false, mismatch: false });

@@ -3,6 +3,7 @@
    ============================================================================ */
 (function () {
   var THEME_KEY = 'commercial_theme_v1';
+  var DEVICE_KEY = 'commercial_device_v1';
   var DATA_KEY = 'commercial_progress_v1';
 
   function defaultState() {
@@ -63,6 +64,26 @@
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       return next;
+    },
+
+    getDeviceMode: function () {
+      try {
+        var saved = localStorage.getItem(DEVICE_KEY);
+        if (saved === 'desktop' || saved === 'mobile') return saved;
+      } catch (e) {}
+      return window.innerWidth >= 960 ? 'desktop' : 'mobile';
+    },
+
+    toggleDeviceMode: function () {
+      var next = this.getDeviceMode() === 'desktop' ? 'mobile' : 'desktop';
+      try { localStorage.setItem(DEVICE_KEY, next); } catch (e) {}
+      notify();
+      return next;
+    },
+
+    getRoundLimit: function (poolSize) {
+      // Desktop mode: full sub-topic in 1 board! Mobile mode: bite-sized 6 items per round.
+      return this.getDeviceMode() === 'desktop' ? Math.max(poolSize || 6, 1) : 6;
     },
 
     subscribe: function (fn) {
