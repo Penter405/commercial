@@ -65,7 +65,7 @@ window.COMMERCIAL_CHAPTERS.push({
       shortTitle: '創業風險',
       title: '創業風險內外雙環圖',
       subtitle: '超高頻重點！用同心雙環一眼區分「無法直控的外部環境」與「可改善的內部因素」。',
-      mnemonic: '外環「市法災」（市場・法律・災害）／內環「經資合」（經營・資金・合夥）',
+      mnemonic: '外部不可控（市場・法律・災害）／內部可管理改善（經營・資金・合夥）',
       hot: true,
       diagram: {
         type: 'rings',
@@ -265,14 +265,14 @@ window.COMMERCIAL_CHAPTERS.push({
       unit: 'u2-risks',
       unitName: '創業風險（外/內）',
       title: '創業風險：外部 vs 內部',
-      buckets: ['外部風險（市法災）', '內部風險（經資合）'],
+      buckets: ['外部風險（外在環境）', '內部風險（自身管理）'],
       items: [
-        { text: '同業瘋狂展店導致飽和', bucket: '外部風險（市法災）' },
-        { text: '環保法規突然大幅修改', bucket: '外部風險（市法災）' },
-        { text: '強震與颱風造成停業', bucket: '外部風險（市法災）' },
-        { text: '現金周轉不足付貨款', bucket: '內部風險（經資合）' },
-        { text: '合夥人理念歧異拆夥', bucket: '內部風險（經資合）' },
-        { text: '管理不善致員工集體離職', bucket: '內部風險（經資合）' }
+        { text: '同業瘋狂展店導致飽和', bucket: '外部風險（外在環境）' },
+        { text: '環保法規突然大幅修改', bucket: '外部風險（外在環境）' },
+        { text: '強震與颱風造成停業', bucket: '外部風險（外在環境）' },
+        { text: '現金周轉不足付貨款', bucket: '內部風險（自身管理）' },
+        { text: '合夥人理念歧異拆夥', bucket: '內部風險（自身管理）' },
+        { text: '管理不善致員工集體離職', bucket: '內部風險（自身管理）' }
       ]
     },
     {

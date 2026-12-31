@@ -19,7 +19,7 @@ window.COMMERCIAL_CHAPTERS.push({
       shortTitle: '意義・條件・要素',
       title: '商業的意義、四項成立條件與五大要素',
       subtitle: '全部攤開一目了然！先看狹義 vs 廣義，再看「成立 ✓ vs 不成立 ✕」對照。',
-      mnemonic: '四條件口訣：營（營利）・交（交易）・願（自願）・法（合法）',
+      mnemonic: '關鍵檢查：營利目的 ＋ 對價交換 ＋ 雙方合意 ＋ 合法合規',
       hot: true,
       diagram: {
         type: 'sheet',
@@ -46,10 +46,10 @@ window.COMMERCIAL_CHAPTERS.push({
                 { id: 'no', label: '不成立案例 ✕' }
               ],
               rows: [
-                { label: '1. 以營利為目的', values: { desc: '追求合理利潤', ok: { text: '✓ 超商售鮮奶獲利', tone: 'green' }, no: { text: '✕ 義賣所得全數捐出', tone: 'red' } } },
+                { label: '1. 以營利為目的', values: { desc: '追求合理利潤', ok: { text: '✓ 咖啡廳賣飲品賺利潤', tone: 'green' }, no: { text: '✕ 慈善募款餐會全數捐出', tone: 'red' } } },
                 { label: '2. 發生交易行為', values: { desc: '有償交換／移轉所有權', ok: { text: '✓ 付費購買吉他', tone: 'green' }, no: { text: '✕ 免費贈送親友禮物', tone: 'red' } } },
                 { label: '3. 出於雙方自願', values: { desc: '買賣雙方合意', ok: { text: '✓ 雙方議價成交', tone: 'green' }, no: { text: '✕ 脅迫對方低價讓售', tone: 'red' } } },
-                { label: '4. 符合法律規範', values: { desc: '必須合法合規', ok: { text: '✓ 合法彩券行售券', tone: 'green' }, no: { text: '✕ 地下簽賭／黃牛票', tone: 'red' } } }
+                { label: '4. 符合法律規範', values: { desc: '必須合法合規', ok: { text: '✓ 合法書店販售授權書籍', tone: 'green' }, no: { text: '✕ 非法盜版／網路詐欺', tone: 'red' } } }
               ]
             }
           },
@@ -255,11 +255,11 @@ window.COMMERCIAL_CHAPTERS.push({
             tone: 'blue',
             color: 'var(--link-0)',
             steps: [
-              { text: '台灣（出口）' },
-              { text: '巴拿馬（純借道）', key: true },
-              { text: '美國（進口）' }
+              { text: '甲國（賣方出口）' },
+              { text: '乙國（港口中轉）', key: true },
+              { text: '丙國（買方進口）' }
             ],
-            note: '商品在第三國「沒有加工、沒有改包裝」，只是借道通過。'
+            note: '貨物僅途經乙國港口轉船，原封不動送往丙國，未做任何加工或拆換包裝。'
           },
           {
             title: '轉口貿易',
@@ -267,11 +267,11 @@ window.COMMERCIAL_CHAPTERS.push({
             tone: 'purple',
             color: 'var(--link-4)',
             steps: [
-              { text: '台灣（出口）' },
-              { text: '越南（加工／改包裝）', key: true },
-              { text: '美國（進口）' }
+              { text: '甲國（賣方出口）' },
+              { text: '乙國（重整／再製）', key: true },
+              { text: '丙國（買方進口）' }
             ],
-            note: '商品先運往第三國進行加工或重包裝後，再轉售至買方國。'
+            note: '貨物先抵達乙國進行組裝、分裝或重新貼標後，再轉售給丙國買家。'
           },
           {
             title: 'BOT 公私合營模式',
@@ -283,7 +283,7 @@ window.COMMERCIAL_CHAPTERS.push({
               { text: 'Operate 特許營運', key: true },
               { text: 'Transfer 移轉政府' }
             ],
-            note: '例：台北 101、ETC、YouBike。另：公營＝政府持股 ＞ 50%；民營＝私人出資。'
+            note: '民間出資興建公共建設並營運收費，合約期滿後交還政府（常見於交通與大型公共場館）。'
           }
         ],
         extraTable: {
@@ -309,7 +309,7 @@ window.COMMERCIAL_CHAPTERS.push({
       shortTitle: '現代特質與科技',
       title: '現代商業九大特質 & 七大科技創新總覽',
       subtitle: '全部九大特質與七項數位科技直接攤開，免點來點去！',
-      mnemonic: '專標大國業・人客多數（分工・標準・大眾・國際・業際・人性・客製・多角・數位）',
+      mnemonic: '九大核心：分工・標準化・資本大眾・國際・業際整合・人性管理・客製・多角・數位',
       hot: true,
       diagram: {
         type: 'sheet',
@@ -438,7 +438,7 @@ window.COMMERCIAL_CHAPTERS.push({
             badge: '紅牌警戒',
             tone: 'red',
             items: [
-              { badge: '1', tone: 'red', color: 'var(--danger)', title: '欺騙', desc: '以誇大不實廣告欺瞞消費者。' },
+              { badge: '1', tone: 'red', color: 'var(--danger)', title: '欺騙', desc: '刻意捏造療效或虛報成分誤導買家。' },
               { badge: '2', tone: 'red', color: 'var(--danger)', title: '賄賂', desc: '利誘廠商或官員圖利自己。' },
               { badge: '3', tone: 'red', color: 'var(--danger)', title: '侵權', desc: '非法盜用他人智慧財產權降成本。' },
               { badge: '4', tone: 'red', color: 'var(--danger)', title: '囤積貨品', desc: '物資缺乏時囤積哄抬物價賺暴利。' },
@@ -519,7 +519,7 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c1-m03', topicId: 'conditions', unit: 'u1-meaning', unitName: '意義・四條件・五要素', a: '以營利為目的（條件）', b: '排除純慈善與無償捐贈義賣' },
     { id: 'c1-m04', topicId: 'conditions', unit: 'u1-meaning', unitName: '意義・四條件・五要素', a: '發生交易行為（條件）', b: '須有所有權移轉或等價交換' },
     { id: 'c1-m05', topicId: 'conditions', unit: 'u1-meaning', unitName: '意義・四條件・五要素', a: '出於雙方自願（條件）', b: '建立在合意・排除強迫推銷' },
-    { id: 'c1-m06', topicId: 'conditions', unit: 'u1-meaning', unitName: '意義・四條件・五要素', a: '符合法律規範（條件）', b: '排除詐欺、簽賭與違法黃牛' },
+    { id: 'c1-m06', topicId: 'conditions', unit: 'u1-meaning', unitName: '意義・四條件・五要素', a: '符合法律規範（條件）', b: '排除偽冒、詐欺與違禁品交易' },
     { id: 'c1-m07', topicId: 'conditions', unit: 'u1-meaning', unitName: '意義・四條件・五要素', a: '商品（經營要素）', b: '供販售獲利的有形物與勞務' },
     { id: 'c1-m08', topicId: 'conditions', unit: 'u1-meaning', unitName: '意義・四條件・五要素', a: '勞力（經營要素）', b: '體力勞動與經驗知識證照' },
     { id: 'c1-m09', topicId: 'conditions', unit: 'u1-meaning', unitName: '意義・四條件・五要素', a: '資本（經營要素）', b: '資金設備原料＋商標專利權' },
@@ -613,7 +613,7 @@ window.COMMERCIAL_CHAPTERS.push({
     // u1-ethics: 企業倫理對象與不道德行為 (7)
     { id: 'c1-et01', topicId: 'ethics', unit: 'u1-ethics', unitName: '企業倫理與不道德行為', a: '內部倫理：員工', b: '合理報酬福利・安全友善環境' },
     { id: 'c1-et02', topicId: 'ethics', unit: 'u1-ethics', unitName: '企業倫理與不道德行為', a: '內部倫理：股東', b: '善盡管理謀利・公開營運資訊' },
-    { id: 'c1-et03', topicId: 'ethics', unit: 'u1-ethics', unitName: '企業倫理與不道德行為', a: '欺騙（不道德）', b: '誇大不實廣告欺瞞消費者' },
+    { id: 'c1-et03', topicId: 'ethics', unit: 'u1-ethics', unitName: '企業倫理與不道德行為', a: '欺騙（不道德）', b: '虛報成分或刻意隱瞞真相誤導' },
     { id: 'c1-et04', topicId: 'ethics', unit: 'u1-ethics', unitName: '企業倫理與不道德行為', a: '賄賂（不道德）', b: '利誘廠商或官員圖利自己' },
     { id: 'c1-et05', topicId: 'ethics', unit: 'u1-ethics', unitName: '企業倫理與不道德行為', a: '侵權（不道德）', b: '非法盜用他人智慧財產權' },
     { id: 'c1-et06', topicId: 'ethics', unit: 'u1-ethics', unitName: '企業倫理與不道德行為', a: '囤積貨品（不道德）', b: '缺貨時囤積哄抬物價牟暴利' },
@@ -666,7 +666,7 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '付費訂閱合法影音平台', bucket: '成立商業活動' },
         { text: '超商銷售鮮奶賺合理利潤', bucket: '成立商業活動' },
         { text: '捐款贊助大學設實驗室', bucket: '不成立（欠缺條件）' },
-        { text: '私下高價兜售違法黃牛票', bucket: '不成立（欠缺條件）' },
+        { text: '私下販賣偽冒名牌包', bucket: '不成立（欠缺條件）' },
         { text: '贈送親友全新吉他無對價', bucket: '不成立（欠缺條件）' },
         { text: '強迫對方低價讓出收藏品', bucket: '不成立（欠缺條件）' }
       ]

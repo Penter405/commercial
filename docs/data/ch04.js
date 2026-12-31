@@ -225,7 +225,7 @@ window.COMMERCIAL_CHAPTERS.push({
       shortTitle: '盤商・代理・經銷',
       title: '盤商、代理商與經銷商的關鍵差異',
       subtitle: '最容易搞混的一題！看「有沒有買斷商品所有權」就能秒分。',
-      mnemonic: '代理不買貨（賺佣金）・經銷先買貨（賺價差）',
+      mnemonic: '判斷關鍵：代理商無商品所有權（領佣金）／經銷商買斷取得所有權（賺價差）',
       hot: true,
       diagram: {
         type: 'grid',

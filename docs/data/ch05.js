@@ -50,7 +50,7 @@ window.COMMERCIAL_CHAPTERS.push({
       shortTitle: '五大連鎖組織',
       title: '五大連鎖組織權責分布圖',
       subtitle: '用視覺色條一眼看懂「店面所有權、決策權、費用與利潤」誰扛！',
-      mnemonic: '特許（FC1）總部設、決，其他加盟者出｜委託（FC2）總部交店利潤共享',
+      mnemonic: '關鍵區分：FC1 店面自備・決策歸總部｜FC2 總部出硬體・利潤共享',
       hot: true,
       diagram: {
         type: 'sliders',
@@ -82,7 +82,7 @@ window.COMMERCIAL_CHAPTERS.push({
           {
             code: 'FC1',
             title: '特許加盟',
-            desc: '口訣「特許總部設、決，其他加盟者出」。加盟者自備店面並付多數費用，但經營決策仍須聽總部指導。',
+            desc: '加盟者自行準備店面並負擔多數日常營運成本，總部負責部分設備與統一經營決策。',
             tags: ['加盟者自備店', '總部掌握決策'],
             metrics: [
               { label: '店面所有權', text: '加盟者', leftPct: 0 },
@@ -190,7 +190,7 @@ window.COMMERCIAL_CHAPTERS.push({
             step: '1',
             title: '創業評估階段',
             sub: '盤點自己適不適合',
-            desc: '進行創業性向測驗、評估抗壓性、技術能力與家庭資源是否足夠。',
+            desc: '盤點自身抗壓能力、專業技能、個人特質與可用資金，先確認是否適合投入創業。',
             tags: ['性向測驗', '自身資源盤點']
           },
           {
