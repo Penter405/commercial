@@ -1011,7 +1011,7 @@
               (it.example ? '<p style="color:var(--text-muted);font-size:11.5px;">例：' + esc(it.example) + '</p>' : '') +
               '</div>';
           }).join('') + '</div>';
-        } else if (b.kind === 'table' || b.kind === 'routes') {
+        } else if (b.kind === 'table' || b.kind === 'routes' || b.kind === 'plc') {
           body = '<div class="js-sheet-sub-' + bIdx + '"></div>';
         }
 
@@ -1028,6 +1028,8 @@
           RENDERERS.diffTable(mount, { tables: [b.table] });
         } else if (b.kind === 'routes') {
           RENDERERS.routeCompare(mount, b.routeData);
+        } else if (b.kind === 'plc') {
+          RENDERERS.plc(mount, b.plcData);
         }
       });
     }

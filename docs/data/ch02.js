@@ -14,101 +14,160 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'entrepreneur',
       shortTitle: '特質與角色',
-      title: '企業家特質 VS 組織角色',
-      subtitle: '左右 PK 對照，快速分清「內在特質」與「對外對內扮演的功能角色」。',
+      title: '企業家精神：五大特質 VS 五大角色 & 社會貢獻',
+      subtitle: '左右並列一眼分清「創業者本身的個性特質」與「對組織／社會扮演的功能角色」。',
+      hot: true,
       diagram: {
-        type: 'versus',
-        left: {
-          title: '五大特質（個性）',
-          badge: '內在特質',
-          tone: 'good',
-          items: [
-            { label: '自主性', value: '獨立判斷・掌握決定權' },
-            { label: '預警性（前瞻性）', value: '提前察覺趨勢變化' },
-            { label: '競爭積極性', value: '主動搶占市場先機' },
-            { label: '風險承擔性', value: '面對不確定・勇於負責' },
-            { label: '創新性', value: '推出新點子與新模式' }
-          ]
-        },
-        right: {
-          title: '五大角色（職責）',
-          badge: '扮演功能',
-          items: [
-            { label: '決策者（仲裁者）', value: '拍板方向・化解歧見' },
-            { label: '公益者', value: '回饋社會與環境' },
-            { label: '人際關係維繫者', value: '聯絡・協商夥伴關係' },
-            { label: '資訊傳遞者', value: '內外溝通政策與情報' },
-            { label: '資源整合者', value: '統籌資金、人才與技術' }
-          ]
-        }
+        type: 'sheet',
+        blocks: [
+          {
+            kind: 'table',
+            title: '五大特質 vs 五大角色對照表',
+            badge: '內在個性 vs 功能職責',
+            table: {
+              rowHead: '維度',
+              cols: [
+                { id: 'trait', label: '人格特質（個性）' },
+                { id: 'role', label: '組織角色（功能）' }
+              ],
+              rows: [
+                { label: '1', values: { trait: { text: '自主性（獨立掌握決定權）', tone: 'blue' }, role: { text: '決策者／仲裁者（拍板方向・化解歧見）', tone: 'green' } } },
+                { label: '2', values: { trait: { text: '預警性／前瞻性（提前察覺變化）', tone: 'blue' }, role: { text: '資源整合者（統籌資金人力技術）', tone: 'green' } } },
+                { label: '3', values: { trait: { text: '競爭積極性（主動搶先機）', tone: 'blue' }, role: { text: '資訊傳遞者（內外溝通政策情報）', tone: 'green' } } },
+                { label: '4', values: { trait: { text: '風險承擔性（面對不確定負責）', tone: 'blue' }, role: { text: '人際關係維繫者（聯絡協商夥伴）', tone: 'green' } } },
+                { label: '5', values: { trait: { text: '創新性（新點子・新模式）', tone: 'blue' }, role: { text: '公益者（回饋社會與環境）', tone: 'green' } } }
+              ]
+            }
+          },
+          {
+            kind: 'cards',
+            title: '企業家對社會的三大貢獻',
+            items: [
+              { badge: '商品服務', title: '提升生活品質', desc: '生產優良產品、提供便利優質服務。' },
+              { badge: '就業安定', title: '創造就業機會', desc: '提供工作崗位，促進社會穩定與家庭所得。' },
+              { badge: '經濟發展', title: '貢獻稅收與競爭力', desc: '帶動產業創新並增加政府稅收。' }
+            ]
+          }
+        ]
       }
     },
     {
       id: 'startup-modes',
-      shortTitle: '創業模式',
-      title: '常見自行創業模式與網路經濟',
-      subtitle: 'SOHO 類型、斜槓、宅經濟與自媒體變現方式速覽。',
+      shortTitle: 'SOHO 與網路開業',
+      title: 'SOHO 雙維度分類表 & 網路開業收入模式全景',
+      subtitle: '直接把「工作性質 4 類」、「自主程度 4 類」與「網路開業賺什麼錢」全部攤開！',
+      hot: true,
       diagram: {
-        type: 'grid',
-        items: [
-          { badge: 'SOHO', title: '家庭辦公室（SOHO）', sub: '自宅獨立接案', desc: '依型態可分創業型、自雇型、兼差型、在職型（遠端受僱）。', tags: ['低租金', '時間彈性'] },
-          { badge: '斜槓', title: '斜槓族（Slasher）', sub: '多重身分並行', desc: '同時擁有兩項以上專業職務與收入來源，以「／」連結角色。', tags: ['多元技能', '多重收入'] },
-          { badge: '趨勢', title: '宅經濟', sub: '居家消費與接案', desc: '一指在家工作創收，二指因應居家潮流帶動外送、網購與串流商機。', tags: ['居家辦公', '外送商機'] },
-          { badge: '網路開業', title: '網紅 / YouTuber', sub: '影音內容創作者', desc: '經營社群影響力與流量，透過品牌合作、廣告分潤變現。', tags: ['影音流量', '社群影響力'] },
-          { badge: '網路開業', title: 'Podcaster（播客）', sub: '聲音節目創作者', desc: '透過串流平台發布音頻節目，適合通勤或深度收聽族群。', tags: ['聲音經濟', '訂閱/業配'] },
-          { badge: '變現名詞', title: '業配 / 抖內（Donate）', sub: '廠商合作與贊助', desc: '業配為「業務配合」置入行銷；抖內為觀眾自願打賞贊助創作者。', tags: ['業配=廠商付費', '抖內=觀眾贊助'] }
+        type: 'diffTable',
+        tables: [
+          {
+            title: '表一：SOHO 族兩種分類方式一次看',
+            badge: '雙軸區分',
+            rowHead: '依工作性質',
+            cols: [
+              { id: 'focus', label: '核心內容' },
+              { id: 'ex', label: '原創短例' },
+              { id: 'auto', label: '對應自主程度類型' },
+              { id: 'autoDesc', label: '僱傭／聘人特徵' }
+            ],
+            rows: [
+              { label: '創意型', values: { focus: { text: '設計・創作發想', tone: 'purple' }, ex: '插畫・剪輯・配樂', auto: '創業型 SOHO', autoDesc: '自行開業・有聘少數員工' } },
+              { label: '資訊型', values: { focus: { text: '程式・網站維運', tone: 'blue' }, ex: 'App 開發・系統維護', auto: '自雇型 SOHO', autoDesc: '一人工作室・未聘員工' } },
+              { label: '諮詢型', values: { focus: { text: '專業知識顧問', tone: 'green' }, ex: '管理顧問・心理諮詢', auto: '兼差型 SOHO', autoDesc: '另有正職・下班時間接案' } },
+              { label: '業務型', values: { focus: { text: '產品推廣銷售', tone: 'amber' }, ex: '保險規劃・仲介推廣', auto: '在職型 SOHO', autoDesc: '受僱公司・遠端在家辦公' } }
+            ],
+            note: '延伸名詞：自由工作者（無固定雇主、彈性接案）／斜槓族（同時擁有兩項以上專業身分）／宅經濟（居家接案與居家消費衍生商機）。'
+          },
+          {
+            title: '表二：網路開業常見型態與收入來源比較',
+            badge: '平台方 vs 經營者',
+            rowHead: '開業型態',
+            cols: [
+              { id: 'role', label: '扮演角色' },
+              { id: 'rev', label: '主要收入來源' },
+              { id: 'ex', label: '概念說明' }
+            ],
+            rows: [
+              { label: '入口網站', values: { role: '平台方', rev: { text: '廠商廣告費', tone: 'blue' }, ex: '提供搜尋與資訊吸引廣告投放' } },
+              { label: '電商平台架設', values: { role: '平台方', rev: { text: '成交手續費・廣告・管理費', tone: 'purple' }, ex: '提供店家開店與交易系統' } },
+              { label: '自設網路商店', values: { role: '賣家／品牌', rev: { text: '銷貨收入', tone: 'green' }, ex: '直接銷售自有或選品商品' } },
+              { label: '拍賣賣家', values: { role: '賣家', rev: { text: '銷貨收入', tone: 'green' }, ex: '於拍賣平台競標或直購販售' } },
+              { label: '影音／直播／播客', values: { role: '創作者（KOL）', rev: { text: '廣告分潤・業配・觀眾贊助（抖內）', tone: 'amber' }, ex: '業配＝廠商付費；抖內＝觀眾打賞' } }
+            ]
+          }
         ]
       }
     },
     {
       id: 'risks',
       shortTitle: '創業風險',
-      title: '創業風險內外雙環圖',
-      subtitle: '超高頻重點！用同心雙環一眼區分「無法直控的外部環境」與「可改善的內部因素」。',
+      title: '創業風險內外差異表 & 雙環總覽',
+      subtitle: '直接分清「無法直控的外部環境」與「可透過管理改善的內部因素」。',
       mnemonic: '外部不可控（市場・法律・災害）／內部可管理改善（經營・資金・合夥）',
       hot: true,
       diagram: {
-        type: 'rings',
-        outerLabel: '外部風險（外在環境引起）',
-        innerLabel: '內部風險（自身引起）',
-        outerItems: [
-          { title: '市場風險', sub: '景氣波動・競爭飽和', desc: '因市場需求轉變、景氣衰退、政治變動或競爭者湧入導致營收下滑。', tags: ['景氣循環', '市場飽和'] },
-          { title: '法律風險', sub: '法規政策突然變動', desc: '政府政策與法規修訂或企業未能符合新規範所帶來的衝擊。', tags: ['環保新規', '法規修訂'] },
-          { title: '災害風險', sub: '天災・疫病・火災', desc: '颱風、地震、火災、交通意外或傳染病造成營運中斷。', tags: ['不可抗力', '職災人禍'] }
-        ],
-        innerItems: [
-          { title: '經營風險', sub: '管理不善・策略失誤', desc: '研發技術不足、人力管理不當、錯估需求或行銷失靈。', tags: ['策略因素', '人才流失'] },
-          { title: '資金風險', sub: '現金周轉不靈', desc: '資金調度不當、現金準備不足或資產配置失衡。', tags: ['財務調度', '周轉失靈'] },
-          { title: '合夥風險', sub: '理念不合而拆夥', desc: '創辦團隊間意見分歧、權責不清導致拆夥停業。', tags: ['團隊風險', '權責溝通'] }
+        type: 'diffTable',
+        tables: [
+          {
+            rowHead: '風險類型',
+            cols: [
+              { id: 'side', label: '內／外部' },
+              { id: 'cause', label: '主要成因' },
+              { id: 'ex', label: '原創情境' },
+              { id: 'ctrl', label: '企業可控度' }
+            ],
+            rows: [
+              { label: '市場風險', values: { side: { text: '外部風險', tone: 'red' }, cause: '景氣波動・需求改變・競爭飽和', ex: '同業大量湧入造成價格戰', ctrl: { text: '低（需順勢應變）', tone: 'amber' } } },
+              { label: '法律風險', values: { side: { text: '外部風險', tone: 'red' }, cause: '政策與法規修正', ex: '環保新規要求全面更換包材', ctrl: { text: '低（須合規調整）', tone: 'amber' } } },
+              { label: '災害風險', values: { side: { text: '外部風險', tone: 'red' }, cause: '天災・疫病・火災・職災', ex: '颱風地震導致物流停擺', ctrl: { text: '低（可投保轉嫁）', tone: 'amber' } } },
+              { label: '經營風險', values: { side: { text: '內部風險', tone: 'blue' }, cause: '管理不善・技術不足・策略失誤', ex: '人員流動率過高影響品質', ctrl: { text: '高（可優化制度）', tone: 'green' } } },
+              { label: '資金風險', values: { side: { text: '內部風險', tone: 'blue' }, cause: '現金周轉失靈・財務配置不當', ex: '帳款收不回導致發薪困難', ctrl: { text: '高（加強財控）', tone: 'green' } } },
+              { label: '合夥風險', values: { side: { text: '內部風險', tone: 'blue' }, cause: '團隊理念不合・權責不清', ex: '創辦人意見歧異而拆夥', ctrl: { text: '高（明定契約）', tone: 'green' } } }
+            ]
+          }
         ]
       }
     },
     {
       id: 'insurance',
       shortTitle: '企業保險',
-      title: '保險關係人與企業保險分類',
-      subtitle: '先搞懂保險三大類型，再分辨誰簽約、誰受保障、誰領錢。',
+      title: '保險四大關係人 & 保險分類對照表',
+      subtitle: '一眼看清「誰簽約繳錢、誰是標的、誰領理賠金」，以及財產 vs 人身保險。',
       diagram: {
-        type: 'tree',
-        branches: [
+        type: 'sheet',
+        blocks: [
           {
-            label: '四大關係人',
-            summary: '一份保險契約中各方的角色分工。',
-            children: [
-              { badge: '收保費・理賠', title: '保險人', sub: '保險公司／勞保局', desc: '承擔風險並於事故發生時負責賠償的一方。', tags: ['例：產險公司', '勞保為勞保局'] },
-              { badge: '簽約・繳保費', title: '要保人', sub: '申請訂約者', desc: '向保險公司提出投保並負有繳交保費義務的人。', tags: ['繳費義務'] },
-              { badge: '受保障對象', title: '被保險人', sub: '標的之主體', desc: '保險事故發生在誰身上就以誰為被保險人。', tags: ['風險承載對象'] },
-              { badge: '領取保險金', title: '受益人', sub: '指定受領者', desc: '於保險事故發生後享有賠償金請求權的人。', tags: ['請求理賠'] }
-            ]
+            kind: 'table',
+            title: '保險契約四大關係人',
+            table: {
+              rowHead: '角色',
+              cols: [
+                { id: 'duty', label: '權利／義務' },
+                { id: 'ex', label: '常見例子' }
+              ],
+              rows: [
+                { label: '保險人', values: { duty: { text: '收取保費・事故發生時理賠', tone: 'blue' }, ex: '產險公司・壽險公司（勞保為勞保局）' } },
+                { label: '要保人', values: { duty: { text: '簽訂契約・負繳交保費義務', tone: 'amber' }, ex: '提出投保申請的個人或企業' } },
+                { label: '被保險人', values: { duty: { text: '保險事故發生之受保障主體', tone: 'green' }, ex: '投保員工或企業資產主體' } },
+                { label: '受益人', values: { duty: { text: '享有保險金／賠償請求權', tone: 'purple' }, ex: '契約指定領取理賠金者' } }
+              ]
+            }
           },
           {
-            label: '主要保險分類',
-            summary: '企業常透過投保將潛在損失轉嫁給保險人。',
-            children: [
-              { badge: '物與責任', title: '財產保險', sub: '火險・責任險', desc: '保障廠房設備毀損、貨物運輸損失或對第三人賠償責任。', tags: ['火災保險', '公共意外責任險'] },
-              { badge: '生命與健康', title: '人身保險', sub: '壽險・醫療・意外', desc: '保障員工或個人之傷病、失能、醫療與死亡給付。', tags: ['勞工保險', '團體醫療險'] },
-              { badge: '企業視角', title: '企業保險核心功能', sub: '分散風險・維持營運', desc: '以可預期的保費成本，換取意外重創後的財務復原保障。', tags: ['降低衝擊', '保障債權'] }
-            ]
+            kind: 'table',
+            title: '財產保險 vs 人身保險比較',
+            table: {
+              rowHead: '保險大類',
+              cols: [
+                { id: 'target', label: '保障對象' },
+                { id: 'types', label: '常見險種' }
+              ],
+              rows: [
+                { label: '財產保險', values: { target: '有形資產毀損・對第三人賠償責任', types: '火災保險、貨物運輸險、公共意外責任險' } },
+                { label: '人身保險', values: { target: '生命、健康、傷病、失能、死亡', types: '勞工保險（年滿 15 歲勞工）、團體醫療與意外險' } }
+              ]
+            },
+            callout: '企業投保核心功能：以可預期的保費成本，將突發重大損失轉嫁給保險人，維持營運連續性。'
           }
         ]
       }
@@ -116,35 +175,25 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'crisis',
       shortTitle: '危機處理',
-      title: '危機處理三階段時間軸',
-      subtitle: '區分「潛伏期事前準備」、「爆發期即時處置」與「善後期檢討改善」。',
+      title: '危機處理三階段重點對照表',
+      subtitle: '直接比較「發生前・發生時・發生後」各自該做什麼關鍵動作。',
       hot: true,
       diagram: {
-        type: 'timeline',
-        items: [
+        type: 'diffTable',
+        tables: [
           {
-            step: '前',
-            title: '潛伏期（發生前）',
-            sub: '預防與演練',
-            desc: '建立預警機制、擬定標準作業流程（SOP）並定期進行危機處理演練。',
-            example: '餐廳定期演練火警疏散與食安通報流程。',
-            tags: ['預先擬定 SOP', '危機演練', '風險預警']
-          },
-          {
-            step: '中',
-            title: '爆發與處置期（發生時）',
-            sub: '即時止血',
-            desc: '立即啟動應變小組、誠實對外說明事實、優先保護人身安全與控制損害擴大。',
-            example: '產品異常立即公告下架並啟動退換貨窗口。',
-            tags: ['啟動應變機制', '誠信溝通', '控制損害']
-          },
-          {
-            step: '後',
-            title: '善後期（發生後）',
-            sub: '檢討與修復',
-            desc: '記取教訓檢討成因、修訂流程防止再犯，並積極重建品牌信譽與顧客信任。',
-            example: '事後全面更換檢測設備並公開改善報告。',
-            tags: ['記取教訓', '制度改善', '重建形象']
+            rowHead: '關鍵項目',
+            cols: [
+              { id: 'before', label: '1. 潛伏期（發生前）' },
+              { id: 'during', label: '2. 爆發與處置期（發生時）' },
+              { id: 'after', label: '3. 善後期（發生後）' }
+            ],
+            rows: [
+              { label: '核心目標', values: { before: { text: '防患未然', tone: 'blue' }, during: { text: '即時止血', tone: 'red' }, after: { text: '檢討修復', tone: 'green' } } },
+              { label: '標準工作', values: { before: '建立預警・擬定應變 SOP', during: '啟動應變小組・優先護人身安全', after: '分析成因・修訂流程防再犯' } },
+              { label: '溝通與演練', values: { before: '定期舉辦危機應變演練', during: '統一窗口誠實對外說明', after: '公開改善進度・重建品牌信任' } },
+              { label: '原創短例', values: { before: '食品廠定期演練通報回收', during: '異常批次立即停售與退費', after: '升級檢驗設備並公布報告' } }
+            ]
           }
         ]
       }
@@ -152,47 +201,37 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'swot',
       shortTitle: 'SWOT 矩陣',
-      title: '互動式 SWOT 交叉策略矩陣',
-      subtitle: '統測年年必考！點擊四格查看對應策略與原創短例。',
+      title: 'SWOT 交叉策略矩陣 & 四類因素速查',
+      subtitle: '內（S 優勢 / W 劣勢）× 外（O 機會 / T 威脅）直接交叉對應策略與舉例。',
       mnemonic: 'SO 增・WO 扭・ST 多・WT 防（內 S/W × 外 O/T）',
       hot: true,
       diagram: {
-        type: 'matrix2x2',
-        corner: '外在 \\ 內在',
-        colLabels: ['優勢（S）內部有利', '劣勢（W）內部不利'],
-        rowLabels: ['機會（O）外在有利', '威脅（T）外在不利'],
-        cells: [
+        type: 'sheet',
+        blocks: [
           {
-            badge: 'SO 策略',
-            title: '增長性策略',
-            sub: '優勢 + 機會',
-            desc: '內外條件皆佳，應擴大投資、開發新市場或乘勝追擊拓展商機。',
-            example: '研發實力強的運動品牌搭上健康熱潮，擴大推出智慧機能系列。',
-            tags: ['積極進攻', '擴大產能', '拓展商機']
+            kind: 'table',
+            title: '一、先分內外再分利弊（SWOT 因素判斷）',
+            table: {
+              rowHead: '面向',
+              cols: [
+                { id: 'good', label: '有利條件' },
+                { id: 'bad', label: '不利條件' }
+              ],
+              rows: [
+                { label: '內部環境（企業自身）', values: { good: { text: 'S 優勢（專利・資金充裕・品牌強）', tone: 'green' }, bad: { text: 'W 劣勢（設備老舊・行銷弱・資金缺）', tone: 'red' } } },
+                { label: '外部環境（市場大環境）', values: { good: { text: 'O 機會（市場成長・政策補助・對手退出）', tone: 'blue' }, bad: { text: 'T 威脅（新進對手・替代品・景氣衰退）', tone: 'amber' } } }
+              ]
+            }
           },
           {
-            badge: 'WO 策略',
-            title: '扭轉性策略',
-            sub: '劣勢 + 機會',
-            desc: '外有好機會但自身有短板，應透過策略聯盟、補強弱點或調整模式掌握機會。',
-            example: '缺實體通路的新創茶飲品牌搭上網購趨勢，與超商結盟上架。',
-            tags: ['補強不足', '尋求結盟', '調整模式']
-          },
-          {
-            badge: 'ST 策略',
-            title: '多元化策略',
-            sub: '優勢 + 威脅',
-            desc: '本身底子厚但外在競爭激烈，應善用強項跨入新領域以分散風險。',
-            example: '具強大製造能力的傳統筆電廠面臨市場萎縮，跨足電動車零組件。',
-            tags: ['分散風險', '開拓新領域', '善用強項']
-          },
-          {
-            badge: 'WT 策略',
-            title: '防禦性策略',
-            sub: '劣勢 + 威脅',
-            desc: '內外交迫時應採保守緊縮，降低成本、縮減規模或淘汰虧損部門以止血。',
-            example: '客流下降且租金負擔過重的連鎖店，先關閉虧損分店保住現金流。',
-            tags: ['保守止血', '縮減規模', '守住基本盤']
+            kind: 'cards',
+            title: '二、四大交叉策略行動',
+            items: [
+              { badge: 'SO・增長性策略', tone: 'green', color: 'var(--success)', title: '優勢 ＋ 機會', desc: '內外皆佳：擴大投資、增產或拓新市場。', example: '強研發運動品牌趁健康潮擴推智慧系列。' },
+              { badge: 'WO・扭轉性策略', tone: 'blue', color: 'var(--link-0)', title: '劣勢 ＋ 機會', desc: '外有機會但己有短板：尋求結盟、補強弱點。', example: '缺通路的新創飲品與超商合作上架。' },
+              { badge: 'ST・多元化策略', tone: 'purple', color: 'var(--link-4)', title: '優勢 ＋ 威脅', desc: '自身強但外部險峻：善用強項跨新領域分散風險。', example: '製造能力強的電腦廠跨足車用零件。' },
+              { badge: 'WT・防禦性策略', tone: 'red', color: 'var(--danger)', title: '劣勢 ＋ 威脅', desc: '內外交迫：縮編降本、關閉虧損點止血。', example: '客流銳減且高租金分店先關店保現金。' }
+            ]
           }
         ]
       }

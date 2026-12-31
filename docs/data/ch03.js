@@ -14,88 +14,74 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'consumer-law',
       shortTitle: '現代化與消保',
-      title: '商業現代化措施與消保法關鍵規範',
-      subtitle: '記住兩個必考數字：30 天審閱期、7 天猶豫期（及 7 類例外）。',
+      title: '消保法關鍵天數 & 四種特種交易速查表',
+      subtitle: '直接攤開法定審閱期（30 天內）、猶豫期（7 天）與 7 類例外品項。',
       hot: true,
       diagram: {
-        type: 'grid',
-        items: [
-          { badge: '30 天內', title: '定型化契約審閱期', sub: '合理審閱時間', desc: '業者預先擬定之定型化契約，須給予消費者 30 天以內合理審閱期。', tags: ['預先擬定條款', '保障知情權'] },
-          { badge: '7 天內', title: '通訊／訪問交易猶豫期', sub: '無條件退貨', desc: '網購（通訊交易）與未經邀約上門推銷（訪問交易）可於收貨後 7 天內無因退貨。', tags: ['免說明理由', '免負擔費用'] },
-          { badge: '特種交易', title: '分期付款', sub: '先付頭期交付商品', desc: '約定支付頭期款後即交付商品，餘款分期繳納。', tags: ['特種交易之一'] },
-          { badge: '特種交易', title: '現物要約', sub: '未同意逕行寄送', desc: '業者未經消費者同意直接寄來商品，消費者「不負保管義務」。', tags: ['無須主動退回', '免保管義務'] },
-          { badge: '7 類例外', title: '不適用 7 天猶豫期', sub: '生鮮・客製・數位', desc: '易腐短效期、客製商品、報刊雜誌、已拆封影音軟體、數位內容、已拆封衛生用品、國際機票。', tags: ['鮮奶蔬果', '刻字印章', '電子書/串流', '已拆封內衣褲', '國際機票'] },
-          { badge: '3C 產品', title: '資訊電子 3C', sub: '現代化常見品類', desc: '電腦（Computers）、消費性電子（Consumer Electronics）、通訊（Communications）。', tags: ['筆電', '電視音響', '手機'] }
+        type: 'sheet',
+        blocks: [
+          {
+            kind: 'table',
+            title: '特種交易與法定期間比較',
+            badge: '消保法規範',
+            table: {
+              rowHead: '交易類型 / 規範',
+              cols: [
+                { id: 'def', label: '核心定義' },
+                { id: 'rule', label: '消費者保障重點' }
+              ],
+              rows: [
+                { label: '定型化契約', values: { def: '業者預先擬定之共同條款', rule: { text: '30 天以內合理審閱期', tone: 'blue' } } },
+                { label: '通訊交易', values: { def: '網購・電視型錄（未能檢視實體）', rule: { text: '收貨後 7 天猶豫期無因退貨', tone: 'green' } } },
+                { label: '訪問交易', values: { def: '未經邀約上門或公共場所推銷', rule: { text: '收貨後 7 天猶豫期無因退貨', tone: 'green' } } },
+                { label: '分期付款', values: { def: '付頭期後交貨・餘款分期繳', rule: { text: '須明載總價、期數與利率', tone: 'amber' } } },
+                { label: '現物要約', values: { def: '未經同意逕行郵寄商品', rule: { text: '消費者免負保管義務', tone: 'purple' } } }
+              ]
+            }
+          },
+          {
+            kind: 'cards',
+            title: '不適用 7 天猶豫期的 7 類例外（消保法規定）',
+            badge: '紅牌例外',
+            tone: 'red',
+            items: [
+              { badge: '1', tone: 'red', color: 'var(--danger)', title: '易腐敗／短效期', desc: '鮮奶、生鮮蔬果、即期熟食。' },
+              { badge: '2', tone: 'red', color: 'var(--danger)', title: '客製化商品', desc: '刻名印章、量身訂製公仔。' },
+              { badge: '3', tone: 'red', color: 'var(--danger)', title: '報紙・期刊・雜誌', desc: '具時效性之出版刊物。' },
+              { badge: '4', tone: 'red', color: 'var(--danger)', title: '已拆封影音或軟體', desc: '光碟、遊戲序號封膜已拆。' },
+              { badge: '5', tone: 'red', color: 'var(--danger)', title: '數位內容／即成服務', desc: '電子書、線上串流音樂。' },
+              { badge: '6', tone: 'red', color: 'var(--danger)', title: '已拆封個人衛生用品', desc: '貼身衣物、刮鬍刀等。' },
+              { badge: '7', tone: 'red', color: 'var(--danger)', title: '國際航空客運服務', desc: '國際航班機票交易。' }
+            ],
+            callout: '3C 產品涵蓋：電腦（Computers）、消費性電子（Consumer Electronics）、通訊（Communications）。'
+          }
         ]
       }
     },
     {
       id: 'five-flows',
-      shortTitle: '五流總覽',
-      title: '現代化商業「五流」彩色管線圖',
-      subtitle: '點擊任一條色帶，立即掌握該流的定義與核心子機能。',
+      shortTitle: '五流總覽比較',
+      title: '現代化商業「五流」全景對照表',
+      subtitle: '一次並排看清商流・物流・金流・資訊流・服務流的「流什麼、關鍵機能與差異」。',
       hot: true,
       diagram: {
-        type: 'pipeline5',
-        lanes: [
+        type: 'diffTable',
+        tables: [
           {
-            title: '商流',
-            sub: '所有權移轉',
-            icon: 'store',
-            color: 'var(--link-0)',
-            desc: '重點在「交易談判與所有權移轉」，最核心的機能是發掘消費者需求。',
-            nodes: [
-              { badge: '長廣低價', title: '一般型商流', desc: '經多家批發零售，通路長而廣、單價較低（如日用品）。' },
-              { badge: '短窄高價', title: '選擇型商流', desc: '篩選特定通路與專人解說，重售後服務（如精品家電）。' },
-              { badge: '核心機能', title: '發掘顧客需求', desc: '並傳遞交易情報給上游、提供消費者商品資訊。' }
-            ]
-          },
-          {
-            title: '物流',
-            sub: '實體物品移動',
-            icon: 'truck',
-            color: 'var(--link-1)',
-            desc: '不含研發、製造與銷售；關鍵在於自動化與準確配送。',
-            nodes: [
-              { badge: '核心機能', title: '運輸配送', desc: '縮短地域距離限制，加速實體貨物流通效率。' },
-              { badge: '六機能', title: '裝卸・倉儲・加工包裝', desc: '堆高機搬運、倉庫保管、貼中文標示與分裝保護。' },
-              { badge: '類型二分', title: '消費品 vs 工業品', desc: '民生宅配屬消費品物流；工廠原料搬運屬工業品物流。' }
-            ]
-          },
-          {
-            title: '金流',
-            sub: '資金款項流動',
-            icon: 'card',
-            color: 'var(--link-2)',
-            desc: '從現金票據的傳統金流，演進到即時便利的卡片與行動支付。',
-            nodes: [
-              { badge: '即時扣款', title: '簽帳金融卡（Debit）', desc: '直接自存款帳戶扣款，不可透支。' },
-              { badge: '延遲付款', title: '信用卡（Credit）', desc: '有信用額度，可全繳或付循環息。' },
-              { badge: '無額度・全繳', title: '簽帳卡（Charge）', desc: '無固定額度限制，但到期須全額一次付清。' }
-            ]
-          },
-          {
-            title: '資訊流',
-            sub: '數據情報交換',
-            icon: 'cpu',
-            color: 'var(--link-4)',
-            desc: '貫穿整條供應鏈的數據神經系統，降低錯誤並輔助決策。',
-            nodes: [
-              { badge: '資料收集', title: '條碼 & POS', desc: '結帳掃碼即時彙整銷量，加速結帳並輔助訂貨決策。' },
-              { badge: '無線辨識', title: 'RFID & NFC', desc: 'RFID 適合盤點/ETC 感應；NFC 極短距用於手機感應支付。' },
-              { badge: '供應鏈系統', title: 'EDI / VAN / CAPS', desc: '電子資料交換、加值型網路、電子標籤輔助揀貨。' }
-            ]
-          },
-          {
-            title: '服務流',
-            sub: '無形顧客價值',
-            icon: 'users',
-            color: 'var(--link-3)',
-            desc: '橫跨售前諮詢、售中協助與售後維修，創造差異化體驗。',
-            nodes: [
-              { badge: '特性', title: '無形・異質・不可分・易逝', desc: '難以觸摸、每次品質不同、生產消費同步且不可儲存。' },
-              { badge: '銷售階段', title: '售前／售中／售後', desc: '預約諮詢 → 導購體驗 → 保固退換與滿意追蹤。' },
-              { badge: '關係管理', title: 'CRM 顧客關係管理', desc: '分析顧客消費紀錄，建立長期忠誠度與回購率。' }
+            title: '五大商業機能比較總表',
+            rowHead: '項目',
+            cols: [
+              { id: 'c', label: '商流' },
+              { id: 'l', label: '物流' },
+              { id: 'f', label: '金流' },
+              { id: 'i', label: '資訊流' },
+              { id: 's', label: '服務流' }
+            ],
+            rows: [
+              { label: '流動標的', values: { c: { text: '所有權', tone: 'blue' }, l: { text: '實體貨物', tone: 'green' }, f: { text: '資金款項', tone: 'amber' }, i: { text: '數據情報', tone: 'purple' }, s: { text: '無形服務價值', tone: 'red' } } },
+              { label: '核心機能', values: { c: '發掘顧客需求・移轉產權', l: '運輸配送（核心）＋倉儲包裝', f: '安全快速收付款項', i: '蒐集分析・加速決策', s: '售前售中售後・CRM' } },
+              { label: '關鍵二分', values: { c: '一般型(長廣)／選擇型(短窄)', l: '消費品物流／工業品物流', f: '傳統(現金票據)／現代(卡/行動)', i: '條碼POS／RFID/NFC/EDI', s: '無形・異質・不可分・易逝' } },
+              { label: '常見誤區', values: { c: '不等於實體運貨', l: '不含研發・製造・銷售', f: 'Debit≠Credit≠Charge', i: 'VAN 為封閉式安全網', s: '服務無法預先儲存' } }
             ]
           }
         ]
@@ -103,78 +89,94 @@ window.COMMERCIAL_CHAPTERS.push({
     },
     {
       id: 'payment-tools',
-      shortTitle: '金流工具',
-      title: '現代金流工具光譜尺規',
-      subtitle: '由左到右：從「先有錢即時扣款」過渡到「先消費延後付款」。',
+      shortTitle: '金流工具比較',
+      title: '現代金流支付工具全景 PK 表',
+      subtitle: '按下「凸顯差異列」或「遮字背誦」，馬上分清 Debit、Credit、Charge！',
       mnemonic: 'Debit＝立刻扣款｜Credit＝有額度可循環｜Charge＝無額度須全繳',
       hot: true,
       diagram: {
-        type: 'spectrum',
-        leftEnd: '先有錢／即時扣款',
-        rightEnd: '先消費／延後付款',
-        items: [
-          { badge: '預付型', title: '預付卡', sub: '先儲值再扣', desc: '先將現金存入卡片或電子票證再扣款消費，不需信用審查。', tags: ['交通票證', '禮物卡'] },
-          { badge: 'ATM Card', title: '金融卡', sub: '提款／轉帳', desc: '供存款人於 ATM 提領現金與轉帳；連結特約商店亦可直接扣款。', tags: ['帳戶餘額為限'] },
-          { badge: 'Debit', title: '簽帳金融卡', sub: '刷卡即時扣', desc: '可於 VISA 等特約商店刷卡，金額「立刻」從存款帳戶扣除。', tags: ['不可透支', '即時扣款'] },
-          { badge: '行動支付', title: '電子錢包', sub: '綁定或儲值', desc: '透過手機 App 虛擬錢包感應或掃碼付款，須留意安全性與便利性。', tags: ['NFC 感應', '掃碼支付'] },
-          { badge: 'Credit', title: '信用卡', sub: '有額度可循環', desc: '先消費後付款，有信用額度限制，可繳最低應繳（餘額計循環利息）。', tags: ['延後付款', '信用額度'] },
-          { badge: 'Charge', title: '簽帳卡', sub: '無額度須全繳', desc: '先消費後付款，原則無固定額度限制，但繳款日必須「一次付清」。', tags: ['無循環息', '例：美國運通'] }
+        type: 'diffTable',
+        tables: [
+          {
+            rowHead: '比較項目',
+            cols: [
+              { id: 'pre', label: '預付卡' },
+              { id: 'atm', label: '金融卡' },
+              { id: 'deb', label: '簽帳金融卡' },
+              { id: 'crd', label: '信用卡' },
+              { id: 'chg', label: '簽帳卡' }
+            ],
+            rows: [
+              { label: '英文名稱', values: { pre: 'Prepaid Card', atm: 'ATM Card', deb: 'Debit Card', crd: 'Credit Card', chg: 'Charge Card' } },
+              { label: '付款時機', values: { pre: { text: '先付款後消費', tone: 'green' }, atm: { text: '即時扣款', tone: 'blue' }, deb: { text: '即時扣款', tone: 'blue' }, crd: { text: '先消費後付款', tone: 'amber' }, chg: { text: '先消費後付款', tone: 'amber' } } },
+              { label: '信用額度', values: { pre: '以儲值金為限', atm: '以帳戶餘額為限', deb: '以帳戶餘額為限', crd: { text: '有固定信用額度', tone: 'purple' }, chg: { text: '原則無固定上限', tone: 'red' } } },
+              { label: '循環利息', values: { pre: '無', atm: '無', deb: '無', crd: { text: '✓ 可繳最低計循環息', tone: 'red' }, chg: { text: '✕ 到期須一次全繳', tone: 'green' } } },
+              { label: '主要用途', values: { pre: '交通票證／禮券儲值', atm: '提款・轉帳・帳戶扣款', deb: '特約商店刷卡即扣', crd: '分期延付・資金調度', chg: '高額一次清償消費' } }
+            ],
+            note: '選擇支付工具六大考量：安全性、便利性、時效性、公開性（有公認憑證）、有效性（防偽）、財務性（可調度資金）。'
+          }
         ]
       }
     },
     {
       id: 'info-tools',
       shortTitle: '資訊流科技',
-      title: '資訊流八大關鍵技術心智圖',
-      subtitle: '以「資訊流」為中心放射展開八大工具，點擊外圍節點確認用途。',
+      title: '資訊流八大技術規格差異表',
+      subtitle: '把條碼、RFID、NFC、POS、EDI、VAN、CAPS、巨量資料排排站比較！',
       mnemonic: 'RFID＝盤點/ETC（免對準批次）｜NFC＝極短距支付｜CAPS＝亮燈揀貨',
       hot: true,
       diagram: {
-        type: 'radial',
-        centerTitle: '資訊流',
-        centerSub: '八大關鍵技術',
-        items: [
-          { badge: 'Bar Code', short: '條碼', title: '條碼（一維／二維）', desc: '一維記錄商品編號；二維（QR）可存更多資訊與網址，須對準光學掃描。', tags: ['成本低', '需對準'] },
-          { badge: 'POS', short: 'POS 系統', title: '銷售時點情報系統', desc: '連結條碼機與電腦，提高結帳正確率，並即時統計熱銷品輔助決策。', tags: ['減少舞弊', '銷量分析'] },
-          { badge: 'EDI', short: 'EDI 資料交換', title: '電子資料交換', desc: '讓上下游企業電腦以標準化電子表單自動收發訂單，減少紙本與錯誤。', tags: ['無紙化', '格式標準化'] },
-          { badge: 'RFID', short: 'RFID', title: '無線射頻辨識', desc: '免對準即可隔空讀寫多筆標籤，廣泛用於倉庫盤點、門禁與高速公路 ETC。', tags: ['批次讀取', 'ETC / 盤點'] },
-          { badge: 'NFC', short: 'NFC', title: '近距離無線通訊', desc: '距離極短（幾公分內），安全性較高，常見於手機感應支付與資料配對。', tags: ['極短距離', '雙向通訊'] },
-          { badge: 'VAN', short: 'VAN 加值網', title: '加值型網路系統', desc: '整合網路與資料處理服務，讓供應鏈上下游快速交流庫存與訂單情報。', tags: ['資訊結盟', '省人力'] },
-          { badge: 'CAPS', short: 'CAPS 揀貨', title: '電子標籤輔助揀貨', desc: '倉庫儲位裝設電子燈號顯示數量，簡化人工揀貨流程、大幅提高正確率。', tags: ['無紙化揀貨', '燈號指引'] },
-          { badge: 'Big Data', short: '巨量資料', title: '巨量資料分析', desc: '運用電腦演算法剖析大量交易與行為資料，發掘潛在偏好。', tags: ['精準行銷', '決策支援'] }
+        type: 'diffTable',
+        tables: [
+          {
+            rowHead: '技術工具',
+            cols: [
+              { id: 'how', label: '運作特性' },
+              { id: 'dist', label: '接觸／距離' },
+              { id: 'use', label: '核心效益與應用' }
+            ],
+            rows: [
+              { label: '一維 / 二維條碼', values: { how: '光學黑白條紋 / QR 方陣', dist: '須視線對準掃描', use: '成本低；二維可存大量網址文字' } },
+              { label: 'POS 系統', values: { how: '連結條碼機與電腦', dist: '櫃檯結帳節點', use: { text: '加速結帳・即時銷量統計', tone: 'blue' } } },
+              { label: 'RFID', values: { how: '無線電波讀寫標籤', dist: { text: '免對準・可批次隔空', tone: 'green' }, use: '倉庫盤點、門禁、高速公路收費' } },
+              { label: 'NFC', values: { how: '近場雙向無線通訊', dist: { text: '幾公分極短距', tone: 'purple' }, use: '安全性高・手機感應行動支付' } },
+              { label: 'EDI', values: { how: '標準化電子表單交換', dist: '跨企業系統直連', use: '無紙化收發訂單・減少人為打錯' } },
+              { label: 'VAN', values: { how: '電信業封閉式加值網', dist: '上下游網路結盟', use: { text: '比開放網路更穩定安全', tone: 'amber' } } },
+              { label: 'CAPS', values: { how: '儲位裝設電子燈號', dist: '倉儲揀貨現場', use: '亮燈指引數量・免紙本快速揀貨' } },
+              { label: '巨量資料', values: { how: '3Vs（大量/快速/多樣）', dist: '雲端分析運算', use: '挖掘消費趨勢・輔助行銷決策' } }
+            ]
+          }
         ]
       }
     },
     {
       id: 'service-tri',
       shortTitle: '服務三角形',
-      title: '服務行銷三角形與四大特性',
-      subtitle: '把公司、員工、顧客三個角連起來，才算完成完整的服務承諾。',
+      title: '服務行銷三角形（全展開三邊＋四特性）',
+      subtitle: '把公司、員工、顧客三個箭頭關係直接並列，加上服務業四大特性。',
       diagram: {
-        type: 'triangle',
-        center: '服務承諾',
-        edges: ['內部行銷', '外部行銷', '互動行銷'],
-        items: [
+        type: 'sheet',
+        blocks: [
           {
-            short: '公司（管理層）',
-            title: '外部行銷（公司 → 顧客）',
-            badge: '設定承諾',
-            desc: '透過廣告、價格與官網資訊對顧客做出服務承諾。',
-            tags: ['例：保證 30 分鐘送達']
+            kind: 'routes',
+            title: '服務行銷三大互動路徑',
+            routeData: {
+              routes: [
+                { title: '外部行銷', badge: '設定承諾', tone: 'blue', color: 'var(--link-0)', steps: [{ text: '公司' }, { text: '廣告／官網', key: true }, { text: '顧客' }], note: '透過價格、宣傳對顧客做出服務承諾。' },
+                { title: '內部行銷', badge: '賦能員工', tone: 'amber', color: 'var(--warning)', steps: [{ text: '公司' }, { text: '培訓／激勵', key: true }, { text: '員工' }], note: '提升第一線履行服務承諾的能力與意願。' },
+                { title: '互動行銷', badge: '履行承諾', tone: 'green', color: 'var(--success)', steps: [{ text: '員工' }, { text: '現場服務', key: true }, { text: '顧客' }], note: '直接決定顧客體驗與回購意願（含 CRM）。' }
+              ]
+            }
           },
           {
-            short: '員工（第一線）',
-            title: '內部行銷（公司 → 員工）',
-            badge: '賦能員工',
-            desc: '透過訓練、福利與制度提升員工履行服務承諾的能力與意願。',
-            tags: ['例：教育訓練與獎金']
-          },
-          {
-            short: '顧客（服務體驗）',
-            title: '互動行銷（員工 → 顧客）',
-            badge: '履行承諾',
-            desc: '第一線員工面對顧客提供服務，直接決定顧客感受與滿意度。',
-            tags: ['例：親切結帳與售後排除']
+            kind: 'cards',
+            title: '服務業四大固有特性',
+            items: [
+              { badge: '1', title: '無形性', desc: '購買前難以觸摸或試用實體。' },
+              { badge: '2', title: '異質性', desc: '服務品質易因人員、時間與環境而異。' },
+              { badge: '3', title: '不可分割性', desc: '服務的「提供」與「消費」同時發生。' },
+              { badge: '4', title: '易逝性', desc: '空房或空機位無法儲存至隔天再賣。' }
+            ]
           }
         ]
       }

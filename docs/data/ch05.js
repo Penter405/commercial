@@ -14,8 +14,8 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'traditional',
       shortTitle: '傳統商店',
-      title: '傳統商店優勢 VS 劣勢 PK',
-      subtitle: '了解獨立小店為何需要透過 POS 或加盟來補強規模劣勢。',
+      title: '傳統商店優勢 VS 劣勢 & 改善三招',
+      subtitle: '了解獨立小店為何需要導入 POS 或加入連鎖加盟。',
       diagram: {
         type: 'versus',
         left: {
@@ -48,68 +48,28 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'chain-types',
       shortTitle: '五大連鎖組織',
-      title: '五大連鎖組織權責分布圖',
-      subtitle: '用視覺色條一眼看懂「店面所有權、決策權、費用與利潤」誰扛！',
+      title: '五大連鎖組織全景 PK 表（RC / FC2 / FC1 / VC / CC）',
+      subtitle: '按「凸顯差異列」或「遮字背誦」，一秒看懂店面所有權、決策權、費用與利潤！',
       mnemonic: '關鍵區分：FC1 店面自備・決策歸總部｜FC2 總部出硬體・利潤共享',
       hot: true,
       diagram: {
-        type: 'sliders',
-        leftLabel: '總部（HQ）',
-        rightLabel: '加盟者（Franchisee）',
-        items: [
+        type: 'diffTable',
+        tables: [
           {
-            code: 'RC',
-            title: '直營連鎖',
-            desc: '又稱所有權連鎖。總部全額出資聘請店長經營，執行力最強但擴張較慢、風險全由總部承擔。',
-            tags: ['統帥力最強', '總部負全部盈虧'],
-            metrics: [
-              { label: '店面所有權', text: '總部', leftPct: 100 },
-              { label: '決策管理權', text: '總部', leftPct: 100 },
-              { label: '費用與利潤', text: '總部全扛全享', leftPct: 100 }
-            ]
-          },
-          {
-            code: 'FC2',
-            title: '委託加盟',
-            desc: '總部把已設好的店面交給加盟者經營，裝潢與設備主要由總部出，加盟者分擔人事管銷並與總部共享利潤。',
-            tags: ['總部出硬體', '利潤共享'],
-            metrics: [
-              { label: '店面所有權', text: '總部', leftPct: 100 },
-              { label: '決策管理權', text: '總部', leftPct: 100 },
-              { label: '費用分擔', text: '總部硬體／加盟營運', leftPct: 62 }
-            ]
-          },
-          {
-            code: 'FC1',
-            title: '特許加盟',
-            desc: '加盟者自行準備店面並負擔多數日常營運成本，總部負責部分設備與統一經營決策。',
-            tags: ['加盟者自備店', '總部掌握決策'],
-            metrics: [
-              { label: '店面所有權', text: '加盟者', leftPct: 0 },
-              { label: '決策管理權', text: '總部', leftPct: 100 },
-              { label: '費用分擔', text: '總部設備／餘加盟', leftPct: 28 }
-            ]
-          },
-          {
-            code: 'VC',
-            title: '自願加盟',
-            desc: '加盟者自備店面、負擔全部費用並自負盈虧，自主性最高，僅依合約共同進貨與共用品牌。',
-            tags: ['總部風險最低', '加盟自主高'],
-            metrics: [
-              { label: '店面所有權', text: '加盟者', leftPct: 0 },
-              { label: '決策管理權', text: '加盟者', leftPct: 0 },
-              { label: '費用與利潤', text: '加盟者全扛全享', leftPct: 0 }
-            ]
-          },
-          {
-            code: 'CC',
-            title: '合作加盟',
-            desc: '由性質相同的獨立零售商共同組成聯盟總部，對抗大型連鎖，聯合採購並共用品牌識別。',
-            tags: ['同業合組總部', '總部資源較少'],
-            metrics: [
-              { label: '店面所有權', text: '加盟者', leftPct: 0 },
-              { label: '決策管理權', text: '加盟者', leftPct: 0 },
-              { label: '費用與利潤', text: '加盟者全扛全享', leftPct: 0 }
+            rowHead: '比較項目',
+            cols: [
+              { id: 'rc', label: '直營 (RC)' },
+              { id: 'fc2', label: '委託加盟 (FC2)' },
+              { id: 'fc1', label: '特許加盟 (FC1)' },
+              { id: 'vc', label: '自願加盟 (VC)' },
+              { id: 'cc', label: '合作加盟 (CC)' }
+            ],
+            rows: [
+              { label: '店面所有權', values: { rc: { text: '總部', tone: 'blue' }, fc2: { text: '總部', tone: 'blue' }, fc1: { text: '加盟者', tone: 'amber' }, vc: { text: '加盟者', tone: 'amber' }, cc: { text: '加盟者', tone: 'amber' } } },
+              { label: '決策管理權', values: { rc: { text: '總部', tone: 'blue' }, fc2: { text: '總部', tone: 'blue' }, fc1: { text: '總部', tone: 'blue' }, vc: { text: '加盟者', tone: 'green' }, cc: { text: '加盟者', tone: 'green' } } },
+              { label: '費用分擔', values: { rc: '總部全額負擔', fc2: '總部出硬體／加盟營運', fc1: '總部設備／餘加盟者', vc: '加盟者全額負擔', cc: '加盟者全額負擔' } },
+              { label: '利潤分配', values: { rc: '總部全享', fc2: { text: '利潤共享', tone: 'purple' }, fc1: { text: '利潤共享（多歸加盟）', tone: 'purple' }, vc: '加盟者全享', cc: '加盟者全享' } },
+              { label: '核心特色', values: { rc: '政策貫徹最強・風險全扛', fc2: '總部交店委託經營', fc1: '加盟帶店・依總部指導', vc: '總部風險低・自主高', cc: '獨立同業合組聯盟總部' } }
             ]
           }
         ]
@@ -119,40 +79,25 @@ window.COMMERCIAL_CHAPTERS.push({
       id: '3s',
       shortTitle: '3S 原則',
       title: '連鎖經營 3S 三支柱圖',
-      subtitle: '撐起全國連鎖一致品質與快速複製能力的三大支柱。',
+      subtitle: '一次攤開簡單化・專業化・標準化的定義、手段與舉例。',
       mnemonic: '簡（手冊流程）・專（總部分工）・標（CIS / SOP / 中央廚房）',
       hot: true,
       diagram: {
-        type: 'pillars',
-        roof: '連鎖企業成功經營（3S 原則）',
-        base: '統一形象 × 穩定品質 × 快速複製展店',
-        items: [
+        type: 'diffTable',
+        tables: [
           {
-            icon: 'zap',
-            badge: 'Simplification',
-            title: '簡單化',
-            sub: '化繁為簡',
-            desc: '編寫易懂的工作手冊與簡化作業流程，讓新員工能快速上手並減少出錯。',
-            example: '飲料店用圖解比例表標示甜度冰塊操作步驟。',
-            tags: ['工作手冊', '簡化程序']
-          },
-          {
-            icon: 'users',
-            badge: 'Specialization',
-            title: '專業化',
-            sub: '職能分工',
-            desc: '總部專責開發採購與行銷，門市專責銷售服務；店內亦分內場與外場各司其職。',
-            example: '總部研發新菜單與行銷，分店員工分工收銀與出餐。',
-            tags: ['分工合作', '各司其職', '教育訓練']
-          },
-          {
-            icon: 'shield',
-            badge: 'Standardization',
-            title: '標準化',
-            sub: '標準一致',
-            desc: '透過 CIS 統一招牌裝潢與制服形象，並用 SOP 與中央廚房確保每家分店品質相同。',
-            example: '全國分店使用相同配方與標準話術迎賓。',
-            tags: ['CIS 企業識別', 'SOP 標準流程', '中央廚房']
+            rowHead: '3S 原則',
+            cols: [
+              { id: 'eng', label: '英文' },
+              { id: 'goal', label: '核心精神' },
+              { id: 'tool', label: '常用做法' },
+              { id: 'ex', label: '原創短例' }
+            ],
+            rows: [
+              { label: '簡單化', values: { eng: 'Simplification', goal: { text: '化繁為簡', tone: 'blue' }, tool: '工作手冊・簡化作業程序', ex: '圖解沖泡比例表讓新人快速上手' } },
+              { label: '專業化', values: { eng: 'Specialization', goal: { text: '職能分工', tone: 'green' }, tool: '總部與門市分工・教育訓練', ex: '內場製餐與外場收銀各司其職' } },
+              { label: '標準化', values: { eng: 'Standardization', goal: { text: '品質一致', tone: 'purple' }, tool: 'CIS 企業識別・SOP・中央廚房', ex: '全國分店統一制服裝潢與配方' } }
+            ]
           }
         ]
       }
@@ -160,52 +105,66 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'alliance',
       shortTitle: '異業結盟',
-      title: '異業結盟七大型態心智圖',
-      subtitle: '幾乎年年必考！以「綜效 1+1>2」為核心，點擊外圍七型態看合作手段。',
+      title: '異業結盟七大型態 & 成功關鍵速查表',
+      subtitle: '不須逐一點擊，直接看七種結盟的「目的 × 具體手段 × 關鍵提醒」！',
       hot: true,
       diagram: {
-        type: 'radial',
-        centerTitle: '異業結盟',
-        centerSub: '綜效 1+1>2',
-        items: [
-          { badge: '提高產製效能', short: '生產製造型', title: '生產製造型結盟', desc: '透過委託代工、統一採購、專利共用或合資設廠壓低成本。', tags: ['聯合採購', '合資設廠'] },
-          { badge: '提高創新能力', short: '技術研發型', title: '技術研究發展型結盟', desc: '跨業分享關鍵技術或共同投入新產品／新系統開發。', tags: ['共同研發', '技術交換'] },
-          { badge: '提升銷量形象', short: '行銷售後型', title: '行銷及售後服務型結盟', desc: '和消費行為最相關，如聯名商品、互贈優惠券、共用銷售平台。', tags: ['聯名活動', '促銷合作'] },
-          { badge: '培育專業人才', short: '人力資源型', title: '人力資源型結盟', desc: '企業與學校或不同組織共同培訓與交流專業人才。', tags: ['建教合作', '共同培訓'] },
-          { badge: '提升財務能力', short: '財務型', title: '財務型結盟', desc: '透過資金投資、聯合融資強化財務結構或協助擴張。', tags: ['資金挹注', '共同投資'] },
-          { badge: '取得顧客資訊', short: '資訊型', title: '資訊型結盟', desc: '交換去識別化交易情報或數據分析以降低蒐集成本（須遵循個資法）。', tags: ['數據交流', '遵守個資法'] },
-          { badge: '提高物流效率', short: '通路（流通）型', title: '通路型（流通型）結盟', desc: '結合配送業者或即時外送平台，讓商品快速抵達消費者。', tags: ['外送平台', '物流合作'] }
+        type: 'sheet',
+        blocks: [
+          {
+            kind: 'table',
+            title: '一、七大異業結盟型態對照表',
+            badge: '幾乎必考',
+            table: {
+              rowHead: '結盟型態',
+              cols: [
+                { id: 'goal', label: '主要目的' },
+                { id: 'how', label: '常見合作方式' },
+                { id: 'ex', label: '原創短例' }
+              ],
+              rows: [
+                { label: '生產製造型', values: { goal: { text: '提高產製效能', tone: 'blue' }, how: '委託代工・統一採購・合資設廠', ex: '兩品牌合資設立烘焙工廠降本' } },
+                { label: '技術研發型', values: { goal: { text: '提高創新能力', tone: 'purple' }, how: '專利共用・技術移轉・共同研發', ex: '車廠與科技公司共同研發自駕系統' } },
+                { label: '行銷售後型', values: { goal: { text: '提升銷量與形象', tone: 'amber' }, how: '聯名企劃・互導客流・共用通路', ex: '服飾與咖啡聯名推出限量禮盒' } },
+                { label: '人力資源型', values: { goal: { text: '培育專業人才', tone: 'green' }, how: '產學合作・建教實習・人才交流', ex: '飯店集團與科大開設實習專班' } },
+                { label: '財務型', values: { goal: { text: '強化財務能力', tone: 'blue' }, how: '資金挹注・聯合融資投資', ex: '創投或集團注資協助新創擴張' } },
+                { label: '資訊型', values: { goal: { text: '取得情報降蒐集成本', tone: 'red' }, how: '顧客情報交流（須守個資法）', ex: '電商與銀行共享去識別信用數據' } },
+                { label: '通路（流通）型', values: { goal: { text: '提高物流配送效率', tone: 'green' }, how: '結合專業物流或即時外送平台', ex: '零售商串接外送平台提供即時送' } }
+              ]
+            }
+          },
+          {
+            kind: 'cards',
+            title: '二、四大特性與核心優勢',
+            items: [
+              { badge: '綜效', title: '1 ＋ 1 ＞ 2', desc: '整合雙方優勢創造超越單獨經營的價值。' },
+              { badge: '契約時效', title: '以契約為基礎・具時效性', desc: '合約到期若未續約，結盟關係即結束。' },
+              { badge: '互補關鍵', title: '資源互補・共同目標', desc: '以對方強項補自身不足，朝共同策略前進。' },
+              { badge: '文化溝通', title: '組織文化一致・溝通暢通', desc: '減少認知歧見並建立互信互助機制。' }
+            ]
+          }
         ]
       }
     },
     {
       id: 'micro',
       shortTitle: '微型企業',
-      title: '微型企業籌設三階段流程圖',
-      subtitle: '員工（不含負責人）未滿 5 人之企業，從評估到營運的完整步驟。',
+      title: '微型企業籌設三階段 & 營運計畫書六要素',
+      subtitle: '員工（不含負責人）未滿 5 人之企業，三階段一次看懂。',
       diagram: {
-        type: 'timeline',
-        items: [
+        type: 'diffTable',
+        tables: [
           {
-            step: '1',
-            title: '創業評估階段',
-            sub: '盤點自己適不適合',
-            desc: '盤點自身抗壓能力、專業技能、個人特質與可用資金，先確認是否適合投入創業。',
-            tags: ['性向測驗', '自身資源盤點']
-          },
-          {
-            step: '2',
-            title: '創業準備階段',
-            sub: '撰寫營運計畫書',
-            desc: '完成市場分析、選址與資金規劃，計畫書包含摘要、基本資料、市場分析、經營模式、財務預估與總結附錄 6 大要素。',
-            tags: ['營運計畫書 6 要素', '辦理登記']
-          },
-          {
-            step: '3',
-            title: '創業營運階段',
-            sub: '日常經營與調整',
-            desc: '開業執行行銷、品質控管、帳務追蹤並依顧客回饋彈性修正經營方向。',
-            tags: ['執行與修正', '財務控管']
+            rowHead: '階段',
+            cols: [
+              { id: 'focus', label: '核心目標' },
+              { id: 'tasks', label: '主要工作內容' }
+            ],
+            rows: [
+              { label: '1. 創業評估階段', values: { focus: { text: '盤點適不適合', tone: 'blue' }, tasks: '評估抗壓能力、專業技能、個人特質與可用資金資源' } },
+              { label: '2. 創業準備階段', values: { focus: { text: '擬定計畫與登記', tone: 'amber' }, tasks: '選址、辦理登記並撰寫營運計畫書（摘要・基本資料・市場分析・經營模式・財務預估・總結附錄）' } },
+              { label: '3. 創業營運階段', values: { focus: { text: '執行與動態修正', tone: 'green' }, tasks: '落實行銷、品質與財務控管，並依顧客回饋彈性調整經營' } }
+            ]
           }
         ]
       }

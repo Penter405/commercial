@@ -14,35 +14,50 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'stp',
       shortTitle: 'STP 與目標市場',
-      title: 'STP 目標行銷與三種目標市場策略',
-      subtitle: '直接看圖辨別：P（產品）如何連向 S（次級市場區塊）。',
+      title: 'STP 流程 & 三種目標市場選擇策略對照',
+      subtitle: '直接並列比較「無差異（大眾）／差異化（分眾）／集中式（利基）」的產品與市場配置！',
       hot: true,
       diagram: {
-        type: 'stp',
-        strategies: [
+        type: 'sheet',
+        blocks: [
           {
-            svgType: 'undiff',
-            alias: '大眾行銷',
-            title: '無差異行銷',
-            desc: '以同一款產品與單一行銷方案面對整個市場，享受規模經濟但較難滿足特殊偏好。',
-            example: '基礎款白糖、大眾鹽品全面供應所有人。',
-            tags: ['1 種產品 → 全部市場', '成本低']
+            kind: 'routes',
+            title: 'STP 目標行銷三步驟',
+            routeData: {
+              routes: [
+                {
+                  title: '精準找出行銷對象的標準流程',
+                  badge: 'STP → 4P',
+                  tone: 'blue',
+                  color: 'var(--ch6)',
+                  steps: [
+                    { text: 'S 市場區隔' },
+                    { text: 'T 目標市場選擇' },
+                    { text: 'P 市場定位', key: true },
+                    { text: '擬定 4P 行銷組合' }
+                  ],
+                  note: '將異質市場切分成類似需求群（S）→ 評估挑選（T）→ 在顧客心中塑造獨特形象（P）。'
+                }
+              ]
+            }
           },
           {
-            svgType: 'diff',
-            alias: '分眾行銷',
-            title: '差異化行銷',
-            desc: '針對兩個以上次級市場分別設計不同產品與推廣方式，銷售額較高但成本也增加。',
-            example: '運動鞋品牌分別為慢跑、籃球與童鞋設計專屬線。',
-            tags: ['多產品 → 多區隔', '覆蓋面廣']
-          },
-          {
-            svgType: 'conc',
-            alias: '利基行銷／重點式',
-            title: '集中式行銷',
-            desc: '把有限資源集中火力攻占「單一或極少數」利基市場，適合資源較少的小企業深耕。',
-            example: '專為左手寫作者打造的人體工學文具品牌。',
-            tags: ['1 種主力 → 單一區隔', '風險較集中']
+            kind: 'table',
+            title: '三種目標市場選擇策略 PK 表',
+            table: {
+              rowHead: '策略名稱',
+              cols: [
+                { id: 'alias', label: '別稱' },
+                { id: 'mode', label: '產品 → 市場配置' },
+                { id: 'pros', label: '優點' },
+                { id: 'cons', label: '限制／風險' }
+              ],
+              rows: [
+                { label: '無差異行銷', values: { alias: '大眾行銷', mode: { text: '1 產品 → 全市場', tone: 'blue' }, pros: '享規模經濟・成本最低', cons: '難滿足特殊個別偏好' } },
+                { label: '差異化行銷', values: { alias: '分眾行銷', mode: { text: '多產品 → 多區隔', tone: 'purple' }, pros: '總銷售額高・覆蓋廣', cons: '研發與促銷成本較高' } },
+                { label: '集中式行銷', values: { alias: '利基／重點式', mode: { text: '1 主力 → 單一區隔', tone: 'green' }, pros: '適合小企業・深耕專精', cons: '市場窄・風險較集中' } }
+              ]
+            }
           }
         ]
       }
@@ -50,102 +65,115 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'segmentation',
       shortTitle: '市場區隔變數',
-      title: '市場區隔四大變數象限圖',
-      subtitle: '看座標分清：「外在客觀條件 vs 內在想法」與「個人環境 vs 購買反應」。',
+      title: '市場區隔四大變數 & 五大有效條件對照表',
+      subtitle: '一眼分辨地理、人口統計、心理與行為變數，不用逐一展開。',
       mnemonic: '有效五條件：可衡量・可接近・足量・可行動・可差異',
       hot: true,
       diagram: {
-        type: 'quadrant',
-        topLabel: '個人背景與環境特徵',
-        bottomLabel: '內在態度與消費行為',
-        leftLabel: '外部／環境面',
-        rightLabel: '個人／反應面',
-        items: [
-          { title: '地理環境變數', sub: '區域・氣候・都市規模', desc: '依自然或人文地理差異區隔市場，如北中南或熱帶／寒帶。', tags: ['氣候差異', '行政區'] },
-          { title: '人口統計變數', sub: '年齡・性別・所得・階層', desc: '最容易衡量的變數，包含教育程度、家庭生命週期與社會階層。', tags: ['銀髮族', '家庭型態', '社會階層'] },
-          { title: '心理變數', sub: '個性・價值觀・生活型態', desc: '依消費者內在想法與生活風格切分，如極簡主義、愛露營族群。', tags: ['生活型態', '人格特質'] },
-          { title: '行為變數', sub: '頻率・利益・忠誠度', desc: '依消費時機、追求利益、使用量與品牌忠誠度分群。', tags: ['追求低卡', '鐵粉回購', '節慶送禮'] }
+        type: 'sheet',
+        blocks: [
+          {
+            kind: 'table',
+            title: '一、四大市場區隔變數比較',
+            table: {
+              rowHead: '區隔變數',
+              cols: [
+                { id: 'basis', label: '判斷基準' },
+                { id: 'items', label: '常見項目' },
+                { id: 'ex', label: '原創短例' }
+              ],
+              rows: [
+                { label: '地理環境變數', values: { basis: '自然與人文環境', items: '區域・都市規模・氣候・地形', ex: '寒帶國家熱賣厚羽絨外套' } },
+                { label: '人口統計變數', values: { basis: '外在客觀特徵', items: '年齡・性別・所得・教育・社會階層・家庭生命週期', ex: '銀髮族專屬低負擔護具' } },
+                { label: '心理變數', values: { basis: '內在心理特質', items: '個性・價值觀・生活型態・人格特質', ex: '極簡生活風格家具品牌' } },
+                { label: '行為變數', values: { basis: '實際購買反應', items: '購買頻率・時機・追求利益・品牌忠誠度', ex: '針對鐵粉會員提供續購優惠' } }
+              ]
+            }
+          },
+          {
+            kind: 'cards',
+            title: '二、有效市場區隔的五個條件',
+            items: [
+              { badge: '1', title: '可衡量性', desc: '規模、購買力與特徵能具體量化評估。' },
+              { badge: '2', title: '可接近性', desc: '企業可透過媒體與通路有效觸及該客群。' },
+              { badge: '3', title: '足量性', desc: '市場規模夠大且具備獲利潛力。' },
+              { badge: '4', title: '可行動性', desc: '企業有足夠資源規劃並執行對應方案。' },
+              { badge: '5', title: '可差異性', desc: '不同區隔對行銷方案的反應明顯不同。' }
+            ]
+          }
         ]
       }
     },
     {
       id: 'product-levels',
       shortTitle: '產品五層次',
-      title: '產品五層次互動同心圓',
-      subtitle: '年年必考！由內而外點選圓環：核心 → 基本 → 期望 → 附加 → 潛在。',
+      title: '產品五層次全覽（核心 → 潛在）',
+      subtitle: '由內而外五層一次看清「抽象需求・實體功能・顧客期待・額外優勢・未來創新」。',
       hot: true,
       diagram: {
-        type: 'concentric',
-        layers: [
-          { badge: '①', short: '核心產品', title: '核心產品（核心利益）', sub: '根本需求', desc: '消費者購買產品真正想滿足的抽象需求或解決的問題。', example: '買空氣清淨機的核心利益是「呼吸乾淨空氣」。', tags: ['最內層', '抽象效益'] },
-          { badge: '②', short: '基本產品', title: '基本產品（實際產品）', sub: '基本功能外型', desc: '把核心利益具象化的最低實體條件，含品牌、包裝、品質與基本功能。', example: '一台裝有濾網、能運轉抽氣的機體。', tags: ['有形產品', '無此功能就不算該品'] },
-          { badge: '③', short: '期望產品', title: '期望產品', sub: '合理期待水準', desc: '顧客購買時自然期望附帶的基本以上品質與體驗。', example: '運轉安靜、耗電量低、操作介面直覺。', tags: ['顧客期待', '品質標準'] },
-          { badge: '④', short: '附加產品', title: '附加產品（延伸產品）', sub: '額外服務優勢', desc: '超越期待的額外服務與保障，是企業打造差異化的主戰場。', example: '免費到府清潔、三年延長保固、分期零利率。', tags: ['額外服務', '競爭優勢來源'] },
-          { badge: '⑤', short: '潛在產品', title: '潛在產品', sub: '未來進化可能', desc: '目前尚未提供，但未來可能加入的創新功能或演變。', example: '未來自動預測過敏原並提前淨化空氣的 AI 模組。', tags: ['未來可能', '創新方向'] }
+        type: 'diffTable',
+        tables: [
+          {
+            rowHead: '產品層次',
+            cols: [
+              { id: 'nature', label: '定位重點' },
+              { id: 'desc', label: '關鍵定義' },
+              { id: 'ex', label: '原創舉例（空氣清淨機）' }
+            ],
+            rows: [
+              { label: '① 核心產品', values: { nature: { text: '最內層・抽象利益', tone: 'red' }, desc: '顧客真正想滿足的根本需求或解決的問題', ex: '呼吸乾淨安心的空氣' } },
+              { label: '② 基本產品', values: { nature: { text: '有形最低條件', tone: 'amber' }, desc: '品牌、包裝、品質與核心基本功能（缺此不成該品）', ex: '含濾網與風扇的清淨機本體' } },
+              { label: '③ 期望產品', values: { nature: { text: '合理預期水準', tone: 'blue' }, desc: '顧客購買時自然期待具備的規格與體驗', ex: '運轉安靜・省電・操作直覺' } },
+              { label: '④ 附加產品', values: { nature: { text: '競爭差異優勢', tone: 'green' }, desc: '超越期待的額外服務、保固、安裝或分期方案', ex: '免費到府清潔・三年延長保固' } },
+              { label: '⑤ 潛在產品', values: { nature: { text: '未來創新可能', tone: 'purple' }, desc: '目前尚未推出但未來可能發展的突破功能', ex: '自動偵測過敏原並預先啟動 AI' } }
+            ]
+          }
         ]
       }
     },
     {
       id: 'plc',
       shortTitle: '產品生命週期',
-      title: '互動式產品生命週期（PLC）雙曲線圖',
-      subtitle: '圖上直接標出虧損區、利潤高峰與銷量高峰；點擊階段切換指標！',
+      title: '產品生命週期（PLC）雙曲線 & 四階段全表',
+      subtitle: '上方圖解看虧損區與雙高峰，下方總表一次比較四階段所有指標！',
       mnemonic: '廣告順序：導入「告知」→ 成長「說服」→ 成熟「提醒」→ 衰退「減少」',
       hot: true,
       diagram: {
-        type: 'plc',
-        stages: [
+        type: 'sheet',
+        blocks: [
           {
-            title: '導入期',
-            badge: '上市初登場',
-            desc: '新產品剛上市，消費者較觀望，推廣費用高因此常處於虧損。適合「告知性廣告」建立知名度。',
-            tags: ['告知性廣告', '創造需求'],
-            stats: [
-              { k: '銷售量', v: '低（緩慢起步）' },
-              { k: '利潤', v: '經常虧損' },
-              { k: '競爭者數量', v: '少或無' },
-              { k: '產品價格', v: '最高' },
-              { k: '廣告類型', v: '告知性廣告' }
-            ]
+            kind: 'plc',
+            title: '互動雙曲線圖（點階段高亮）',
+            plcData: {
+              stages: [
+                { title: '導入期', badge: '上市起步', desc: '知名度低、推廣費高，常見虧損。', stats: [{ k: '銷量', v: '低' }, { k: '利潤', v: '經常虧損' }, { k: '廣告', v: '告知性' }] },
+                { title: '成長期', badge: '利潤高峰', desc: '快速成長並達利潤高峰，吸引對手加入。', stats: [{ k: '銷量', v: '快速上升' }, { k: '利潤', v: '攀至最高' }, { k: '廣告', v: '說服性' }] },
+                { title: '成熟期', badge: '競爭最激烈', desc: '銷量達高峰後趨緩，價格戰導致利潤下滑。', stats: [{ k: '銷量', v: '高峰趨緩' }, { k: '利潤', v: '開始下降' }, { k: '廣告', v: '提醒性' }] },
+                { title: '衰退期', badge: '逐步退場', desc: '需求下滑、廠商退出，宜減廣降低成本。', stats: [{ k: '銷量', v: '持續下降' }, { k: '利潤', v: '極低或無' }, { k: '廣告', v: '減少廣告' }] }
+              ]
+            }
           },
           {
-            title: '成長期',
-            badge: '快速攀升',
-            desc: '產品被市場接受並開始獲利，競爭者紛紛加入。應以「說服性廣告」塑造品牌偏好、擴大市占率。',
-            tags: ['說服性廣告', '建立偏好'],
-            stats: [
-              { k: '銷售量', v: '快速成長' },
-              { k: '利潤', v: '快速上升至最高點' },
-              { k: '競爭者數量', v: '開始增多' },
-              { k: '產品價格', v: '不變或略降' },
-              { k: '廣告類型', v: '說服性廣告' }
-            ]
-          },
-          {
-            title: '成熟期',
-            badge: '競爭最激烈',
-            desc: '產量供過於求，銷售量達最高點後趨緩，利潤開始下滑。須採「提醒性廣告」維繫忠誠度與開發新用途。',
-            tags: ['提醒性廣告', '維持市占'],
-            stats: [
-              { k: '銷售量', v: '達高峰後緩降' },
-              { k: '利潤', v: '開始下降' },
-              { k: '競爭者數量', v: '最多' },
-              { k: '產品價格', v: '降至最低' },
-              { k: '廣告類型', v: '提醒性廣告' }
-            ]
-          },
-          {
-            title: '衰退期',
-            badge: '逐步退場',
-            desc: '銷量與利潤持續下滑，原有廠商逐漸退出。應減少廣告投入、降低成本並適時規劃停產。',
-            tags: ['減少廣告', '吸取剩餘利潤'],
-            stats: [
-              { k: '銷售量', v: '持續下降' },
-              { k: '利潤', v: '極低或無' },
-              { k: '競爭者數量', v: '減少' },
-              { k: '產品價格', v: '維持低價' },
-              { k: '廣告類型', v: '減少廣告' }
-            ]
+            kind: 'table',
+            title: 'PLC 四階段全指標對照表',
+            badge: '必考總表',
+            table: {
+              rowHead: '比較指標',
+              cols: [
+                { id: 'intro', label: '1. 導入期' },
+                { id: 'grow', label: '2. 成長期' },
+                { id: 'mat', label: '3. 成熟期' },
+                { id: 'dec', label: '4. 衰退期' }
+              ],
+              rows: [
+                { label: '銷售量', values: { intro: '低（緩慢起步）', grow: { text: '快速成長', tone: 'blue' }, mat: { text: '達高峰後趨緩', tone: 'green' }, dec: '持續下降' } },
+                { label: '利潤', values: { intro: { text: '經常虧損', tone: 'red' }, grow: { text: '快速上升至高峰', tone: 'green' }, mat: '開始下滑', dec: '極低或無' } },
+                { label: '競爭者數量', values: { intro: '少或無', grow: '逐漸增多', mat: { text: '最多（最激烈）', tone: 'red' }, dec: '逐漸退出減少' } },
+                { label: '產品價格', values: { intro: { text: '最高', tone: 'amber' }, grow: '不變或略降', mat: { text: '降至最低', tone: 'blue' }, dec: '維持低價' } },
+                { label: '適合廣告類型', values: { intro: { text: '告知性廣告', tone: 'blue' }, grow: { text: '說服性廣告', tone: 'purple' }, mat: { text: '提醒性廣告', tone: 'green' }, dec: { text: '減少廣告', tone: 'gray' } } }
+              ]
+            },
+            callout: '高頻陷阱：「利潤高峰」先於「銷量高峰」出現（利潤通常在成長期後期達頂點，成熟期開始下滑；銷量則在成熟期達最高點）。'
           }
         ]
       }
@@ -153,42 +181,34 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'pricing',
       shortTitle: '訂價策略',
-      title: '常見訂價策略與核心公式小卡',
-      subtitle: '依「成本／顧客／競爭／新產品／促銷」五大角度快速分類。',
+      title: '五大訂價策略全景分類表 & 公式',
+      subtitle: '一次看清成本・顧客・競爭・新產品・促銷五大類，直接按下「遮字背誦」驗收！',
       hot: true,
       diagram: {
-        type: 'tree',
-        branches: [
+        type: 'diffTable',
+        tables: [
           {
-            label: '新產品訂價',
-            summary: '新產品剛上市時的兩大相反路線。',
-            children: [
-              { badge: '高價法', title: '吸脂訂價法（高價榨取）', sub: '先高價・後降價', desc: '上市初期訂高價快速回收研發成本，待競爭者進入再逐步調降。', tags: ['創新科技品', '短期高利'] },
-              { badge: '低價法', title: '滲透訂價法（低價滲透）', sub: '先低價・搶市占', desc: '以低價薄利多銷迅速占領市場、阻嚇對手，穩固後再推高階版。', tags: ['日用品/平台', '快速擴張'] }
-            ]
-          },
-          {
-            label: '成本／顧客／競爭',
-            summary: '判斷訂價基準是看自己成本、顧客價值還是對手行情。',
-            children: [
-              { badge: '成本導向', title: '成本加成訂價', sub: '成本 × (1 + 加成率)', desc: '單位成本穩定時最常採用，直接加上目標利潤率。', tags: ['公式簡單'] },
-              { badge: '成本導向', title: '目標報酬訂價', sub: '回收預期報酬率', desc: '考量投資金額、預期報酬率與預估銷售量來反推單價。', tags: ['錯估銷量易虧'] },
-              { badge: '顧客導向', title: '認知價值訂價', sub: '依顧客心中價值', desc: '根據品牌塑造出的價值感決定價格，而非只看製造成本。', tags: ['品牌溢價'] },
-              { badge: '競爭導向', title: '現行價格 / 追隨領袖', sub: '參考同業或龍頭', desc: '與市場均價相近，或直接跟隨產業領導品牌調整價格。', tags: ['手搖飲行情', '民營油站跟中油'] }
+            rowHead: '訂價方法',
+            cols: [
+              { id: 'cat', label: '所屬導向' },
+              { id: 'rule', label: '核心邏輯／公式' },
+              { id: 'ex', label: '原創短例' }
             ],
-            formulas: [
-              { name: '成本加成訂價法', eq: '訂價 = 單位成本 × (1 + 加成百分比)', note: '適用成本與銷量穩定之產品' },
-              { name: '目標報酬訂價法', eq: '訂價 = 單位成本 + (預期報酬率 × 投資額) ÷ 預期銷量', note: '若實際銷量低於預期會影響利潤' }
-            ]
-          },
-          {
-            label: '促銷與組合訂價',
-            summary: '用來刺激即時購買與帶動周邊品銷售。',
-            children: [
-              { badge: '吸客利器', title: '犧牲打訂價法', sub: '貼近或低於成本', desc: '將特定商品壓到極低價吸引人潮入店，再靠其他商品賺回。', tags: ['帶路雞商品'] },
-              { badge: '搭配銷售', title: '產品組合訂價法', sub: '整套買更划算', desc: '將多款相關商品綁在一起提供優惠套餐價。', tags: ['速食套餐'] },
-              { badge: '主副綁定', title: '專用／附屬產品訂價', sub: '主機平價・耗材獲利', desc: '考量主產品與專屬耗材搭配後的整體收益。', tags: ['印表機與墨水匣'] },
-              { badge: '三大折扣', title: '現金／數量／季節折扣', sub: '早付・多買・換季', desc: '現金鼓勵快付、數量鼓勵多買、季節鼓勵淡季出清。', tags: ['換季特賣'] }
+            rows: [
+              { label: '成本加成訂價', values: { cat: { text: '成本導向', tone: 'blue' }, rule: '單位成本 × (1 ＋ 加成百分比)', ex: '成本穩定商品直接加固定毛利率' } },
+              { label: '損益平衡點訂價', values: { cat: { text: '成本導向', tone: 'blue' }, rule: '總收入 ＝ 總成本（不賺不賠）', ex: '先算出保本銷售量反推最低單價' } },
+              { label: '目標報酬訂價', values: { cat: { text: '成本導向', tone: 'blue' }, rule: '成本 ＋ (報酬率 × 投資額 ÷ 預估銷量)', ex: '需預估銷量，估錯易虧損' } },
+              { label: '認知價值訂價', values: { cat: { text: '顧客導向', tone: 'green' }, rule: '依顧客心中感受之價值訂價', ex: '景觀咖啡廳飲品比一般外帶高價' } },
+              { label: '差別訂價法', values: { cat: { text: '顧客導向', tone: 'green' }, rule: '依時段・地點・座位・客群訂異價', ex: '早場電影較便宜・搖滾區票價較高' } },
+              { label: '奇數（畸零）訂價', values: { cat: { text: '顧客／心理', tone: 'green' }, rule: '用 9 結尾營造便宜錯覺', ex: '標價 499 元比 500 元顯得划算' } },
+              { label: '炫耀（名望）訂價', values: { cat: { text: '顧客／心理', tone: 'green' }, rule: '高價塑造尊貴與品質形象', ex: '限量奢華腕錶維持高門檻定價' } },
+              { label: '現行價格／追隨領袖', values: { cat: { text: '競爭導向', tone: 'amber' }, rule: '貼近同業行情或跟隨市場龍頭', ex: '參考鄰近飲料店定價／跟龍頭調價' } },
+              { label: '競標訂價法', values: { cat: { text: '競爭導向', tone: 'amber' }, rule: '公開招標・最低價者得標', ex: '機關或大企業批量採購招標' } },
+              { label: '吸脂（高價榨取）', values: { cat: { text: '新產品', tone: 'purple' }, rule: { text: '先高價回本 → 後期降價', tone: 'purple' }, ex: '創新高階科技新品剛上市訂高價' } },
+              { label: '滲透（低價）訂價', values: { cat: { text: '新產品', tone: 'purple' }, rule: { text: '先低價薄利 → 快速搶市占', tone: 'purple' }, ex: '新上市民生消費品以優惠價普及' } },
+              { label: '犧牲打訂價法', values: { cat: { text: '促銷／組合', tone: 'red' }, rule: '貼近或低於成本吸客進店', ex: '超低價生鮮吸客再帶動其他消費' } },
+              { label: '專用／後續產品訂價', values: { cat: { text: '促銷／組合', tone: 'red' }, rule: '主機平價或免費・靠專屬耗材賺', ex: '低價主機搭配高毛利專用濾芯' } },
+              { label: '現金／數量／季節折扣', values: { cat: { text: '促銷／組合', tone: 'red' }, rule: '早付・多買・換季出清優惠', ex: '任買 3 件 8 折・換季出清特賣' } }
             ]
           }
         ]
@@ -196,49 +216,90 @@ window.COMMERCIAL_CHAPTERS.push({
     },
     {
       id: 'channel-promo',
-      shortTitle: '通路・推廣・4C',
-      title: '通路長度/密度點陣圖',
-      subtitle: '上方看「經過幾層中間商（長度）」，下方圓點看「鋪貨有多密（密度）」。',
-      mnemonic: '4P → 4C：產品→需求・價格→成本・通路→便利・推廣→溝通',
+      shortTitle: '通路策略',
+      title: '通路長度（短 vs 長）& 通路密度（三種配銷）比較',
+      subtitle: '上面比「經過幾層中間商」，下面比「同一區域開幾間點」！',
       hot: true,
       diagram: {
-        type: 'channelMap',
-        densities: [
-          { badge: '最多中間商', title: '密集性（一般性）配銷', sub: '全面鋪貨・覆蓋最大', dots: 12, desc: '追求最大市場覆蓋率，適合低單價、常買的便利品。', tags: ['日用品', '飲料', '超商超市全面鋪'] },
-          { badge: '挑選合適', title: '選擇性配銷', sub: '精選門市・重質配合', dots: 6, desc: '篩選部分配合度高的門市銷售，適合需比較的選購品。', tags: ['家電', '運動品牌服飾'] },
-          { badge: '極少／唯一', title: '獨家（專賣性）配銷', sub: '高度控管品牌形象', dots: 2, desc: '僅授權單一或極少數經銷商，維持高形象與強控管力。', tags: ['限量精品', '名車旗艦店'] }
+        type: 'diffTable',
+        tables: [
+          {
+            title: '一、通路長度考量因素（短通路 vs 長通路）',
+            rowHead: '產品特性',
+            cols: [
+              { id: 'short', label: '適合短通路（零／一階）' },
+              { id: 'long', label: '適合長通路（二階以上）' }
+            ],
+            rows: [
+              { label: '體積與重量', values: { short: '大且重（如鋼琴、大型家電）', long: '小且輕（如原子筆、零食）' } },
+              { label: '易腐敗性', values: { short: { text: '高（如生鮮蔬果、鮮乳）', tone: 'amber' }, long: '低（如罐頭、乾貨日用品）' } },
+              { label: '專業性程度', values: { short: '高（須專人解說安裝）', long: '低（顧客可自行選購）' } },
+              { label: '單價水準', values: { short: '偏高', long: '偏低' } }
+            ]
+          },
+          {
+            title: '二、通路密度策略三種配銷 PK',
+            rowHead: '比較項目',
+            cols: [
+              { id: 'int', label: '密集性（一般性）配銷' },
+              { id: 'sel', label: '選擇性配銷' },
+              { id: 'exc', label: '獨家（專賣性）配銷' }
+            ],
+            rows: [
+              { label: '中間商數量', values: { int: { text: '盡量最多（全面鋪貨）', tone: 'green' }, sel: { text: '挑選合適之部分商家', tone: 'blue' }, exc: { text: '僅 1 個或極少數', tone: 'purple' } } },
+              { label: '控管力與形象', values: { int: '控管力較低・重覆蓋率', sel: '中等・重配合度', exc: { text: '控管力最高・形象強', tone: 'amber' } } },
+              { label: '適合產品', values: { int: '日用品・瓶裝飲料（便利品）', sel: '家電・品牌服飾（選購品）', exc: '限量精品・頂級名車（特殊品）' } }
+            ]
+          }
         ]
       }
     },
     {
       id: 'promo-4c',
       shortTitle: '推廣與 4C',
-      title: '促銷組合五工具 VS 4P ↔ 4C 顧客視角',
-      subtitle: '左看企業溝通工具，右看顧客角度的 4C 轉換。',
+      title: '促銷組合五工具比較 & 4P ↔ 4C 對應表',
+      subtitle: '直接看「面對面 vs 非面對面」與「付費 vs 非付費」，秒分五種促銷工具！',
+      mnemonic: '4P → 4C：產品→需求・價格→成本・通路→便利・推廣→溝通',
       diagram: {
-        type: 'versus',
-        left: {
-          title: '促銷組合五大工具',
-          badge: '溝通武器',
-          items: [
-            { label: '廣告', value: '付費大眾媒體・非人員單向' },
-            { label: '人員銷售（直銷）', value: '面對面解說・即時互動回應' },
-            { label: '直效行銷', value: '簡訊/型錄/EDM 精準回應' },
-            { label: '銷售推廣', value: '短期贈品・折價券・抽獎' },
-            { label: '公共關係（公關）', value: '新聞曝光・塑造長期好感' }
-          ]
-        },
-        right: {
-          title: '4P → 4C 顧客轉換',
-          badge: '顧客導向',
-          tone: 'good',
-          items: [
-            { label: 'Product 產品', value: 'Customer needs 顧客需求' },
-            { label: 'Price 價格', value: 'Cost 顧客願付成本' },
-            { label: 'Place 通路', value: 'Convenience 購買便利性' },
-            { label: 'Promotion 推廣', value: 'Communication 雙向溝通' }
-          ]
-        }
+        type: 'sheet',
+        blocks: [
+          {
+            kind: 'table',
+            title: '一、促銷組合五大工具對照',
+            table: {
+              rowHead: '推廣工具',
+              cols: [
+                { id: 'type', label: '互動方式' },
+                { id: 'pay', label: '付費屬性' },
+                { id: 'ex', label: '主要用途／短例' }
+              ],
+              rows: [
+                { label: '廣告', values: { type: '非人員大眾傳播', pay: '付費媒體', ex: '電視、社群廣告、看板擴大觸及' } },
+                { label: '人員銷售（直銷）', values: { type: { text: '面對面雙向互動', tone: 'green' }, pay: '人力薪獎', ex: '現場示範解說・即時處理疑慮' } },
+                { label: '直效行銷', values: { type: '非面對面精準觸及', pay: '直接投放', ex: 'EDM、簡訊、型錄直接促成訂購' } },
+                { label: '銷售推廣', values: { type: '短期刺激交易', pay: '優惠成本', ex: '折價券、買一送一、抽獎贈品' } },
+                { label: '公共關係（公關）', values: { type: '間接塑造信賴', pay: { text: '非直接買廣告', tone: 'blue' }, ex: '新聞報導、公益活動建立好感' } }
+              ]
+            }
+          },
+          {
+            kind: 'table',
+            title: '二、4P（企業視角）↔ 4C（顧客視角）對應',
+            table: {
+              rowHead: '4P（企業）',
+              cols: [
+                { id: 'c', label: '4C（顧客）' },
+                { id: 'shift', label: '思考角度轉換' }
+              ],
+              rows: [
+                { label: 'Product 產品', values: { c: { text: 'Customer needs 顧客需求', tone: 'blue' }, shift: '從賣我想做的 → 解決顧客需要' } },
+                { label: 'Price 價格', values: { c: { text: 'Cost 顧客成本', tone: 'amber' }, shift: '從我定多少價 → 顧客願付多少代價' } },
+                { label: 'Place 通路', values: { c: { text: 'Convenience 便利性', tone: 'green' }, shift: '從擺在哪裏賣 → 讓顧客多容易買到' } },
+                { label: 'Promotion 推廣', values: { c: { text: 'Communication 溝通', tone: 'purple' }, shift: '從單向推銷 → 建立雙向對話共鳴' } }
+              ]
+            }
+          }
+        ]
       }
     }
   ],
