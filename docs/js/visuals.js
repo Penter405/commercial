@@ -860,6 +860,176 @@
         });
       }
       draw();
+    },
+
+    /* ---------- Diff-Highlight Comparison Table (Beats static PDF!) ---------- */
+    diffTable: function (el, data) {
+      // data = { tables: [{ title, badge, cols: [{id,label}], rows: [{label, values: {colId: str|{text,tone,sub}}}] }], note }
+      var tables = data.tables || [data];
+      var diffOnly = false;
+      var blurMode = false;
+
+      // Track selected columns per table for PK filtering
+      var colSelections = tables.map(function (t) {
+        return (t.cols || []).map(function (c) { return c.id; });
+      });
+
+      function formatCell(val) {
+        if (val == null) return '<span class="dt-cell-inner">—</span>';
+        if (typeof val === 'string') return '<span class="dt-cell-inner">' + esc(val) + '</span>';
+        var pill = val.tone
+          ? '<span class="hl-pill hl-' + esc(val.tone) + '">' + esc(val.text) + '</span>'
+          : '<strong>' + esc(val.text) + '</strong>';
+        var sub = val.sub ? '<div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">' + esc(val.sub) + '</div>' : '';
+        return '<span class="dt-cell-inner">' + pill + sub + '</span>';
+      }
+
+      function cellSignature(val) {
+        if (val == null) return '';
+        if (typeof val === 'string') return val;
+        return val.text || '';
+      }
+
+      function draw() {
+        var topToggles =
+          '<div class="dt-toolbar">' +
+          '<span style="font-size:12.5px;color:var(--text-muted);">點選欄位可篩選 PK 對象；右方一鍵凸顯差異或遮住考自己。</span>' +
+          '<div class="dt-toggles">' +
+          '<button type="button" class="dt-toggle-btn ' + (diffOnly ? 'active' : '') + ' js-diff-toggle">' +
+          (diffOnly ? '✓ 只凸顯差異中' : '凸顯差異列') + '</button>' +
+          '<button type="button" class="dt-toggle-btn ' + (blurMode ? 'active' : '') + ' js-blur-toggle">' +
+          (blurMode ? '✓ 遮字背誦中（點格偷看）' : '遮字背誦') + '</button>' +
+          '</div></div>';
+
+        var tablesHtml = tables.map(function (tbl, tIdx) {
+          var selIds = colSelections[tIdx];
+          var shownCols = (tbl.cols || []).filter(function (c) { return selIds.indexOf(c.id) >= 0; });
+
+          var chips = (tbl.cols || []).length > 2
+            ? '<div class="dt-chips" style="margin-bottom:8px;">' + tbl.cols.map(function (c) {
+                var on = selIds.indexOf(c.id) >= 0;
+                return '<button type="button" class="compare-chip ' + (on ? 'active' : '') + '" data-t="' + tIdx + '" data-col="' + esc(c.id) + '">' + esc(c.label) + '</button>';
+              }).join('') + '</div>'
+            : '';
+
+          var head = '<thead><tr><th>' + esc(tbl.rowHead || '比較項目') + '</th>' + shownCols.map(function (c) {
+            return '<th>' + esc(c.label) + (c.sub ? '<div style="font-size:11px;font-weight:500;color:var(--text-muted);">' + esc(c.sub) + '</div>' : '') + '</th>';
+          }).join('') + '</tr></thead>';
+
+          var body = '<tbody>' + (tbl.rows || []).map(function (row) {
+            var sigs = shownCols.map(function (c) { return cellSignature(row.values[c.id]); });
+            var uniq = {};
+            sigs.forEach(function (s) { uniq[s] = true; });
+            var isDiff = Object.keys(uniq).length > 1;
+            var rowCls = isDiff ? 'is-diff' : 'is-same';
+            var diffBadge = (diffOnly && isDiff && shownCols.length >= 2) ? '<span class="dt-diff-mark">異</span>' : '';
+            var cells = shownCols.map(function (c) {
+              var blurCls = blurMode ? 'dt-cell-blur' : '';
+              return '<td class="' + blurCls + '">' + formatCell(row.values[c.id]) + '</td>';
+            }).join('');
+            return '<tr class="' + rowCls + '"><th>' + esc(row.label) + diffBadge + '</th>' + cells + '</tr>';
+          }).join('') + '</tbody>';
+
+          return (tbl.title ? '<div class="dt-section-title"><span>' + esc(tbl.title) + '</span>' + (tbl.badge ? '<span class="pill pill-accent">' + esc(tbl.badge) + '</span>' : '') + '</div>' : '') +
+            chips +
+            '<div class="dt-scroll ' + (diffOnly ? 'diff-only' : '') + '"><table class="dt-table">' + head + body + '</table></div>' +
+            (tbl.note ? '<div class="sheet-callout">' + esc(tbl.note) + '</div>' : '');
+        }).join('');
+
+        el.innerHTML = topToggles + tablesHtml + (data.note ? renderDetailPanel(data.note) : '');
+
+        el.querySelector('.js-diff-toggle').addEventListener('click', function () {
+          diffOnly = !diffOnly;
+          draw();
+        });
+        el.querySelector('.js-blur-toggle').addEventListener('click', function () {
+          blurMode = !blurMode;
+          draw();
+        });
+        el.querySelectorAll('.compare-chip').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tIdx = Number(btn.getAttribute('data-t'));
+            var cid = btn.getAttribute('data-col');
+            var arr = colSelections[tIdx];
+            var i = arr.indexOf(cid);
+            if (i >= 0) {
+              if (arr.length > 2) arr.splice(i, 1);
+            } else {
+              arr.push(cid);
+            }
+            draw();
+          });
+        });
+        el.querySelectorAll('.dt-cell-blur').forEach(function (td) {
+          td.addEventListener('click', function () { td.classList.toggle('revealed'); });
+        });
+      }
+      draw();
+    },
+
+    /* ---------- Side-by-Side Route Flow Cards (e.g. 過境 vs 轉口, BOT) ---------- */
+    routeCompare: function (el, data) {
+      var routes = data.routes || [];
+      var cards = routes.map(function (r) {
+        var steps = (r.steps || []).map(function (st, idx) {
+          var arrow = idx < r.steps.length - 1 ? '<span class="route-arrow">➜</span>' : '';
+          return '<span class="route-stop ' + (st.key ? 'is-key' : '') + '">' + esc(st.text) + '</span>' + arrow;
+        }).join('');
+        return '<div class="route-card" style="--r-color:' + esc(r.color || 'var(--ch-color)') + ';">' +
+          '<div class="route-card-head"><h4>' + esc(r.title) + '</h4>' +
+          (r.badge ? '<span class="hl-pill hl-' + esc(r.tone || 'blue') + '">' + esc(r.badge) + '</span>' : '') +
+          '</div>' +
+          '<div class="route-chain">' + steps + '</div>' +
+          (r.note ? '<div class="route-note">' + esc(r.note) + '</div>' : '') +
+          '</div>';
+      }).join('');
+
+      el.innerHTML = '<div class="route-grid">' + cards + '</div>' +
+        (data.extraTable ? '<div class="js-extra-table" style="margin-top:18px;"></div>' : '') +
+        (data.note ? renderDetailPanel(data.note) : '');
+
+      if (data.extraTable) {
+        RENDERERS.diffTable(el.querySelector('.js-extra-table'), { tables: [data.extraTable] });
+      }
+    },
+
+    /* ---------- All-Visible Visual Cheat-Sheet (No click-to-read hiding!) ---------- */
+    sheet: function (el, data) {
+      var blocks = data.blocks || [];
+      var html = blocks.map(function (b, bIdx) {
+        var head = '<div class="sheet-block-head"><h3>' + esc(b.title) +
+          (b.badge ? ' <span class="hl-pill hl-' + esc(b.tone || 'blue') + '">' + esc(b.badge) + '</span>' : '') +
+          '</h3>' + (b.sub ? '<span style="font-size:12.5px;color:var(--text-muted);">' + esc(b.sub) + '</span>' : '') + '</div>';
+
+        var body = '';
+        if (b.kind === 'cards') {
+          body = '<div class="sheet-card-grid">' + (b.items || []).map(function (it) {
+            return '<div class="sheet-mini-card" style="--card-c:' + esc(it.color || 'var(--ch-color)') + ';">' +
+              (it.badge ? '<div><span class="hl-pill hl-' + esc(it.tone || 'blue') + '">' + esc(it.badge) + '</span></div>' : '') +
+              '<strong>' + esc(it.title) + '</strong>' +
+              (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') +
+              (it.example ? '<p style="color:var(--text-muted);font-size:11.5px;">例：' + esc(it.example) + '</p>' : '') +
+              '</div>';
+          }).join('') + '</div>';
+        } else if (b.kind === 'table' || b.kind === 'routes') {
+          body = '<div class="js-sheet-sub-' + bIdx + '"></div>';
+        }
+
+        var callout = b.callout ? '<div class="sheet-callout">' + esc(b.callout) + '</div>' : '';
+        return '<div class="sheet-block">' + head + body + callout + '</div>';
+      }).join('');
+
+      el.innerHTML = '<div class="sheet-stack">' + html + '</div>';
+
+      blocks.forEach(function (b, bIdx) {
+        var mount = el.querySelector('.js-sheet-sub-' + bIdx);
+        if (!mount) return;
+        if (b.kind === 'table') {
+          RENDERERS.diffTable(mount, { tables: [b.table] });
+        } else if (b.kind === 'routes') {
+          RENDERERS.routeCompare(mount, b.routeData);
+        }
+      });
     }
   };
 

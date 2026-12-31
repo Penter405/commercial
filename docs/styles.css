@@ -3029,3 +3029,344 @@ a:focus-visible,
     height: 34px;
   }
 }
+
+/* ============================================================================
+   v4 Visual Cheat-Sheet, Diff-Highlight Table & Route Comparison Components
+   Goal: Beat static PDF clarity — everything visible at once + interactive diff
+         highlight + column PK filter + click-to-peek active recall blur!
+   ============================================================================ */
+
+.dt-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dt-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dt-toggle-btn {
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all 0.14s ease;
+}
+
+.dt-toggle-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.dt-toggle-btn.active {
+  border-color: var(--ch-color, var(--accent));
+  background: var(--ch-soft, var(--accent-soft));
+  color: var(--ch-color, var(--accent));
+}
+
+.dt-section-title {
+  margin: 18px 0 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dt-section-title:first-child {
+  margin-top: 0;
+}
+
+.dt-scroll {
+  overflow-x: auto;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 560px;
+}
+
+.dt-table th,
+.dt-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.45;
+  transition: opacity 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+
+.dt-table th:last-child,
+.dt-table td:last-child {
+  border-right: none;
+}
+
+.dt-table tbody tr:last-child th,
+.dt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dt-table thead th {
+  background: var(--ch-soft, var(--surface-muted));
+  color: var(--text);
+  font-weight: 800;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.dt-table thead th:first-child,
+.dt-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-weight: 700;
+  text-align: left;
+  min-width: 104px;
+  max-width: 140px;
+  border-right: 1.5px solid var(--border-strong);
+}
+
+.dt-table thead th:first-child {
+  background: var(--surface-muted);
+}
+
+.dt-table tbody tr.is-same {
+  transition: opacity 0.2s ease;
+}
+
+.dt-scroll.diff-only tr.is-same {
+  opacity: 0.34;
+}
+
+.dt-scroll.diff-only tr.is-diff th {
+  background: var(--ch-soft, var(--accent-soft));
+  color: var(--ch-color, var(--accent));
+}
+
+.dt-diff-mark {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  vertical-align: middle;
+}
+
+.dt-table tbody td.dt-cell-blur {
+  cursor: pointer;
+  position: relative;
+}
+
+.dt-table tbody td.dt-cell-blur .dt-cell-inner {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.16s ease;
+}
+
+.dt-table tbody td.dt-cell-blur:hover .dt-cell-inner,
+.dt-table tbody td.dt-cell-blur.revealed .dt-cell-inner {
+  filter: none;
+  user-select: auto;
+}
+
+/* Semantic highlight badges inside tables & cheat sheets */
+.hl-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.hl-green { background: var(--success-soft); color: var(--success); }
+.hl-red { background: var(--danger-soft); color: var(--danger); }
+.hl-blue { background: rgba(37, 99, 235, 0.12); color: #2563eb; }
+.hl-amber { background: var(--warning-soft); color: var(--warning); }
+.hl-purple { background: rgba(124, 58, 237, 0.12); color: #7c3aed; }
+.hl-gray { background: var(--surface-muted); color: var(--text-secondary); }
+
+[data-theme="dark"] .hl-blue { background: rgba(96, 165, 250, 0.18); color: #60a5fa; }
+[data-theme="dark"] .hl-purple { background: rgba(167, 139, 250, 0.18); color: #a78bfa; }
+
+/* ---------- Inline Route Diagram Cards (e.g. 過境 vs 轉口, BOT) ---------- */
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.route-card {
+  border: 1.5px solid var(--border);
+  border-top: 4px solid var(--r-color, var(--ch-color));
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.route-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.route-card-head h4 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.route-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 11px;
+  background: var(--surface-muted);
+}
+
+.route-stop {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.route-stop.is-key {
+  background: var(--ch-soft);
+  border-color: var(--r-color, var(--ch-color));
+  color: var(--r-color, var(--ch-color));
+}
+
+.route-arrow {
+  font-weight: 800;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.route-note {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* ---------- All-Visible Visual Cheat-Sheet Blocks ---------- */
+.sheet-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sheet-block {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  background: var(--surface-hover);
+}
+
+.sheet-block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sheet-block-head h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.sheet-mini-card {
+  border: 1px solid var(--border);
+  border-top: 3.5px solid var(--card-c, var(--ch-color));
+  border-radius: 11px;
+  padding: 12px 13px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sheet-mini-card strong {
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.sheet-mini-card p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.sheet-callout {
+  margin-top: 10px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--warning-soft);
+  border-left: 4px solid var(--warning);
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .dt-table {
+    font-size: 12.5px;
+  }
+  .dt-table th,
+  .dt-table td {
+    padding: 8px 9px;
+  }
+  .sheet-card-grid {
+    grid-template-columns: 1fr;
+  }
+}

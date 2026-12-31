@@ -18,39 +18,50 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'conditions',
       shortTitle: '意義・條件・要素',
       title: '商業的意義、四項成立條件與五大要素',
-      subtitle: '廣義商業＝固有（買賣）＋輔助（金融・仲介・運輸・倉儲）；成立缺一不可的四條件。',
+      subtitle: '全部攤開一目了然！先看狹義 vs 廣義，再看「成立 ✓ vs 不成立 ✕」對照。',
       mnemonic: '四條件口訣：營（營利）・交（交易）・願（自願）・法（合法）',
       hot: true,
       diagram: {
-        type: 'tree',
-        branches: [
+        type: 'sheet',
+        blocks: [
           {
-            label: '四項成立條件',
-            summary: '必須「同時符合」四項，才能構成商業活動。',
-            children: [
-              { badge: '條件 1', title: '以營利為目的', sub: '追求合理利潤', desc: '排除純公益慈善或無償義賣（所得全捐）。', example: '咖啡廳賣飲品賺取利潤（✓）；義賣所得全數捐出（✕）。' },
-              { badge: '條件 2', title: '發生交易行為', sub: '所有權／等價交換', desc: '必須牽涉買賣或勞務對價交換，單方贈與不算。', example: '向書店買漫畫（✓）；送朋友一本漫畫（✕）。' },
-              { badge: '條件 3', title: '出於雙方自願', sub: '買賣合意', desc: '建立在雙方自由同意的基礎上，強迫推銷或掠奪不算。', example: '雙方議價成交（✓）；暴力脅迫低價讓售（✕）。' },
-              { badge: '條件 4', title: '符合法律規範', sub: '合法交易', desc: '違禁品、詐欺、地下簽賭或違法轉售黃牛票皆不算。', example: '合法彩券行售券（✓）；私下販售非法改裝品（✕）。' }
+            kind: 'cards',
+            title: '狹義 vs 廣義商業',
+            badge: '範圍差異',
+            items: [
+              { badge: '狹義（固有商業）', tone: 'blue', title: '直接買賣商品', desc: '批發業、零售業等直接賺取價差的行業。' },
+              { badge: '廣義商業', tone: 'green', color: 'var(--success)', title: '固有 ＋ 輔助商業', desc: '額外包含間接促成交易的：金融、仲介、運輸、倉儲業。' }
             ]
           },
           {
-            label: '狹義 vs 廣義商業',
-            summary: '關鍵在於有沒有包含間接促成交易的「輔助商業」。',
-            children: [
-              { badge: '狹義（固有商業）', title: '直接買賣商品', sub: '批發業・零售業', desc: '直接從事商品買賣賺取價差的行業。' },
-              { badge: '廣義商業', title: '固有 ＋ 輔助商業', sub: '間接促成交易完成', desc: '除買賣業外，還包含協助交易順利完成的金融、仲介、運輸、倉儲業。' }
-            ]
+            kind: 'table',
+            title: '商業活動成立四條件（缺一不可）',
+            badge: '✓ vs ✕ 對照',
+            tone: 'amber',
+            table: {
+              rowHead: '條件',
+              cols: [
+                { id: 'desc', label: '核心要求' },
+                { id: 'ok', label: '成立案例 ✓' },
+                { id: 'no', label: '不成立案例 ✕' }
+              ],
+              rows: [
+                { label: '1. 以營利為目的', values: { desc: '追求合理利潤', ok: { text: '✓ 超商售鮮奶獲利', tone: 'green' }, no: { text: '✕ 義賣所得全數捐出', tone: 'red' } } },
+                { label: '2. 發生交易行為', values: { desc: '有償交換／移轉所有權', ok: { text: '✓ 付費購買吉他', tone: 'green' }, no: { text: '✕ 免費贈送親友禮物', tone: 'red' } } },
+                { label: '3. 出於雙方自願', values: { desc: '買賣雙方合意', ok: { text: '✓ 雙方議價成交', tone: 'green' }, no: { text: '✕ 脅迫對方低價讓售', tone: 'red' } } },
+                { label: '4. 符合法律規範', values: { desc: '必須合法合規', ok: { text: '✓ 合法彩券行售券', tone: 'green' }, no: { text: '✕ 地下簽賭／黃牛票', tone: 'red' } } }
+              ]
+            }
           },
           {
-            label: '五大經營要素',
-            summary: '商業運作缺一不可的五項基礎元素。',
-            children: [
-              { badge: '要素 1', title: '商品', sub: '有形物品＋無形勞務', desc: '企業用來販售獲利的標的物（如手機、教學服務）。' },
-              { badge: '要素 2', title: '勞力', sub: '體力＋腦力知識', desc: '經營者的經驗、技術證照與員工的心力付出。' },
-              { badge: '要素 3', title: '資本', sub: '有形＋無形資本', desc: '有形（資金、機器、原料）與無形（商標、專利權）。' },
-              { badge: '要素 4', title: '商業信用（商譽）', sub: '債權人信賴度', desc: '憑償債信譽取得的資金融通，如賒購或銀行融資。' },
-              { badge: '要素 5', title: '商業組織', sub: '整合運用各要素', desc: '結合前四項要素並有效運作的營利團體。' }
+            kind: 'cards',
+            title: '商業經營五大基本要素',
+            items: [
+              { badge: '要素 1', title: '商品', desc: '有形物品（手機）＋無形勞務（課程）。' },
+              { badge: '要素 2', title: '勞力', desc: '體力勞動＋腦力知識與專業證照。' },
+              { badge: '要素 3', title: '資本', desc: '有形（資金機器）＋無形（商標專利）。' },
+              { badge: '要素 4', title: '商業信用（商譽）', desc: '憑償債信賴取得賒購與銀行借貸。' },
+              { badge: '要素 5', title: '商業組織', desc: '整合前四項要素並運作之營利團體。' }
             ]
           }
         ]
@@ -59,70 +70,118 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'utilities',
       shortTitle: '生產與效用',
-      title: '四種生產與六種效用轉換鏈',
-      subtitle: '從天然資源一路到消費者手中；特別注意金融業與倉儲業皆創造「時間效用」。',
+      title: '四種生產與六種效用全景對照',
+      subtitle: '直接看出每種生產「做什麼動作」以及「創增哪一種效用」。',
       mnemonic: '商業三效用：零售＝產權｜運輸＝地域（空間）｜倉儲與金融＝時間',
       hot: true,
       diagram: {
-        type: 'flow',
-        items: [
-          { badge: '原始生產', title: '原始（本源）效用', sub: '農林漁牧礦', desc: '直接採集、開發自然資源的生產活動。', example: '果農採收梨子、漁民出海捕撈。', tags: ['原料生產', '自然資源'] },
-          { badge: '形式生產', title: '形式效用', sub: '加工製造業', desc: '改變原料外型、性質或組合成為新商品。', example: '將生豆烘焙研磨成即溶咖啡粉。', tags: ['工業生產', '改變形態'] },
-          { badge: '勞務生產', title: '勞務效用', sub: '服務業', desc: '提供無形專業技術或服務以獲取報酬。', example: '醫師看診、教師授課、剪髮造型。', tags: ['無形服務', '專業技術'] },
-          { badge: '商業生產', title: '產權 / 地域 / 時間', sub: '零售・運輸・倉儲金融', desc: '連結生產與消費，包含所有權移轉（零售）、空間移動（運輸）、跨期保存或融資（倉儲・金融）。', example: '銀行提供貸款讓人提早買屋（時間效用）。', tags: ['所有權/占有效用', '空間/地方效用', '時間效用'] }
+        type: 'diffTable',
+        tables: [
+          {
+            rowHead: '生產種類',
+            cols: [
+              { id: 'action', label: '做什麼事' },
+              { id: 'utility', label: '創增效用' },
+              { id: 'industry', label: '代表行業' },
+              { id: 'ex', label: '原創短例' }
+            ],
+            rows: [
+              { label: '原始生產', values: { action: '直接利用自然資源', utility: { text: '原始（本源）效用', tone: 'blue' }, industry: '農・林・漁・牧・礦', ex: '茶農採收茶葉' } },
+              { label: '形式生產', values: { action: '加工改變形態性質', utility: { text: '形式效用', tone: 'purple' }, industry: '加工業・製造業', ex: '鮮果烘成水果乾' } },
+              { label: '勞務生產', values: { action: '提供無形專業服務', utility: { text: '勞務效用', tone: 'amber' }, industry: '各類服務業', ex: '醫師看診／理髮' } },
+              { label: '商業生產①', values: { action: '買賣移轉擁有權', utility: { text: '所有權（產權／占有）', tone: 'green' }, industry: '批發・零售業', ex: '超商結帳給顧客' } },
+              { label: '商業生產②', values: { action: '改變商品儲存地點', utility: { text: '地域（空間／地方）', tone: 'green' }, industry: '運輸・物流業', ex: '產地運往都會門市' } },
+              { label: '商業生產③', values: { action: '跨期保存／提前融資', utility: { text: '時間效用', tone: 'green' }, industry: '倉儲業・金融業', ex: '冷凍跨季／貸款買房' } }
+            ],
+            note: '必考提醒：除了「倉儲業」，「金融業」透過資金融通提前滿足購買力，也是創造「時間效用」！'
+          }
         ]
       }
     },
     {
       id: 'evolution-money',
       shortTitle: '交易與貨幣演進',
-      title: '交易三時期 & 貨幣六時期（經濟學判別）',
-      subtitle: '統測常考陷阱：經濟學上「支票不算貨幣，支票存款才算」；塑膠／虛擬貨幣也不算貨幣！',
-      mnemonic: '不是貨幣三兄弟：支票（票據）・塑膠貨幣（卡）・虛擬貨幣（比特幣）',
+      title: '貨幣六時期 × 經濟學「是 / 不是貨幣」紅綠燈表',
+      subtitle: '一眼分辨綠燈「是貨幣」與紅燈「非貨幣」陷阱！',
+      mnemonic: '非貨幣三兄弟：支票（單張票據）・塑膠貨幣（卡）・虛擬貨幣（比特幣）',
       hot: true,
       diagram: {
-        type: 'spectrum',
-        leftEnd: '直接交換／實體貨幣',
-        rightEnd: '信用延期／數位與虛擬',
-        items: [
-          { badge: '是貨幣', title: '商品貨幣', sub: '貝殼・皮革', desc: '物物交易後最早以實物兼作交易媒介，具自身價值。', tags: ['貨幣交易時期', '屬經濟學貨幣'] },
-          { badge: '是貨幣', title: '金屬貨幣', sub: '金・銀・銅', desc: '方便分割與保存，具有共同價值計算標準。', tags: ['貨幣交易時期', '屬經濟學貨幣'] },
-          { badge: '是貨幣', title: '信用貨幣', sub: '紙鈔・鑄幣・活存/支存', desc: '中國北宋「交子」為世界最早紙幣。注意：支票存款算貨幣，但單張「支票」不算！', tags: ['北宋交子', '支存 ✓／支票 ✕'] },
-          { badge: '非貨幣！', title: '塑膠貨幣', sub: '信用卡・簽帳卡', desc: '屬信用交易時期的延遲支付工具，經濟學上不具價值儲藏功能，故不算貨幣。', tags: ['信用交易時期', '非經濟學貨幣'] },
-          { badge: '是貨幣', title: '電子貨幣', sub: '儲值卡・電子錢包', desc: '將貨幣價值預先儲存在晶片卡或電子帳戶中。', tags: ['貨幣交易時期', '屬經濟學貨幣'] },
-          { badge: '非貨幣！', title: '虛擬貨幣', sub: '比特幣・乙太幣', desc: '價格波動劇烈且缺乏穩定價值儲藏與法償力，經濟學上不屬於貨幣。', tags: ['加密資產', '非經濟學貨幣'] }
+        type: 'diffTable',
+        tables: [
+          {
+            rowHead: '交易方式演進',
+            cols: [
+              { id: 'barter', label: '物物交易（直接）' },
+              { id: 'money', label: '貨幣交易（間接）' },
+              { id: 'credit', label: '信用交易（延期）' }
+            ],
+            rows: [
+              { label: '核心工具', values: { barter: '以物易物（無媒介）', money: '貝殼・金銀・紙鈔・電子貨幣', credit: '支票・信用卡・簽帳卡' } },
+              { label: '優點', values: { barter: '免透過媒介', money: { text: '具共同價值計算標準', tone: 'green' }, credit: { text: '延期支付・方便免帶現', tone: 'green' } } },
+              { label: '缺點', values: { barter: { text: '無統一標準・不易儲存', tone: 'red' }, money: '攜帶風險高・點收不便', credit: { text: '易過度消費造成透支', tone: 'red' } } }
+            ]
+          },
+          {
+            title: '貨幣六時期：經濟學上到底算不算貨幣？',
+            badge: '超高頻陷阱',
+            rowHead: '類型',
+            cols: [
+              { id: 'tools', label: '代表工具' },
+              { id: 'period', label: '所屬交易時期' },
+              { id: 'isMoney', label: '經濟學貨幣？' }
+            ],
+            rows: [
+              { label: '1. 商品貨幣', values: { tools: '貝殼、皮革、牲畜', period: '貨幣交易時期', isMoney: { text: '✓ 是貨幣', tone: 'green' } } },
+              { label: '2. 金屬貨幣', values: { tools: '金、銀、銅鑄幣', period: '貨幣交易時期', isMoney: { text: '✓ 是貨幣', tone: 'green' } } },
+              { label: '3. 信用貨幣', values: { tools: '紙鈔(北宋交子)・鑄幣・支存・活存', period: '貨幣交易時期', isMoney: { text: '✓ 是貨幣（單張支票✕）', tone: 'green' } } },
+              { label: '4. 塑膠貨幣', values: { tools: '信用卡、簽帳卡', period: { text: '信用交易時期', tone: 'amber' }, isMoney: { text: '✕ 非貨幣', tone: 'red' } } },
+              { label: '5. 電子貨幣', values: { tools: '儲值卡、電子錢包餘額', period: '貨幣交易時期', isMoney: { text: '✓ 是貨幣', tone: 'green' } } },
+              { label: '6. 虛擬貨幣', values: { tools: '比特幣、乙太幣', period: '加密資產', isMoney: { text: '✕ 非貨幣（無穩定儲藏）', tone: 'red' } } }
+            ]
+          }
         ]
       }
     },
     {
       id: 'evolution-prod',
       shortTitle: '產銷與經濟演進',
-      title: '產銷經營五時期 & 商業價值四時期',
-      subtitle: '分辨「手工業＝產消分離」、「茅舍＝產銷分離」、「工廠＝複式簿記」。',
+      title: '產銷經營五時期 & 商業價值四時期對照表',
+      subtitle: '兩張表並列直看，一秒抓出「分離的是消還是銷」以及「附加價值高低」。',
       mnemonic: '手工業分離「消」費・茅舍分離「銷」售・工廠誕生「複式簿記」',
       hot: true,
       diagram: {
-        type: 'tree',
-        branches: [
+        type: 'diffTable',
+        tables: [
           {
-            label: '產銷經營五時期',
-            summary: '依生產主體與管理制度演進區分。',
-            children: [
-              { badge: '自給自足', title: '家庭生產時期', sub: '產銷合一', desc: '以家庭成員與農產品為主，多餘才物物交換。' },
-              { badge: '5～15 世紀', title: '手工業生產時期', sub: '產「消」分離・同業公會', desc: '專業工匠自備工具為客人訂製，出現類似同業公會組織。' },
-              { badge: '16～17 世紀', title: '茅舍生產時期', sub: '產「銷」分離・代工包銷', desc: '商人給原料負責賣，工人僅加工，會計與管理萌芽（工廠前身）。' },
-              { badge: '18 世紀', title: '工廠生產時期', sub: '機器分工・複式簿記', desc: '機器取代人力、重視成本效益，誕生借貸平衡的「複式簿記」制度。' },
-              { badge: '19 世紀後', title: '現代化生產時期', sub: '公司組織・多角化', desc: '資本大眾化、國際化、自動化、網路化與商品客製化。' }
+            title: '一、產銷經營五時期',
+            rowHead: '時期',
+            cols: [
+              { id: 'time', label: '年代' },
+              { id: 'sep', label: '關鍵特徵' },
+              { id: 'milestone', label: '代表制度／產物' }
+            ],
+            rows: [
+              { label: '家庭生產', values: { time: '早期', sep: { text: '產・消合一', tone: 'gray' }, milestone: '自給自足・多餘物物交換' } },
+              { label: '手工業生產', values: { time: '5～15 世紀', sep: { text: '產「消」分離', tone: 'blue' }, milestone: '出現類似「同業公會」' } },
+              { label: '茅舍生產', values: { time: '16～17 世紀', sep: { text: '產「銷」分離', tone: 'purple' }, milestone: '商人供料包銷・工廠前身' } },
+              { label: '工廠生產', values: { time: '18 世紀', sep: { text: '機器專業分工', tone: 'amber' }, milestone: '誕生「複式簿記」制度' } },
+              { label: '現代化生產', values: { time: '19 世紀後', sep: { text: '多角化・客製化', tone: 'green' }, milestone: '公司組織大量出現' } }
             ]
           },
           {
-            label: '商業價值四時期',
-            summary: '從第一級到第四級產業，附加價值由低到高。',
-            children: [
-              { badge: '第一級・低價值', title: '農業經濟', sub: '原始生產', desc: '初級產品、純粹自給自足（如農夫種稻自食）。' },
-              { badge: '第二級', title: '工業經濟', sub: '形式生產', desc: '標準化量產、重視產品實用功能（如成衣廠量產服飾）。' },
-              { badge: '第三級', title: '服務業經濟', sub: '勞務生產', desc: '客製化產品、重視服務品質（如量身訂做西裝）。' },
-              { badge: '第四級・高價值', title: '體驗經濟', sub: '豐富顧客感受', desc: '個性化與情感體驗訴求（如觀光工廠 DIY 體驗）。' }
+            title: '二、商業（經濟）價值四時期',
+            rowHead: '時期',
+            cols: [
+              { id: 'lv', label: '產業層級' },
+              { id: 'prod', label: '生產／產品特色' },
+              { id: 'val', label: '訴求與附加價值' },
+              { id: 'ex', label: '原創短例' }
+            ],
+            rows: [
+              { label: '農業經濟', values: { lv: '第一級', prod: '原始生產・初級品', val: { text: '自給自足（低價值）', tone: 'gray' }, ex: '種稻自食' } },
+              { label: '工業經濟', values: { lv: '第二級', prod: '形式生產・標準化', val: { text: '重視功能（中）', tone: 'blue' }, ex: '量產素色制服' } },
+              { label: '服務業經濟', values: { lv: '第三級', prod: '勞務生產・客製化', val: { text: '重視品質（中高）', tone: 'purple' }, ex: '量身訂製西裝' } },
+              { label: '體驗經濟', values: { lv: '第四級', prod: '豐富顧客個性感受', val: { text: '重視體驗（高價值）', tone: 'green' }, ex: '觀光工廠 DIY' } }
             ]
           }
         ]
@@ -131,39 +190,51 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'orgs',
       shortTitle: '商業組織與法人',
-      title: '商號、有限合夥、五種公司與法人二分',
-      subtitle: '掌握法人資格、出資人數、清償責任、股權轉讓與表決權五大考點。',
+      title: '商號 & 五種公司全景差異對照表（勝過紙本！）',
+      subtitle: '可點「凸顯差異列」只看不同點、點上方標籤抓 2 家 PK、或按「遮字背誦」點格自測！',
+      mnemonic: '無限＝連帶無限・全體同意轉｜有限＝出資額為限・過半同意轉｜股份＝自由轉・1股1權',
       hot: true,
       diagram: {
-        type: 'tree',
-        branches: [
+        type: 'diffTable',
+        tables: [
           {
-            label: '獨資・合夥・有限合夥',
-            summary: '特別注意：獨資、合夥「無法人資格」，有限合夥是「社團法人」。',
-            children: [
-              { badge: '非法人・1 人', title: '獨資', sub: '無限清償責任', desc: '依商業登記法設立，個人獨資自負盈虧，股權可自由轉讓。' },
-              { badge: '非法人・2 人+', title: '合夥', sub: '連帶無限責任', desc: '依商業登記法設立，任一人無力償還他人須扛全責；轉讓須全體同意。' },
-              { badge: '社團法人', title: '有限合夥', sub: '普通無限＋有限', desc: '依有限合夥法設立，至少 1 名普通合夥人（無限）＋ 1 名有限合夥人（出資額為限）。' }
+            title: '表一：獨資 / 合夥 / 有限合夥',
+            badge: '重點在法人資格',
+            rowHead: '比較項目',
+            cols: [
+              { id: 'sole', label: '獨資' },
+              { id: 'part', label: '合夥' },
+              { id: 'lp', label: '有限合夥' }
+            ],
+            rows: [
+              { label: '設立法源', values: { sole: '商業登記法', part: '商業登記法', lp: { text: '有限合夥法', tone: 'purple' } } },
+              { label: '法人資格', values: { sole: { text: '✕ 無法人', tone: 'red' }, part: { text: '✕ 無法人', tone: 'red' }, lp: { text: '✓ 社團法人', tone: 'green' } } },
+              { label: '出資人數', values: { sole: '1 人', part: '2 人以上', lp: '1 普通 ＋ 1 有限以上' } },
+              { label: '清償責任', values: { sole: { text: '無限責任', tone: 'blue' }, part: { text: '連帶無限責任', tone: 'blue' }, lp: { text: '普通連帶無限／有限出資額為限', tone: 'amber' } } },
+              { label: '股權轉讓', values: { sole: '自由轉讓', part: '全體同意', lp: '全體同意或依契約' } },
+              { label: '表決權', values: { sole: '獨自決定', part: '1 人 1 權', lp: '1 人 1 權' } }
             ]
           },
           {
-            label: '五種公司（公司法）',
-            summary: '全具「社團法人」資格；股份轉讓與表決權（1人1權 vs 1股1權）常考！',
-            children: [
-              { badge: '2 人+・1人1權', title: '無限公司', sub: '連帶無限・全體同意轉讓', desc: '全部股東負連帶無限責任，高度重視彼此信任。' },
-              { badge: '1 人+・1人1權', title: '有限公司', sub: '出資額為限・過半數同意', desc: '我國中小企業主流，最低只需 1 人股東即可設立。' },
-              { badge: '1無限+1有限', title: '兩合公司', sub: '混合責任', desc: '由無限責任股東與有限責任股東共同組成。' },
-              { badge: '1 人+・1股1權', title: '股份有限公司', sub: '自由轉讓・可公開發行', desc: '公開發行助於資本大眾化、所有權與經營權分離。' },
-              { badge: '股東 ≤ 50 人', title: '閉鎖性股份有限公司', sub: '不公開・轉讓受限', desc: '可於章程訂定 1 股多權，適合新創團隊與家族企業。' }
-            ]
-          },
-          {
-            label: '社團 vs 財團法人',
-            summary: '看成立基礎是「社員（人）」還是「財產」。',
-            children: [
-              { badge: '以人為基礎', title: '社團法人', sub: '營利或公益皆可', desc: '例：公司、有限合夥、政黨、工會。' },
-              { badge: '以財產為基礎', title: '財團法人', sub: '僅限非營利公益', desc: '例：文教基金會、慈善基金會。' }
-            ]
+            title: '表二：五種公司完整 PK（全依公司法・全為社團法人）',
+            badge: '必考核心表',
+            rowHead: '比較項目',
+            cols: [
+              { id: 'unl', label: '無限公司' },
+              { id: 'ltd', label: '有限公司' },
+              { id: 'mix', label: '兩合公司' },
+              { id: 'pub', label: '股份有限公司' },
+              { id: 'cls', label: '閉鎖性股份' }
+            ],
+            rows: [
+              { label: '法人資格', values: { unl: '社團法人', ltd: '社團法人', mix: '社團法人', pub: '社團法人', cls: '社團法人' } },
+              { label: '最低人數', values: { unl: '2 人以上', ltd: { text: '1 人以上', tone: 'green' }, mix: '1 無限 + 1 有限', pub: '2 人(或政府/法人1人)', cls: { text: '股東 ≤ 50 人', tone: 'amber' } } },
+              { label: '債務清償責任', values: { unl: { text: '連帶無限', tone: 'blue' }, ltd: { text: '出資額為限', tone: 'green' }, mix: { text: '無限：連帶／有限：出資額', tone: 'amber' }, pub: { text: '出資額為限', tone: 'green' }, cls: { text: '出資額為限', tone: 'green' } } },
+              { label: '股權轉讓限制', values: { unl: { text: '全體同意', tone: 'red' }, ltd: { text: '過半數同意', tone: 'amber' }, mix: '無限全體／有限過半', pub: { text: '可自由轉讓', tone: 'green' }, cls: { text: '章程明定限制', tone: 'purple' } } },
+              { label: '表決權', values: { unl: '1 人 1 權', ltd: '1 人 1 權', mix: '1 人 1 權', pub: { text: '1 股 1 權', tone: 'blue' }, cls: { text: '1 股 1 權（可多權）', tone: 'purple' } } },
+              { label: '公開發行股票', values: { unl: '不可', ltd: '不可', mix: '不可', pub: { text: '✓ 可公開發行', tone: 'green' }, cls: { text: '✕ 不可公開發行', tone: 'red' } } }
+            ],
+            note: '法人二分速記：社團法人＝以「社員（人）」為基礎（營利/公益皆可，如公司）；財團法人＝以「財產」為基礎（僅限公益，如基金會）。'
           }
         ]
       }
@@ -171,67 +242,108 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'capital-trade',
       shortTitle: '資本・貿易・經營',
-      title: '資本來源（BOT）、通商區域（過境 vs 轉口）與五種經營商',
-      subtitle: '補齊原本遺漏的重要範圍分類！區分「借道」與「加工包裝」。',
+      title: '過境 vs 轉口視覺路線圖 & 五種經營商差異表',
+      subtitle: '直接看箭頭流程分辨「純借道」與「加工改包」，再用差異表秒分五商！',
       mnemonic: '過境＝借道不加工｜轉口＝加工再改裝｜BOT＝興建→營運→移轉',
       hot: true,
       diagram: {
-        type: 'tree',
-        branches: [
+        type: 'routeCompare',
+        routes: [
           {
-            label: '依資本來源（含 BOT）',
-            summary: '以政府持股比例是否超過 50% 作為公營／民營分界。',
-            children: [
-              { badge: '政府持股＞50%', title: '公營企業', sub: '如台電、中油', desc: '由政府出資且掌握過半股權經營之商業組織。' },
-              { badge: '私人出資', title: '民營企業', sub: '如一般零售公司', desc: '由私人出資並承擔風險之獨資、合夥或公司。' },
-              { badge: '政府＋民間', title: '公私合營 & BOT', sub: 'Build・Operate・Transfer', desc: 'BOT＝民間興建（Build）→特許營運（Operate）→期滿移轉政府（Transfer）。例：101 大樓、ETC、YouBike。' }
-            ]
+            title: '過境貿易',
+            badge: '純借道轉運',
+            tone: 'blue',
+            color: 'var(--link-0)',
+            steps: [
+              { text: '台灣（出口）' },
+              { text: '巴拿馬（純借道）', key: true },
+              { text: '美國（進口）' }
+            ],
+            note: '商品在第三國「沒有加工、沒有改包裝」，只是借道通過。'
           },
           {
-            label: '依通商區域',
-            summary: '過境與轉口貿易都是經由「第三國」，差異在於有無加工改包裝！',
-            children: [
-              { badge: '同一國家', title: '國內交易', sub: '境內買賣', desc: '買賣雙方皆在同一個國家境內完成交易。' },
-              { badge: '不同國家', title: '國際貿易', sub: '進口與出口', desc: '買賣雙方分處不同國家進行跨境商品交易。' },
-              { badge: '純借道轉運', title: '過境貿易', sub: '不加工不改包', desc: '賣方借道第三國轉運至買方國，對第三國而言即過境貿易。' },
-              { badge: '加工或改包裝', title: '轉口貿易', sub: '有加工再出口', desc: '商品先運往第三國加工或重新包裝後，再轉售至買方國。' }
-            ]
+            title: '轉口貿易',
+            badge: '有加工改包',
+            tone: 'purple',
+            color: 'var(--link-4)',
+            steps: [
+              { text: '台灣（出口）' },
+              { text: '越南（加工／改包裝）', key: true },
+              { text: '美國（進口）' }
+            ],
+            note: '商品先運往第三國進行加工或重包裝後，再轉售至買方國。'
           },
           {
-            label: '依經營方式（五商）',
-            summary: '先看「有無商品所有權」，再看「以誰的名義」經營。',
-            children: [
-              { badge: '有所有權', title: '自營商', sub: '自己買斷經營', desc: '擁有商品所有權、自負盈虧（例：傳統雜貨店）。' },
-              { badge: '無所有權', title: '代理商（代辦商）', sub: '以委託人名義', desc: '代委託人交易賺佣金（例：廣告代理商）。' },
-              { badge: '無所有權', title: '行紀商（牙行）', sub: '以自己名義買賣', desc: '受委託以自己名義從事動產買賣（例：報關行）。' },
-              { badge: '無所有權', title: '居間商（掮客）', sub: '居間撮合介紹', desc: '協調買賣雙方成交賺介紹費（例：房仲）。' },
-              { badge: '無所有權', title: '承攬商', sub: '以己名義承攬運送', desc: '接受委託負責商品運送業務（例：快遞公司）。' }
-            ]
+            title: 'BOT 公私合營模式',
+            badge: '政府＋民間',
+            tone: 'green',
+            color: 'var(--success)',
+            steps: [
+              { text: 'Build 民間興建', key: true },
+              { text: 'Operate 特許營運', key: true },
+              { text: 'Transfer 移轉政府' }
+            ],
+            note: '例：台北 101、ETC、YouBike。另：公營＝政府持股 ＞ 50%；民營＝私人出資。'
           }
-        ]
+        ],
+        extraTable: {
+          title: '依經營方式區分（五商比較）',
+          rowHead: '商業類型',
+          cols: [
+            { id: 'own', label: '商品所有權' },
+            { id: 'name', label: '交易名義' },
+            { id: 'earn', label: '主要收入／舉例' }
+          ],
+          rows: [
+            { label: '自營商', values: { own: { text: '✓ 有', tone: 'green' }, name: '自己名義', earn: '賺價差（雜貨店）' } },
+            { label: '代理商（代辦）', values: { own: { text: '✕ 無', tone: 'red' }, name: { text: '委託人名義', tone: 'blue' }, earn: '賺佣金（廣告代理）' } },
+            { label: '行紀商（牙行）', values: { own: { text: '✕ 無', tone: 'red' }, name: { text: '自己名義', tone: 'purple' }, earn: '動產買賣（報關行）' } },
+            { label: '居間商（掮客）', values: { own: { text: '✕ 無', tone: 'red' }, name: '撮合雙方', earn: '介紹費（房屋仲介）' } },
+            { label: '承攬商', values: { own: { text: '✕ 無', tone: 'red' }, name: { text: '自己名義', tone: 'purple' }, earn: '運送費（快遞公司）' } }
+          ]
+        }
       }
     },
     {
       id: 'traits',
       shortTitle: '現代特質與科技',
-      title: '現代商業九大特質 & 七大科技創新心智圖',
-      subtitle: '以「現代商業」為核心向外展開九大特質與最新數位概念（含共享經濟、無人商店）。',
+      title: '現代商業九大特質 & 七大科技創新總覽',
+      subtitle: '全部九大特質與七項數位科技直接攤開，免點來點去！',
       mnemonic: '專標大國業・人客多數（分工・標準・大眾・國際・業際・人性・客製・多角・數位）',
       hot: true,
       diagram: {
-        type: 'radial',
-        centerTitle: '現代商業',
-        centerSub: '九大特質',
-        items: [
-          { badge: '特質 1', short: '分工專業化', title: '分工專業化', desc: '將複雜流程拆解由專人負責，提高效率與品質。' },
-          { badge: '特質 2', short: '生產標準化', title: '生產標準化', desc: '依統一規格製造作業，確保品質穩定且便於量產。' },
-          { badge: '特質 3', short: '資本大眾化', title: '資本大眾化', desc: '股票公開發行向大眾募資，促成所有權與經營權分離。' },
-          { badge: '特質 4', short: '經營國際化', title: '經營國際化', desc: '突破國界進行跨國採購、設廠與行銷。' },
-          { badge: '特質 5', short: '業際整合化', title: '業際整合化', desc: '不同產業彼此跨業合作互補資源。' },
-          { badge: '特質 6', short: '管理人性化', title: '管理人性化', desc: '兼顧員工工作與家庭需求，如彈性上下班。' },
-          { badge: '特質 7', short: '商品客製化', title: '商品客製化', desc: '採小量多樣生產，替顧客量身訂做。' },
-          { badge: '特質 8', short: '經營多角化', title: '經營多角化', desc: '跨足多元跨領域事業以分散風險、擴大版圖。' },
-          { badge: '特質 9＋科技', short: '資訊數位化', title: '資訊數位化＆七大科技', desc: '大數據、FinTech、IoT 物聯網、AI 人工智慧、共享經濟（如共享住宿/車）、工業 4.0、無人商店。', tags: ['大數據', 'FinTech', 'IoT', 'AI', '共享經濟', '工業 4.0', '無人商店'] }
+        type: 'sheet',
+        blocks: [
+          {
+            kind: 'cards',
+            title: '現代商業九大特質',
+            items: [
+              { badge: '1', title: '分工專業化', desc: '拆分流程由專人負責，提高效率品質。' },
+              { badge: '2', title: '生產標準化', desc: '統一規格作業，確保品質穩定便量產。' },
+              { badge: '3', title: '資本大眾化', desc: '公開發行股票募資，兩權（所有/經營）分離。' },
+              { badge: '4', title: '經營國際化', desc: '跨國採購、設廠與全球行銷布局。' },
+              { badge: '5', title: '業際整合化', desc: '跨產業異業合作、互補彼此資源。' },
+              { badge: '6', title: '管理人性化', desc: '重視員工需求，例：彈性工時與家庭兼顧。' },
+              { badge: '7', title: '商品客製化', desc: '小量多樣生產，依個別偏好量身打造。' },
+              { badge: '8', title: '經營多角化', desc: '跨足多元事業版圖以分散單一風險。' },
+              { badge: '9', tone: 'green', color: 'var(--success)', title: '資訊數位化', desc: '電腦化、行動 App 與數位行銷取代紙本。' }
+            ]
+          },
+          {
+            kind: 'cards',
+            title: '七大科技創新應用',
+            badge: '常考新名詞',
+            tone: 'purple',
+            items: [
+              { badge: 'Big Data', tone: 'purple', title: '大數據', desc: '剖析龐大資料量，找出有價值的商業洞察。' },
+              { badge: 'FinTech', tone: 'purple', title: '金融科技', desc: '結合科技創新之金融服務與數位支付。' },
+              { badge: 'IoT', tone: 'purple', title: '物聯網', desc: '透過網路讓物品互聯以自動監控管理。' },
+              { badge: 'AI', tone: 'purple', title: '人工智慧', desc: '讓機器具備類似人類的推理與行為模式。' },
+              { badge: 'Sharing', tone: 'amber', title: '共享經濟', desc: '分享閒置資源給需求者以換取報酬（如共享單車/住宿）。' },
+              { badge: 'Industry 4.0', tone: 'blue', title: '工業 4.0', desc: '機器與機器自動傳輸訊息進行智慧製造。' },
+              { badge: 'Unmanned', tone: 'green', title: '無人商店', desc: '整合 AI 與 IoT，讓顧客自行完成結帳。' }
+            ]
+          }
         ]
       }
     },
@@ -239,7 +351,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'social-csr-dev',
       shortTitle: '社會角色・CSR演進',
       title: '商業四大社會角色 VS CSR 三大發展時期',
-      subtitle: '先分辨商業對「個人/社會/國家/世界」的影響，再看 CSR 如何從「只顧老闆」演進到「顧全社會」。',
+      subtitle: '左右並列看清「四個角色對象」與「CSR 負責範圍怎麼一步步變大」。',
       hot: true,
       diagram: {
         type: 'versus',
@@ -255,30 +367,41 @@ window.COMMERCIAL_CHAPTERS.push({
         },
         right: {
           title: 'CSR 觀念三大時期',
-          badge: '演進順序',
+          badge: '負責對象漸擴',
           tone: 'good',
           items: [
             { label: '1. 個人責任（商人時期）', value: '只對「企業主」負責・目標：最大利潤' },
-            { label: '2. 管理者責任（商業／信託管理）', value: '對「顧客/員工/老闆」負責（1930 年代）' },
-            { label: '3. 廠商責任（企業／生活品質）', value: '對「整個社會」負責・改善問題（1960 年代）' }
+            { label: '2. 管理者責任（商業／信託管理）', value: '對「顧客・員工・老闆」負責（1930 年代）' },
+            { label: '3. 廠商責任（企業／生活品質）', value: '對「整個社會」負責・主動改善問題（1960 年代）' }
           ]
         }
       }
     },
     {
       id: 'csr',
-      shortTitle: 'CSR 四層金字塔',
-      title: '企業社會責任金字塔與判斷原則',
-      subtitle: '最常混淆「倫理」vs「自由裁量」：沒做到會被罵→倫理；沒做到不會被罵→自由裁量！',
-      mnemonic: '經濟（錢）・法律（法）・倫理（社會期待・被動）・自由裁量（自願利他）',
+      shortTitle: 'CSR 四層判斷',
+      title: 'CSR 四層責任判斷速查表（最容易考「倫理 vs 自由裁量」）',
+      subtitle: '看最後一欄：沒做到「會被罵」＝倫理；沒做到「不會被罵」＝自由裁量！',
+      mnemonic: '經濟（錢）・法律（法）・倫理（社會期待）・自由裁量（自願行善）',
       hot: true,
       diagram: {
-        type: 'pyramid',
-        layers: [
-          { badge: '自願責任', short: '自由裁量責任', side: '主動利他・沒做不挨罵', title: '自由裁量責任（慈善責任）', desc: '企業自願捐助公益或投入環保志工，增進整體社會福祉。', tags: ['自願性', '公益捐贈'] },
-          { badge: '道德責任', short: '倫理責任', side: '社會期待・沒做易被譴責', title: '倫理責任', desc: '雖未違法但應符合道德期待，如公平待客、誠實標示成分。', tags: ['無觸法', '社會期待'] },
-          { badge: '義務責任', short: '法律責任', side: '守法底線', title: '法律責任', desc: '遵守勞基法、環保、食安、商品標示與智慧財產權法規。', tags: ['強制義務', '不可違法'] },
-          { badge: '基礎責任', short: '經濟責任', side: '涉及金錢與報酬', title: '經濟責任（最基本）', desc: '提供合理價格產品、合理員工報酬並賺取利潤回饋股東。', tags: ['營利基礎', '最基本責任'] }
+        type: 'diffTable',
+        tables: [
+          {
+            rowHead: '責任層級',
+            cols: [
+              { id: 'nature', label: '性質' },
+              { id: 'key', label: '判斷關鍵' },
+              { id: 'law', label: '違法了嗎？' },
+              { id: 'blame', label: '沒做會被譴責？' }
+            ],
+            rows: [
+              { label: '1. 經濟責任', values: { nature: '最基本生存', key: '金錢・報酬・利潤', law: '不涉及', blame: '倒閉失業' } },
+              { label: '2. 法律責任', values: { nature: { text: '義務性', tone: 'blue' }, key: '法律規範（標示/勞基）', law: { text: '✓ 觸法違法', tone: 'red' }, blame: { text: '✓ 受法律制裁', tone: 'red' } } },
+              { label: '3. 倫理責任', values: { nature: { text: '被動回應', tone: 'amber' }, key: '道德與社會期待', law: { text: '✕ 沒違法', tone: 'green' }, blame: { text: '✓ 易被社會譴責', tone: 'red' } } },
+              { label: '4. 自由裁量', values: { nature: { text: '主動自願', tone: 'green' }, key: '公益・增進社會福祉', law: { text: '✕ 沒違法', tone: 'green' }, blame: { text: '✕ 不會被譴責', tone: 'green' } } }
+            ]
+          }
         ]
       }
     },
@@ -286,51 +409,74 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'ethics',
       shortTitle: '企業倫理',
       title: '企業倫理對象（內／外）與五大不道德行為',
-      subtitle: '注意：外包代工廠若剝削勞工，委託公司仍可能面臨企業倫理爭議。',
+      subtitle: '一次看清「內部 2 類 vs 外部 5 類」對象與紅牌違規行為。',
       diagram: {
-        type: 'rings',
-        outerLabel: '外部倫理對象（5 類）',
-        innerLabel: '內部倫理對象（2 類）',
-        outerItems: [
-          { title: '消費者', sub: '誠信品質・重視回饋', desc: '提供安全優質產品，避免誇大不實廣告欺騙。' },
-          { title: '供應商', sub: '守契約重信諾', desc: '與善盡社會責任之協力廠商公平往來。' },
-          { title: '競爭者', sub: '良性競爭・尊重智財', desc: '不惡意詆毀、不侵權盜用專利商標。' },
-          { title: '政府', sub: '守法配合政策', desc: '不透過賄賂官員換取不當利益。' },
-          { title: '社會', sub: '環保永續・參與公益', desc: '不囤積哄抬物價、不破壞生態汙染環境。' }
-        ],
-        innerItems: [
-          { title: '員工', sub: '合理薪資・安全福利', desc: '提供良好環境、升遷機會並重視勞工權益。' },
-          { title: '股東', sub: '透明資訊・善盡管理', desc: '忠實經營謀取合理報酬並保障投資人權益。' }
+        type: 'sheet',
+        blocks: [
+          {
+            kind: 'table',
+            title: '企業倫理涵蓋對象',
+            table: {
+              rowHead: '對象分類',
+              cols: [
+                { id: 'who', label: '對象' },
+                { id: 'focus', label: '倫理重點項目' }
+              ],
+              rows: [
+                { label: '內部倫理', values: { who: { text: '員工', tone: 'blue' }, focus: '合理薪資福利、安全工作環境、升遷與勞工權益' } },
+                { label: '內部倫理', values: { who: { text: '股東（投資者）', tone: 'blue' }, focus: '善盡管理謀利、提供透明營運資訊' } },
+                { label: '外部倫理', values: { who: { text: '消費者', tone: 'green' }, focus: '誠信提供安全品質、重視顧客意見回饋' } },
+                { label: '外部倫理', values: { who: { text: '供應商', tone: 'green' }, focus: '守契約重信諾、選擇負責任協力廠商' } },
+                { label: '外部倫理', values: { who: { text: '競爭者', tone: 'green' }, focus: '良性競爭、尊重他人智慧財產權' } },
+                { label: '外部倫理', values: { who: { text: '政府 & 社會', tone: 'green' }, focus: '守法配合政策、環保永續、參與公益' } }
+              ]
+            }
+          },
+          {
+            kind: 'cards',
+            title: '五大常見不道德行為',
+            badge: '紅牌警戒',
+            tone: 'red',
+            items: [
+              { badge: '1', tone: 'red', color: 'var(--danger)', title: '欺騙', desc: '以誇大不實廣告欺瞞消費者。' },
+              { badge: '2', tone: 'red', color: 'var(--danger)', title: '賄賂', desc: '利誘廠商或官員圖利自己。' },
+              { badge: '3', tone: 'red', color: 'var(--danger)', title: '侵權', desc: '非法盜用他人智慧財產權降成本。' },
+              { badge: '4', tone: 'red', color: 'var(--danger)', title: '囤積貨品', desc: '物資缺乏時囤積哄抬物價賺暴利。' },
+              { badge: '5', tone: 'red', color: 'var(--danger)', title: '汙染環境', desc: '製程破壞自然生態造成環境公害。' }
+            ],
+            callout: '注意：外包代工廠若低價剝削非法勞工，即使非本公司直接聘僱，委託公司仍面臨企業倫理爭議！'
+          }
         ]
       }
     },
     {
       id: 'esg-sdgs',
       shortTitle: 'ESG 與 SDGs',
-      title: 'ESG 三支柱 & 聯合國 2015 SDGs 17 項目標',
-      subtitle: 'ESG 是企業衡量指標；SDGs 是聯合國 2015 年提出的全球 17 項核心永續目標。',
+      title: 'ESG 三支柱 & 聯合國 2015 SDGs 速查表',
+      subtitle: 'ESG 衡量企業永續表現；SDGs（2015 年）共 17 項核心目標。',
       hot: true,
       diagram: {
-        type: 'tree',
-        branches: [
+        type: 'sheet',
+        blocks: [
           {
-            label: 'ESG 三大支柱',
-            summary: '企業落實永續經營的三個核心面向。',
-            children: [
-              { badge: 'Environmental', title: 'E 環境保護', sub: '碳足跡・包材・綠能', desc: '涵蓋產品包裝減量、水資源利用、廢棄物管理與減碳。' },
-              { badge: 'Social', title: 'S 社會責任', sub: '勞權・多元・參與', desc: '涵蓋勞工權益、多元友善職場、客戶關係與社區回饋。' },
-              { badge: 'Governance', title: 'G 公司治理', sub: '透明・內控・供應鏈', desc: '涵蓋財務透明、內部稽核控管、股東權益與風險評估。' }
+            kind: 'cards',
+            title: 'ESG 三大支柱',
+            items: [
+              { badge: 'E・環境保護', tone: 'green', color: 'var(--success)', title: 'Environmental', desc: '產品包裝減量、水資源利用、綠能、碳足跡、廢棄物管理。' },
+              { badge: 'S・社會責任', tone: 'blue', color: 'var(--link-0)', title: 'Social', desc: '勞工權益、多元友善職場、客戶關係、社會參與。' },
+              { badge: 'G・公司治理', tone: 'purple', color: 'var(--link-4)', title: 'Governance', desc: '財務透明、內部管控稽核、股東權益、風險評估、供應鏈管理。' }
             ]
           },
           {
-            label: '常見 SDGs 編號速記',
-            summary: '2015 年聯合國提出，共 17 項核心目標、169 細項、230 指標。',
-            children: [
-              { badge: 'SDG 1 / 2', title: '消除貧窮・終結飢餓', sub: '日常：捐贈物資', desc: '確保基本溫飽與減輕弱勢經濟負擔。' },
-              { badge: 'SDG 4 / 8', title: '優質教育・就業成長', sub: '企業：產學建教合作', desc: '提供學習培訓與合理安全之就業機會。' },
-              { badge: 'SDG 6 / 7', title: '淨水衛生・永續能源', sub: '日常：隨手關燈', desc: '水資源回收再利用與推展再生綠能。' },
-              { badge: 'SDG 12', title: '責任消費與生產', sub: '日常：自備環保杯袋', desc: '減少浪費與循環經濟包材設計。' },
-              { badge: 'SDG 13', title: '氣候行動', sub: '企業：減少碳排放', desc: '採取具體減碳行動減緩全球暖化。' }
+            kind: 'cards',
+            title: '高頻必記 SDGs 編號（聯合國 2015 年提出）',
+            items: [
+              { badge: 'SDG 1', title: '消除貧窮', desc: '日常：將完好舊衣捐給弱勢。' },
+              { badge: 'SDG 4 & 8', title: '優質教育・就業成長', desc: '企業：推動產學建教合作。' },
+              { badge: 'SDG 6', title: '淨水與衛生', desc: '企業：回收再利用製程水資源。' },
+              { badge: 'SDG 7', title: '可負擔永續能源', desc: '日常：隨手關燈・改用綠能。' },
+              { badge: 'SDG 12', title: '責任消費與生產', desc: '日常：自備購物袋與環保杯。' },
+              { badge: 'SDG 13', title: '氣候行動', desc: '企業：設定並落實減碳排放目標。' }
             ]
           }
         ]
@@ -339,54 +485,28 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'social-ent',
       shortTitle: '社區・公益・社會企業',
-      title: 'CSR 企業 vs 社會企業 vs 非營利組織三方比較',
-      subtitle: '社會企業核心＝「改善社會問題（公益目標）」＋「透過營運自給自足（商業手段）」。',
+      title: 'CSR 企業 vs 社會企業 vs 非營利組織差異高亮表',
+      subtitle: '按下「凸顯差異列」，瞬間看出社會企業「目標同 NPO、手段同企業」！',
       hot: true,
       diagram: {
-        type: 'compare',
-        rows: [
-          { key: 'goal', label: '營運目標' },
-          { key: 'method', label: '資金／經營方式' },
-          { key: 'profit', label: '利潤用途' },
-          { key: 'example', label: '原創舉例' }
-        ],
-        entities: [
+        type: 'diffTable',
+        tables: [
           {
-            id: 'csr-co',
-            name: '承擔 CSR 的企業',
-            values: {
-              goal: '賺取利潤＋兼顧改善社會',
-              method: '一般商業營運獲利',
-              profit: '分配股東＋提撥部分做公益',
-              example: '獲利後提撥營收贊助偏鄉體育'
-            }
-          },
-          {
-            id: 'soc-ent',
-            name: '社會企業',
-            values: {
-              goal: '以改善社會問題為核心目標',
-              method: '透過商業營運自給自足',
-              profit: '多用於維持營運與擴大公益',
-              example: '聘用弱勢者經營餐飲並循環培訓'
-            }
-          },
-          {
-            id: 'npo',
-            name: '非營利組織（NPO）',
-            values: {
-              goal: '以改善社會問題為核心目標',
-              method: '仰賴捐款、補助與募款',
-              profit: '不得分配盈餘・全投入使命',
-              example: '兒少關懷與慈善救助基金會'
-            }
+            rowHead: '比較項目',
+            cols: [
+              { id: 'csr', label: '承擔 CSR 的企業' },
+              { id: 'se', label: '社會企業' },
+              { id: 'npo', label: '非營利組織（NPO）' }
+            ],
+            rows: [
+              { label: '核心營運目標', values: { csr: { text: '賺取利潤＋改善社會', tone: 'blue' }, se: { text: '改善社會問題', tone: 'green' }, npo: { text: '改善社會問題', tone: 'green' } } },
+              { label: '經營／資金來源', values: { csr: { text: '商業營運獲利', tone: 'amber' }, se: { text: '商業營運自給自足', tone: 'amber' }, npo: { text: '收受捐款及補助', tone: 'purple' } } },
+              { label: '盈餘分配方式', values: { csr: '分配股東＋提撥公益', se: '多再投入運作擴大公益', npo: '全數投入使命不得分配' } },
+              { label: '原創短例', values: { csr: '獲利提撥贊助偏鄉體育', se: '聘弱勢經營烘焙坊循環培訓', npo: '兒少關懷與慈善基金會' } }
+            ],
+            note: '社區三大任務：環境保護・社會參與・教育文化｜公益動機：利他（回饋社會）與利己（塑造形象）；方式：資金贊助與親身投入志工。'
           }
-        ],
-        note: {
-          badge: '社區任務與公益動機',
-          title: '社區三大任務：環境保護・社會參與・教育文化',
-          desc: '公益動機含利他（回饋社會）與利己（塑造形象）；方式分「資金贊助」與「親身投入志工」。'
-        }
+        ]
       }
     }
   ],
