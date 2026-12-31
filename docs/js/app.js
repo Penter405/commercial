@@ -15,6 +15,7 @@
   var MODE_META = [
     { id: 'ab', label: 'A → B 連線', short: 'A→B', desc: '拖曳畫線或點擊，連起同主題概念與特徵' },
     { id: 'ba', label: 'B → A 反向連線', short: 'B→A', desc: '反過來由特徵找概念，檢驗雙向熟記' },
+    { id: 'm2o', label: '多對一連線', short: '多對一', desc: '多個實例同時連進同一個正確目標分類' },
     { id: 'abc', label: 'A → B → C 串連', short: 'A→B→C', desc: '同主題一次串起三個關聯概念' },
     { id: 'sort', label: '分類歸隊', short: '分類', desc: '把卡片丟進正確分類桶（外部/內部、業種/業態…）' },
     { id: 'memory', label: '記憶翻牌', short: '翻牌', desc: '同主題蓋牌配對，洗牌訓練短期視覺記憶' },
@@ -123,7 +124,7 @@
         return th.pairs.length >= 3;
       }
       if (mode === 'abc') return th.chains.length >= 2;
-      if (mode === 'sort') return th.sorts.length >= 1;
+      if (mode === 'sort' || mode === 'm2o') return th.sorts.length >= 1;
       return true;
     });
   }
@@ -190,8 +191,8 @@
       var tCount = (ch.topics || []).length;
       var pct = tCount ? Math.round((rCount / tCount) * 100) : 0;
       var m = window.Store.getChapterMastery(ch);
-      var tags = (ch.highlights || []).slice(0, 3).map(function (h) {
-        return '<span class="pill">' + esc(h) + '</span>';
+      var unitChips = getTopicCatalog(ch.id).slice(0, 6).map(function (u) {
+        return '<a href="#/quiz/play/' + esc(u.key) + '/ab" class="chapter-topic-link" title="直接考「' + esc(u.title) + '」">' + esc(u.title) + '</a>';
       }).join('');
 
       return '<article class="chapter-card" style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
@@ -206,14 +207,14 @@
         '<h3 class="chapter-title">' + esc(ch.title) + '</h3>' +
         '<p class="chapter-sub">' + esc(ch.summary) + '</p>' +
         '</div>' +
-        '<div class="chapter-tags">' + tags + '</div>' +
+        '<div class="chapter-tags">' + unitChips + '</div>' +
         '<div class="chapter-progress">' +
         '<div class="progress-row"><span>圖解 ' + rCount + '/' + tCount + '</span><span>熟記 ' + m.mastered + '/' + m.total + '</span></div>' +
         '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
         '</div>' +
         '<div class="chapter-card-actions">' +
         '<a href="#/chapter/' + ch.id + '" class="btn btn-soft btn-sm">圖解學習</a>' +
-        '<button type="button" class="btn btn-primary btn-sm js-quick-ch-quiz" data-ch="' + ch.id + '">主題測驗</button>' +
+        '<a href="#/quiz/' + ch.id + '" class="btn btn-primary btn-sm">挑小主題測驗</a>' +
         '</div>' +
         '</article>';
     }).join('');
@@ -247,19 +248,11 @@
     document.getElementById('hero-random-quiz').addEventListener('click', function () {
       var pickable = getTopicCatalog('all').filter(function (th) { return th.pairs.length >= 3; });
       var chosen = shuffle(pickable)[0];
-      quizState.chapterFilter = 'all';
-      quizState.mode = 'ab';
-      quizState.themeKey = chosen ? chosen.key : null;
-      location.hash = '#/quiz/play';
-    });
-
-    appEl.querySelectorAll('.js-quick-ch-quiz').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        quizState.chapterFilter = btn.getAttribute('data-ch');
-        quizState.mode = 'ab';
-        quizState.themeKey = null;
+      if (chosen) {
+        location.hash = '#/quiz/play/' + chosen.key + '/ab';
+      } else {
         location.hash = '#/quiz';
-      });
+      }
     });
 
     document.getElementById('reset-progress-btn').addEventListener('click', function () {
@@ -298,19 +291,30 @@
     var prevTopic = idx > 0 ? topics[idx - 1] : null;
     var nextTopic = idx < topics.length - 1 ? topics[idx + 1] : null;
 
-    var quickBtns = [];
-    chUnits.forEach(function (u) {
-      var prefix = chUnits.length > 1 ? (u.title + '：') : '只考本節：';
+    var unitQuizRows = chUnits.map(function (u) {
+      var btns = [];
       if (u.pairs.length >= 2) {
-        quickBtns.push('<button type="button" class="btn btn-primary btn-sm js-lq" data-u="' + esc(u.key) + '" data-m="ab">' + esc(prefix) + 'A→B（' + u.pairs.length + '）</button>');
+        btns.push('<a href="#/quiz/play/' + esc(u.key) + '/ab" class="unit-mode-btn primary">A→B 連線</a>');
+        btns.push('<a href="#/quiz/play/' + esc(u.key) + '/ba" class="unit-mode-btn">B→A 反向</a>');
       }
       if (u.chains.length >= 2) {
-        quickBtns.push('<button type="button" class="btn btn-sm js-lq" data-u="' + esc(u.key) + '" data-m="abc">' + esc(prefix) + '三欄</button>');
+        btns.push('<a href="#/quiz/play/' + esc(u.key) + '/abc" class="unit-mode-btn">三欄串連</a>');
       }
       if (u.sorts.length >= 1) {
-        quickBtns.push('<button type="button" class="btn btn-soft btn-sm js-lq" data-u="' + esc(u.key) + '" data-m="sort">' + esc(prefix) + '分類歸隊</button>');
+        btns.push('<a href="#/quiz/play/' + esc(u.key) + '/m2o" class="unit-mode-btn">多對一連線</a>');
+        btns.push('<a href="#/quiz/play/' + esc(u.key) + '/sort" class="unit-mode-btn">分類歸隊</a>');
       }
-    });
+      if (u.pairs.length >= 2) {
+        btns.push('<a href="#/quiz/play/' + esc(u.key) + '/memory" class="unit-mode-btn">記憶翻牌</a>');
+        btns.push('<a href="#/quiz/play/' + esc(u.key) + '/flash" class="unit-mode-btn">短詞快選</a>');
+      }
+      return '<div class="visual-quiz-row">' +
+        '<span class="visual-quiz-label">只考小主題：' + esc(u.title) + '</span>' +
+        '<div class="unit-mode-btns">' + btns.join('') + '</div>' +
+        '</div>';
+    }).join('');
+
+    var quizBarHtml = unitQuizRows ? '<div class="visual-quiz-bar">' + unitQuizRows + '</div>' : '';
 
     var mnemonicHtml = topic.mnemonic
       ? '<div class="mnemonic-strip"><span class="mnemonic-label">口訣速記</span><span class="mnemonic-text">' + esc(topic.mnemonic) + '</span></div>'
@@ -326,7 +330,7 @@
       '<h1>' + esc(ch.title) + '</h1>' +
       '<span class="pill pill-accent">統測佔比 ' + esc(ch.weight) + '</span>' +
       '</div></div>' +
-      '<a href="#/quiz" class="btn btn-sm" id="ch-go-lobby">前往測驗大廳</a>' +
+      '<a href="#/quiz/' + ch.id + '" class="btn btn-sm">本章所有小主題測驗</a>' +
       '</div>' +
       '<nav class="topic-tabs" aria-label="章節圖解分頁">' + tabsHtml + '</nav>' +
       '<section class="visual-stage">' +
@@ -336,128 +340,119 @@
       '</div>' +
       mnemonicHtml +
       '<div id="visual-mount"></div>' +
+      quizBarHtml +
       '<div class="visual-footer">' +
       '<div class="visual-nav-group">' +
       (prevTopic ? '<a href="#/chapter/' + ch.id + '/' + prevTopic.id + '" class="btn btn-sm">← 上一節</a>' : '') +
       (nextTopic ? '<a href="#/chapter/' + ch.id + '/' + nextTopic.id + '" class="btn btn-sm">下一節 →</a>' : '') +
       '</div>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + quickBtns.join('') + '</div>' +
+      '<a href="#/quiz" class="btn btn-sm">瀏覽全部小主題</a>' +
       '</div>' +
       '</section>' +
       '</div>';
 
     window.renderVisualDiagram(document.getElementById('visual-mount'), topic.diagram);
-
-    document.getElementById('ch-go-lobby').addEventListener('click', function () {
-      quizState.chapterFilter = ch.id;
-      quizState.themeKey = null;
-    });
-
-    appEl.querySelectorAll('.js-lq').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        quizState.chapterFilter = ch.id;
-        quizState.mode = btn.getAttribute('data-m');
-        quizState.themeKey = btn.getAttribute('data-u');
-        location.hash = '#/quiz/play';
-      });
-    });
   }
 
-  /* ---------- View 3: Quiz Lobby (Topic-Cohesive + 6 Modes) ---------- */
-  function renderQuizLobby() {
+  /* ---------- View 3: Sub-Topic First Quiz Hub ---------- */
+  function renderQuizLobby(initialCh) {
     setNavActive('quiz');
-    function draw() {
-      var themes = getThemesForMode(quizState.mode, quizState.chapterFilter);
-      if (quizState.themeKey && !themes.some(function (t) { return t.key === quizState.themeKey; })) {
-        quizState.themeKey = null;
-      }
-
-      var modeCards = MODE_META.map(function (m) {
-        return '<button type="button" class="mode-card ' + (quizState.mode === m.id ? 'active' : '') + '" data-mode="' + m.id + '">' +
-          '<strong>' + esc(m.label) + '</strong><span>' + esc(m.desc) + '</span></button>';
-      }).join('');
-
-      var chRow = ['<button type="button" class="seg-btn ' + (quizState.chapterFilter === 'all' ? 'active' : '') + '" data-ch="all">全部章節</button>']
-        .concat(chapters.map(function (ch) {
-          var on = quizState.chapterFilter === ch.id;
-          return '<button type="button" class="seg-btn ch-pill ' + (on ? 'active' : '') + '" data-ch="' + ch.id + '" style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' + esc(ch.shortTitle) + '</button>';
-        })).join('');
-
-      var topicCards = themes.map(function (th) {
-        var on = quizState.themeKey === th.key;
-        var countLabel = quizState.mode === 'abc'
-          ? (th.chains.length + ' 組三欄')
-          : quizState.mode === 'sort'
-            ? (th.sorts.length + ' 關分類')
-            : (th.pairs.length + ' 組配對');
-        return '<button type="button" class="topic-pick-btn ' + (on ? 'active' : '') + '" data-key="' + th.key + '" style="--ch-color:' + th.chapterColor + ';--ch-soft:' + th.chapterSoft + ';">' +
-          '<div class="topic-pick-meta"><span>' + esc(th.chapterShort) + '</span><span>' + esc(countLabel) + '</span></div>' +
-          '<div class="topic-pick-title">' + esc(th.title) + '</div>' +
-          '</button>';
-      }).join('');
-
-      appEl.innerHTML =
-        '<div class="page-header"><div>' +
-        '<div class="breadcrumb"><a href="#/">章節地圖</a><span>/</span><span>主題測驗</span></div>' +
-        '<h1>最小主題測驗大廳</h1>' +
-        '<p style="margin:4px 0 0;color:var(--text-secondary);font-size:13.5px;">每一局<strong>100% 鎖定單一最小主題</strong>（例如只考「生產與效用」、絕不會跳出 ESG 或其他觀念），干擾選項亦僅取自同主題。</p>' +
-        '</div></div>' +
-        '<section class="lobby-card">' +
-        '<div class="option-group">' +
-        '<span class="option-label">1. 選擇題目類型（共 6 種）</span>' +
-        '<div class="mode-grid">' + modeCards + '</div>' +
-        '</div>' +
-        '<div class="option-group">' +
-        '<span class="option-label">2. 篩選章節</span>' +
-        '<div class="seg-row">' + chRow + '</div>' +
-        '</div>' +
-        '<div class="option-group">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">' +
-        '<span class="option-label" style="margin:0;">3. 指定同主題（未指定則隨機抽一個主題）</span>' +
-        (quizState.themeKey ? '<button type="button" class="btn btn-sm" id="clear-theme-pick">改為隨機主題</button>' : '') +
-        '</div>' +
-        (themes.length ? '<div class="topic-picker-grid">' + topicCards + '</div>' : '<div class="empty-state" style="padding:22px;"><p>此篩選條件目前沒有此題型的主題，請切換章節或題型。</p></div>') +
-        '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid var(--border);">' +
-        '<span style="font-size:13.5px;color:var(--text-secondary);">可用主題數：<strong>' + themes.length + '</strong> 個</span>' +
-        '<button type="button" class="btn btn-primary" id="start-quiz-btn" ' + (themes.length === 0 ? 'disabled' : '') + '>' +
-        (quizState.themeKey ? '開始此主題 →' : '隨機抽一個主題開始 →') + '</button>' +
-        '</div>' +
-        '</section>';
-
-      appEl.querySelectorAll('[data-mode]').forEach(function (b) {
-        b.addEventListener('click', function () { quizState.mode = b.getAttribute('data-mode'); draw(); });
-      });
-      appEl.querySelectorAll('[data-ch]').forEach(function (b) {
-        b.addEventListener('click', function () { quizState.chapterFilter = b.getAttribute('data-ch'); quizState.themeKey = null; draw(); });
-      });
-      appEl.querySelectorAll('[data-key]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var k = b.getAttribute('data-key');
-          quizState.themeKey = quizState.themeKey === k ? null : k;
-          draw();
-        });
-      });
-      var clr = document.getElementById('clear-theme-pick');
-      if (clr) clr.addEventListener('click', function () { quizState.themeKey = null; draw(); });
-      var start = document.getElementById('start-quiz-btn');
-      if (start) start.addEventListener('click', function () { location.hash = '#/quiz/play'; });
+    if (initialCh) {
+      quizState.chapterFilter = findChapter(initialCh) ? initialCh : 'all';
     }
-    draw();
+    var activeCh = quizState.chapterFilter || 'all';
+    var totalUnits = getTopicCatalog('all').length;
+
+    var chTabs = ['<a href="#/quiz" class="seg-btn ' + (activeCh === 'all' ? 'active' : '') + '">全部（' + totalUnits + ' 個小主題）</a>']
+      .concat(chapters.map(function (ch) {
+        var on = activeCh === ch.id;
+        var cnt = getTopicCatalog(ch.id).length;
+        return '<a href="#/quiz/' + ch.id + '" class="seg-btn ch-pill ' + (on ? 'active' : '') + '" style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
+          esc(ch.shortTitle) + '（' + cnt + '）</a>';
+      })).join('');
+
+    var shownChapters = activeCh === 'all' ? chapters : chapters.filter(function (c) { return c.id === activeCh; });
+
+    var groupsHtml = shownChapters.map(function (ch) {
+      var units = getTopicCatalog(ch.id);
+      var cards = units.map(function (u) {
+        var stats = [u.pairs.length + ' 組配對'];
+        if (u.chains.length >= 2) stats.push(u.chains.length + ' 組三欄');
+        if (u.sorts.length >= 1) stats.push(u.sorts.length + ' 關分類');
+
+        var modeBtns = [];
+        if (u.pairs.length >= 2) {
+          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/ab" class="unit-mode-btn primary">A→B</a>');
+          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/ba" class="unit-mode-btn">B→A</a>');
+        }
+        if (u.chains.length >= 2) {
+          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/abc" class="unit-mode-btn">三欄</a>');
+        }
+        if (u.sorts.length >= 1) {
+          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/m2o" class="unit-mode-btn">多對一</a>');
+          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/sort" class="unit-mode-btn">分類</a>');
+        }
+        if (u.pairs.length >= 2) {
+          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/memory" class="unit-mode-btn">翻牌</a>');
+          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/flash" class="unit-mode-btn">快選</a>');
+        }
+
+        return '<article class="unit-card" style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
+          '<div class="unit-card-top">' +
+          '<div>' +
+          '<h3 class="unit-card-title">' + esc(u.title) + '</h3>' +
+          '<div class="unit-card-meta">' + esc(stats.join(' ・ ')) + '</div>' +
+          '</div>' +
+          '<a href="#/chapter/' + ch.id + '/' + u.topicId + '" class="unit-learn-link">圖解</a>' +
+          '</div>' +
+          '<div class="unit-mode-btns">' + modeBtns.join('') + '</div>' +
+          '</article>';
+      }).join('');
+
+      return '<section class="quiz-ch-group" style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
+        '<div class="quiz-ch-head">' +
+        '<span class="chapter-icon-badge">' + window.uiIcon(ch.icon || 'spark', 16) + '</span>' +
+        '<span class="chapter-num">' + esc(ch.shortTitle) + '</span>' +
+        '<h2>' + esc(ch.title) + '</h2>' +
+        '<span class="chapter-weight" style="margin-left:auto;">共 ' + units.length + ' 個小主題</span>' +
+        '</div>' +
+        '<div class="unit-grid">' + cards + '</div>' +
+        '</section>';
+    }).join('');
+
+    appEl.innerHTML =
+      '<div class="page-header">' +
+      '<div>' +
+      '<div class="breadcrumb"><a href="#/">章節地圖</a><span>/</span><span>小主題測驗</span></div>' +
+      '<h1>選擇一個「小主題」直接開考</h1>' +
+      '<p style="margin:4px 0 0;color:var(--text-secondary);font-size:13.5px;">例如選 <strong>CH2 ▸ 創業風險（外/內）</strong>，整場測驗就<strong>只會考創業風險</strong>，絕不跳出其他小主題。每張卡直接點題型即可開始！</p>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary btn-sm" id="hub-random-unit">隨機挑一小主題</button>' +
+      '</div>' +
+      '<div class="quiz-filter-bar"><div class="seg-row">' + chTabs + '</div></div>' +
+      groupsHtml;
+
+    document.getElementById('hub-random-unit').addEventListener('click', function () {
+      var pool = getTopicCatalog(activeCh).filter(function (u) { return u.pairs.length >= 2; });
+      var chosen = shuffle(pool)[0];
+      if (chosen) location.hash = '#/quiz/play/' + chosen.key + '/ab';
+    });
   }
 
-  /* ---------- View 4: Quiz Play (Single Cohesive Theme) ---------- */
-  function renderQuizPlay(customItems, customMode, customLabel) {
+  /* ---------- View 4: Quiz Play (Strict Single Sub-Topic) ---------- */
+  function renderQuizPlay(customItems, customMode, customLabel, urlUnitKey, urlMode) {
     setNavActive('quiz');
-    var mode = customMode || quizState.mode || 'ab';
+    if (urlUnitKey) quizState.themeKey = urlUnitKey;
+    if (urlMode) quizState.mode = urlMode;
+    var mode = customMode || urlMode || quizState.mode || 'ab';
 
     // Handle mistake / retry custom rounds directly
     if (customItems && customItems.length) {
       appEl.innerHTML =
         '<div class="quiz-toolbar">' +
-        '<div><div class="breadcrumb"><a href="#/quiz">主題測驗</a><span>/</span><span>錯題重練</span></div>' +
+        '<div><div class="breadcrumb"><a href="#/quiz">小主題測驗</a><span>/</span><span>錯題重練</span></div>' +
         '<h1 style="margin:0;font-size:22px;">' + esc(customLabel || '錯題重連') + '</h1></div>' +
-        '<a href="#/quiz" class="btn btn-sm">回測驗大廳</a></div>' +
+        '<a href="#/quiz" class="btn btn-sm">回小主題大廳</a></div>' +
         '<div id="quiz-mount"></div>';
 
       activeInstance = window.createLinkerQuiz(document.getElementById('quiz-mount'), {
@@ -471,96 +466,91 @@
       return;
     }
 
-    var themes = getThemesForMode(mode, quizState.chapterFilter);
-    if (!themes.length) {
-      // Fallback across all chapters if selected chapter lacks this mode
-      themes = getThemesForMode(mode, 'all');
-    }
-    if (!themes.length) {
-      appEl.innerHTML = '<div class="empty-state"><h3>找不到可用主題</h3><a href="#/quiz" class="btn btn-primary">回測驗大廳</a></div>';
-      return;
-    }
-
-    var theme = null;
-    if (quizState.themeKey) {
-      theme = themes.find(function (t) { return t.key === quizState.themeKey; });
-    }
+    var allUnits = getTopicCatalog('all');
+    var theme = quizState.themeKey ? allUnits.find(function (u) { return u.key === quizState.themeKey; }) : null;
     if (!theme) {
-      theme = shuffle(themes)[0];
+      var scoped = getThemesForMode(mode, quizState.chapterFilter);
+      theme = shuffle(scoped.length ? scoped : getThemesForMode(mode, 'all'))[0];
+      if (!theme) {
+        appEl.innerHTML = '<div class="empty-state"><h3>找不到可用小主題</h3><a href="#/quiz" class="btn btn-primary">回小主題大廳</a></div>';
+        return;
+      }
       quizState.themeKey = theme.key;
     }
 
+    // If requested mode isn't available for this specific sub-topic, safely fallback to 'ab'
+    if (mode === 'abc' && theme.chains.length < 2) mode = 'ab';
+    if ((mode === 'sort' || mode === 'm2o') && theme.sorts.length < 1) mode = 'ab';
+
     function goNextTheme() {
-      var list = getThemesForMode(mode, quizState.chapterFilter);
+      var list = getThemesForMode(mode, theme.chapterId);
       if (list.length <= 1) list = getThemesForMode(mode, 'all');
       var curIdx = list.findIndex(function (t) { return t.key === theme.key; });
       var next = list[(curIdx + 1) % list.length];
-      quizState.themeKey = next.key;
-      cleanup();
-      renderQuizPlay();
+      location.hash = '#/quiz/play/' + next.key + '/' + mode;
     }
 
-    // Available modes strictly for THIS theme
+    // Available modes strictly for THIS sub-topic
     var availModes = [];
     if (theme.pairs.length >= 2) { availModes.push('ab', 'ba', 'flash', 'memory'); }
     if (theme.chains.length >= 2) { availModes.push('abc'); }
-    if (theme.sorts.length >= 1) { availModes.push('sort'); }
+    if (theme.sorts.length >= 1) { availModes.push('m2o', 'sort'); }
 
     var modeSwitchHtml = availModes.map(function (m) {
       var meta = MODE_META.find(function (x) { return x.id === m; });
-      return '<button type="button" class="btn btn-sm ' + (mode === m ? 'btn-primary' : '') + ' js-sw-mode" data-m="' + m + '">' + esc(meta.short) + '</button>';
+      return '<a href="#/quiz/play/' + esc(theme.key) + '/' + m + '" class="btn btn-sm ' + (mode === m ? 'btn-primary' : '') + '">' + esc(meta.short) + '</a>';
     }).join('');
 
     appEl.innerHTML =
       '<div style="--ch-color:' + theme.chapterColor + ';--ch-soft:' + theme.chapterSoft + ';">' +
       '<div class="quiz-toolbar">' +
       '<div>' +
-      '<div class="breadcrumb"><a href="#/quiz">主題測驗</a><span>/</span><span>' + esc(theme.chapterShort) + '</span><span>/</span><a href="#/chapter/' + theme.chapterId + '/' + theme.topicId + '">查看圖解</a></div>' +
+      '<div class="breadcrumb"><a href="#/quiz/' + theme.chapterId + '">' + esc(theme.chapterShort) + ' 小主題</a><span>/</span><a href="#/chapter/' + theme.chapterId + '/' + theme.topicId + '">查看圖解</a></div>' +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
       '<h1 style="margin:0;font-size:22px;">' + esc(theme.fullTitle) + '</h1>' +
-      '<span class="pill pill-accent">最小主題純練・不混雜他題</span>' +
+      '<span class="pill pill-accent">只考這個小主題</span>' +
       '</div></div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
       modeSwitchHtml +
-      '<button type="button" class="btn btn-sm" id="next-theme-btn">換下一個主題 →</button>' +
+      '<button type="button" class="btn btn-sm" id="next-theme-btn">下一個小主題 →</button>' +
       '</div></div>' +
       '<div id="quiz-mount"></div>' +
       '</div>';
-
-    appEl.querySelectorAll('.js-sw-mode').forEach(function (b) {
-      b.addEventListener('click', function () {
-        quizState.mode = b.getAttribute('data-m');
-        cleanup();
-        renderQuizPlay();
-      });
-    });
 
     document.getElementById('next-theme-btn').addEventListener('click', goNextTheme);
 
     var mount = document.getElementById('quiz-mount');
     var jumpFn = function (chId, tId) { location.hash = '#/chapter/' + chId + '/' + tId; };
+    var replayFn = function () { cleanup(); renderQuizPlay(null, null, null, theme.key, mode); };
 
-    if (mode === 'sort') {
+    if (mode === 'm2o') {
+      var m2oChallenge = shuffle(theme.sorts)[0];
+      activeInstance = window.createManyToOneLinker(mount, {
+        challenge: m2oChallenge,
+        onNewRound: replayFn,
+        onNextTopic: goNextTheme,
+        onJumpTopic: jumpFn
+      });
+    } else if (mode === 'sort') {
       var challenge = shuffle(theme.sorts)[0];
       activeInstance = window.createSortQuiz(mount, {
         challenge: challenge,
-        onNewRound: function () { cleanup(); renderQuizPlay(); },
+        onNewRound: replayFn,
         onNextTopic: goNextTheme,
         onJumpTopic: jumpFn
       });
     } else if (mode === 'memory') {
       activeInstance = window.createMemoryQuiz(mount, {
         items: shuffle(theme.pairs).slice(0, 6),
-        onNewRound: function () { cleanup(); renderQuizPlay(); },
+        onNewRound: replayFn,
         onNextTopic: goNextTheme
       });
     } else if (mode === 'flash') {
-      // Strictly same atomic unit — NEVER fall back to whole chapter!
       activeInstance = window.createFlashQuiz(mount, {
         items: shuffle(theme.pairs).slice(0, 6),
         candidatePool: theme.pairs,
         onRetryWrong: function (wrongItems) { cleanup(); renderQuizPlay(wrongItems, 'ab', '重連剛剛錯的題組'); },
-        onNewRound: function () { cleanup(); renderQuizPlay(); },
+        onNewRound: replayFn,
         onNextTopic: goNextTheme,
         onJumpTopic: jumpFn
       });
@@ -570,7 +560,7 @@
         mode: 'abc',
         chapterLookup: findChapter,
         onRetryWrong: function (wrongItems) { cleanup(); renderQuizPlay(wrongItems, 'abc', '重連剛剛錯的三欄題'); },
-        onNewRound: function () { cleanup(); renderQuizPlay(); },
+        onNewRound: replayFn,
         onJumpTopic: jumpFn
       });
     } else {
@@ -579,7 +569,7 @@
         mode: mode,
         chapterLookup: findChapter,
         onRetryWrong: function (wrongItems) { cleanup(); renderQuizPlay(wrongItems, mode, '重連剛剛錯的配對'); },
-        onNewRound: function () { cleanup(); renderQuizPlay(); },
+        onNewRound: replayFn,
         onJumpTopic: jumpFn
       });
     }
@@ -656,8 +646,9 @@
     var parts = hash.split('/').filter(Boolean);
     if (parts.length === 0) renderHome();
     else if (parts[0] === 'chapter' && parts[1]) renderChapter(parts[1], parts[2] || null);
-    else if (parts[0] === 'quiz' && parts[1] === 'play') renderQuizPlay();
-    else if (parts[0] === 'quiz') renderQuizLobby();
+    else if (parts[0] === 'quiz' && parts[1] === 'play') renderQuizPlay(null, null, null, parts[2] || null, parts[3] || null);
+    else if (parts[0] === 'quiz' && parts[1]) renderQuizLobby(parts[1]);
+    else if (parts[0] === 'quiz') renderQuizLobby('all');
     else if (parts[0] === 'mistakes') renderMistakes();
     else renderHome();
     window.scrollTo({ top: 0, behavior: 'auto' });

@@ -330,6 +330,38 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '免費到府安裝與三年保固', bucket: '附加產品' },
         { text: '未來自動依情緒調溫 AI', bucket: '潛在產品' }
       ]
+    },
+    {
+      id: 'c6-s03',
+      topicId: 'plc',
+      unit: 'u6-plc',
+      unitName: '產品生命週期 PLC',
+      title: 'PLC 四階段特徵與廣告歸隊',
+      buckets: ['導入期', '成長期', '成熟期', '衰退期'],
+      items: [
+        { text: '告知性廣告・經常虧損', bucket: '導入期' },
+        { text: '說服性廣告・利潤攀高', bucket: '成長期' },
+        { text: '提醒性廣告・競爭最多', bucket: '成熟期' },
+        { text: '減少廣告・規劃停產', bucket: '衰退期' },
+        { text: '新上市・價格通常最高', bucket: '導入期' },
+        { text: '價格降至最低・供過於求', bucket: '成熟期' }
+      ]
+    },
+    {
+      id: 'c6-s04',
+      topicId: 'pricing',
+      unit: 'u6-pricing',
+      unitName: '訂價策略',
+      title: '訂價策略導向歸隊',
+      buckets: ['成本導向', '顧客導向', '競爭導向', '新產品訂價'],
+      items: [
+        { text: '成本加成訂價法', bucket: '成本導向' },
+        { text: '目標報酬訂價法', bucket: '成本導向' },
+        { text: '認知價值訂價法', bucket: '顧客導向' },
+        { text: '追隨領袖 / 現行價格法', bucket: '競爭導向' },
+        { text: '吸脂（高價榨取）訂價', bucket: '新產品訂價' },
+        { text: '滲透（低價）訂價', bucket: '新產品訂價' }
+      ]
     }
   ]
 });

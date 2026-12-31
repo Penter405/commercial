@@ -280,6 +280,22 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '全國統一招牌制服（CIS）', bucket: '標準化' },
         { text: '中央廚房維持口味一致', bucket: '標準化' }
       ]
+    },
+    {
+      id: 'c5-s03',
+      topicId: 'micro',
+      unit: 'u5-micro',
+      unitName: '微型企業籌設',
+      title: '微型企業籌設三階段歸隊',
+      buckets: ['創業評估階段', '創業準備階段', '創業營運階段'],
+      items: [
+        { text: '做創業性向測驗', bucket: '創業評估階段' },
+        { text: '評估抗壓性與個人能力', bucket: '創業評估階段' },
+        { text: '撰寫營運計畫書 6 要素', bucket: '創業準備階段' },
+        { text: '選址與辦理營業登記', bucket: '創業準備階段' },
+        { text: '開業後執行行銷與品管', bucket: '創業營運階段' },
+        { text: '依顧客回饋修正經營', bucket: '創業營運階段' }
+      ]
     }
   ]
 });

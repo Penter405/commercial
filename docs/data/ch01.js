@@ -325,6 +325,37 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '財務報表透明公開', bucket: 'G 公司治理' },
         { text: '內部稽核與反貪腐', bucket: 'G 公司治理' }
       ]
+    },
+    {
+      id: 'c1-s03',
+      topicId: 'orgs',
+      unit: 'u1-juridical',
+      unitName: '社團 vs 財團法人',
+      title: '社團法人 vs 財團法人歸隊',
+      buckets: ['社團法人（以人為基礎）', '財團法人（以財產為基礎）'],
+      items: [
+        { text: '股份有限公司', bucket: '社團法人（以人為基礎）' },
+        { text: '有限公司', bucket: '社團法人（以人為基礎）' },
+        { text: '政黨與職業公會', bucket: '社團法人（以人為基礎）' },
+        { text: '文教公益基金會', bucket: '財團法人（以財產為基礎）' },
+        { text: '環保慈善基金會', bucket: '財團法人（以財產為基礎）' },
+        { text: '私立醫院法人', bucket: '財團法人（以財產為基礎）' }
+      ]
+    },
+    {
+      id: 'c1-s04',
+      topicId: 'csr',
+      unit: 'u1-csr',
+      unitName: 'CSR 四層責任',
+      title: 'CSR 四層責任歸隊',
+      buckets: ['經濟責任', '法律責任', '倫理責任', '自由裁量責任'],
+      items: [
+        { text: '賺取合理利潤發薪', bucket: '經濟責任' },
+        { text: '遵守勞基法與食安法', bucket: '法律責任' },
+        { text: '不使用劣質原料欺客', bucket: '倫理責任' },
+        { text: '捐款贊助偏鄉圖書館', bucket: '自由裁量責任' },
+        { text: '員工假日投入淨灘志工', bucket: '自由裁量責任' }
+      ]
     }
   ]
 });

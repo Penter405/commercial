@@ -318,6 +318,54 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '倉儲式量販店', bucket: '業態店（看怎麼賣）' },
         { text: '大型百貨公司', bucket: '業態店（看怎麼賣）' }
       ]
+    },
+    {
+      id: 'c4-s03',
+      topicId: 'mlm-vs-pyramid',
+      unit: 'u4-mlm',
+      unitName: '傳銷 vs 老鼠會',
+      title: '多層次傳銷（合法）vs 老鼠會（違法）',
+      buckets: ['合法：多層次傳銷', '違法：老鼠會'],
+      items: [
+        { text: '有向公平會完成報備', bucket: '合法：多層次傳銷' },
+        { text: '收入來自實際商品銷售', bucket: '合法：多層次傳銷' },
+        { text: '一定期間內可退貨保障', bucket: '合法：多層次傳銷' },
+        { text: '收取高額入會費', bucket: '違法：老鼠會' },
+        { text: '利潤純靠拉人頭入會費', bucket: '違法：老鼠會' },
+        { text: '禁止退貨或條件嚴苛', bucket: '違法：老鼠會' }
+      ]
+    },
+    {
+      id: 'c4-s04',
+      topicId: 'fresh-logistics',
+      unit: 'u4-logistics',
+      unitName: '物流中心型態',
+      title: '物流中心三大經營型態歸隊',
+      buckets: ['封閉型（專用）', '營業型（開放混合）', '中立型（泛用）'],
+      items: [
+        { text: '只配自家門市・不對外', bucket: '封閉型（專用）' },
+        { text: '專屬單一企業體系使用', bucket: '封閉型（專用）' },
+        { text: '自家為主也接外部委託', bucket: '營業型（開放混合）' },
+        { text: '部分兼營銷售自有商品', bucket: '營業型（開放混合）' },
+        { text: '開放替各委託企業配送', bucket: '中立型（泛用）' },
+        { text: '純代配送無商品所有權', bucket: '中立型（泛用）' }
+      ]
+    },
+    {
+      id: 'c4-s05',
+      topicId: 'wholesalers',
+      unit: 'u4-wholesaler',
+      unitName: '盤商・代理・經銷',
+      title: '批發角色：有無商品所有權？',
+      buckets: ['擁有商品所有權（賺價差）', '無商品所有權（賺佣金）'],
+      items: [
+        { text: '大盤商（一次批發）', bucket: '擁有商品所有權（賺價差）' },
+        { text: '中盤商（二次批發）', bucket: '擁有商品所有權（賺價差）' },
+        { text: '區域經銷商', bucket: '擁有商品所有權（賺價差）' },
+        { text: '銷售代理商', bucket: '無商品所有權（賺佣金）' },
+        { text: '製造代理商', bucket: '無商品所有權（賺佣金）' },
+        { text: '採購與廣告代理商', bucket: '無商品所有權（賺佣金）' }
+      ]
     }
   ]
 });

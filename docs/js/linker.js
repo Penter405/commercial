@@ -687,4 +687,423 @@
       }
     };
   };
+
+  /* ==========================================================================
+     createManyToOneLinker(container, config) — All-to-1 / Many-to-One Linking
+     Left column: N shuffled concrete items (each gets 1 outgoing link)
+     Right column: K shuffled category targets (each accepts MULTIPLE links!)
+     Supports BOTH tap-to-match AND pointer drag-to-draw SVG Bézier curves.
+     ========================================================================== */
+  window.createManyToOneLinker = function (container, config) {
+    var challenge = config.challenge || { buckets: [], items: [] };
+    var leftItems = shuffle((challenge.items || []).map(function (it, idx) {
+      return { id: 'l-' + idx, text: it.text, answer: it.bucket };
+    }));
+    var rightTargets = shuffle((challenge.buckets || []).map(function (b, idx) {
+      return { id: 't-' + idx, text: b, color: LINK_COLORS[idx % LINK_COLORS.length] };
+    }));
+
+    var targetByText = {};
+    var targetById = {};
+    rightTargets.forEach(function (t) {
+      targetByText[t.text] = t;
+      targetById[t.id] = t;
+    });
+
+    // connections maps leftId -> targetId (multiple leftIds may share one targetId!)
+    var connections = {};
+    var checked = false;
+    var selected = null; // { col: 0|1, id: string }
+    var dragState = null;
+    var resizeObserver = null;
+    var onWinResize = function () { drawWires(); };
+
+    function setConnection(leftId, targetId) {
+      if (checked) return;
+      connections[leftId] = targetId;
+      selected = null;
+      renderState();
+    }
+
+    function getPortCenter(col, id, side) {
+      var board = container.querySelector('.linker-board');
+      if (!board) return null;
+      var port = board.querySelector(
+        '.link-port[data-col="' + col + '"][data-id="' + id + '"][data-side="' + side + '"]'
+      );
+      if (!port) return null;
+      var bRect = board.getBoundingClientRect();
+      var pRect = port.getBoundingClientRect();
+      return {
+        x: pRect.left - bRect.left + pRect.width / 2,
+        y: pRect.top - bRect.top + pRect.height / 2
+      };
+    }
+
+    function countIncoming(targetId) {
+      var n = 0;
+      Object.keys(connections).forEach(function (lid) {
+        if (connections[lid] === targetId) n++;
+      });
+      return n;
+    }
+
+    function drawWires() {
+      var svg = container.querySelector('.linker-svg');
+      var board = container.querySelector('.linker-board');
+      if (!svg || !board) return;
+      var bRect = board.getBoundingClientRect();
+      svg.setAttribute('viewBox', '0 0 ' + Math.max(1, bRect.width) + ' ' + Math.max(1, bRect.height));
+
+      var paths = [];
+      leftItems.forEach(function (li) {
+        var tid = connections[li.id];
+        if (!tid) return;
+        var tgt = targetById[tid];
+        var p1 = getPortCenter(0, li.id, 'right');
+        var p2 = getPortCenter(1, tid, 'left');
+        if (!p1 || !p2 || !tgt) return;
+
+        if (!checked) {
+          paths.push(
+            '<path d="' + buildCurve(p1.x, p1.y, p2.x, p2.y) +
+            '" fill="none" stroke="' + tgt.color + '" stroke-width="3" stroke-linecap="round" opacity="0.88" />'
+          );
+        } else {
+          var ok = tgt.text === li.answer;
+          paths.push(
+            '<path d="' + buildCurve(p1.x, p1.y, p2.x, p2.y) +
+            '" fill="none" stroke="' + (ok ? 'var(--success)' : 'var(--danger)') +
+            '" stroke-width="3" stroke-linecap="round" opacity="0.95" />'
+          );
+          if (!ok && targetByText[li.answer]) {
+            var trueTgt = targetByText[li.answer];
+            var c2 = getPortCenter(1, trueTgt.id, 'left');
+            if (c2) {
+              paths.push(
+                '<path d="' + buildCurve(p1.x, p1.y, c2.x, c2.y) +
+                '" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.9" />'
+              );
+            }
+          }
+        }
+      });
+
+      if (dragState && !checked) {
+        var dc = dragState.col === 1 && targetById[dragState.id]
+          ? targetById[dragState.id].color
+          : 'var(--accent)';
+        paths.push(
+          '<path d="' + buildCurve(dragState.startX, dragState.startY, dragState.curX, dragState.curY) +
+          '" fill="none" stroke="' + dc + '" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" opacity="0.9" />'
+        );
+      }
+
+      svg.innerHTML = paths.join('');
+    }
+
+    function renderState() {
+      var board = container.querySelector('.linker-board');
+      if (!board) return;
+
+      board.querySelectorAll('.link-item[data-col="0"]').forEach(function (el) {
+        var id = el.getAttribute('data-id');
+        var li = leftItems.find(function (x) { return x.id === id; });
+        el.classList.remove('selected', 'linked', 'is-correct', 'is-wrong');
+        el.style.removeProperty('--item-color');
+        el.style.removeProperty('--sel-color');
+
+        var port = el.querySelector('.link-port');
+        if (port) {
+          port.classList.remove('filled', 'active');
+          port.style.removeProperty('--port-color');
+        }
+
+        if (!checked) {
+          if (selected && selected.col === 0 && selected.id === id) {
+            el.classList.add('selected');
+            el.style.setProperty('--sel-color', 'var(--accent)');
+            if (port) port.classList.add('active');
+          }
+          if (connections[id] && targetById[connections[id]]) {
+            var tc = targetById[connections[id]].color;
+            el.classList.add('linked');
+            el.style.setProperty('--item-color', tc);
+            if (port) {
+              port.classList.add('filled');
+              port.style.setProperty('--port-color', tc);
+            }
+          }
+        } else if (li) {
+          var chosenT = targetById[connections[id]];
+          var ok = chosenT && chosenT.text === li.answer;
+          el.classList.add(ok ? 'is-correct' : 'is-wrong');
+          if (port) {
+            port.classList.add('filled');
+            port.style.setProperty('--port-color', ok ? 'var(--success)' : 'var(--danger)');
+          }
+        }
+      });
+
+      board.querySelectorAll('.link-item[data-col="1"]').forEach(function (el) {
+        var id = el.getAttribute('data-id');
+        var tgt = targetById[id];
+        var cnt = countIncoming(id);
+        el.classList.remove('selected', 'has-links');
+        el.style.setProperty('--item-color', tgt ? tgt.color : 'var(--accent)');
+        if (!checked && selected && selected.col === 1 && selected.id === id) {
+          el.classList.add('selected');
+          el.style.setProperty('--sel-color', tgt ? tgt.color : 'var(--accent)');
+        }
+        if (cnt > 0) el.classList.add('has-links');
+        var badge = el.querySelector('.target-count-badge');
+        if (badge) badge.textContent = cnt > 0 ? ('已連 ' + cnt) : '可多連';
+
+        var port = el.querySelector('.link-port');
+        if (port) {
+          port.classList.toggle('filled', cnt > 0);
+          port.classList.toggle('active', !checked && selected && selected.col === 1 && selected.id === id);
+          port.style.setProperty('--port-color', tgt ? tgt.color : 'var(--accent)');
+        }
+      });
+
+      var linkedCount = Object.keys(connections).length;
+      var countEl = container.querySelector('.js-link-count');
+      var checkBtn = container.querySelector('.js-check-btn');
+      if (countEl) countEl.textContent = linkedCount + ' / ' + leftItems.length;
+      if (checkBtn) checkBtn.disabled = checked || linkedCount < leftItems.length;
+
+      drawWires();
+    }
+
+    function handleNodeClick(col, id) {
+      if (checked) return;
+      if (!selected) {
+        selected = { col: col, id: id };
+        renderState();
+        return;
+      }
+      if (selected.col === col && selected.id === id) {
+        selected = null;
+        renderState();
+        return;
+      }
+      if (selected.col === col) {
+        selected = { col: col, id: id };
+        renderState();
+        return;
+      }
+      // Different columns: connect left -> right (many-to-one allowed!)
+      var leftId = col === 0 ? id : selected.id;
+      var targetId = col === 1 ? id : selected.id;
+      setConnection(leftId, targetId);
+    }
+
+    function attachPointerDrag(board) {
+      board.addEventListener('pointerdown', function (e) {
+        if (checked) return;
+        var port = e.target.closest('.link-port');
+        if (!port) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        var col = Number(port.getAttribute('data-col'));
+        var id = port.getAttribute('data-id');
+        var side = port.getAttribute('data-side');
+        var bRect = board.getBoundingClientRect();
+        var center = getPortCenter(col, id, side);
+        if (!center) return;
+
+        dragState = {
+          col: col, id: id, side: side,
+          startX: center.x, startY: center.y,
+          curX: e.clientX - bRect.left, curY: e.clientY - bRect.top,
+          moved: false
+        };
+        selected = { col: col, id: id };
+        try { port.setPointerCapture(e.pointerId); } catch (err) {}
+        renderState();
+      });
+
+      board.addEventListener('pointermove', function (e) {
+        if (!dragState) return;
+        e.preventDefault();
+        var bRect = board.getBoundingClientRect();
+        dragState.curX = e.clientX - bRect.left;
+        dragState.curY = e.clientY - bRect.top;
+        if (Math.hypot(dragState.curX - dragState.startX, dragState.curY - dragState.startY) > 6) {
+          dragState.moved = true;
+        }
+        drawWires();
+      });
+
+      function finishDrag(e) {
+        if (!dragState) return;
+        var ds = dragState;
+        dragState = null;
+
+        if (!ds.moved) {
+          // Short tap on left port unlinks it
+          if (ds.col === 0 && connections[ds.id]) {
+            delete connections[ds.id];
+            selected = null;
+          }
+          renderState();
+          return;
+        }
+
+        var targetCol = ds.col === 0 ? 1 : 0;
+        var hit = document.elementFromPoint(e.clientX, e.clientY);
+        var hitEl = hit ? hit.closest('.link-item, .link-port') : null;
+        if (hitEl && Number(hitEl.getAttribute('data-col')) === targetCol) {
+          var hitId = hitEl.getAttribute('data-id');
+          if (hitId) {
+            setConnection(ds.col === 0 ? ds.id : hitId, ds.col === 1 ? ds.id : hitId);
+            return;
+          }
+        }
+        selected = null;
+        renderState();
+      }
+
+      board.addEventListener('pointerup', finishDrag);
+      board.addEventListener('pointercancel', finishDrag);
+    }
+
+    function checkAnswers() {
+      if (checked) return;
+      checked = true;
+      selected = null;
+      renderState();
+
+      var results = leftItems.map(function (li) {
+        var chosen = targetById[connections[li.id]];
+        return { text: li.text, chosen: chosen ? chosen.text : '', answer: li.answer, ok: !!(chosen && chosen.text === li.answer) };
+      });
+      var rightCount = results.filter(function (r) { return r.ok; }).length;
+      var perfect = rightCount === leftItems.length;
+
+      var rowsHtml = results.map(function (r) {
+        return '<div class="result-row ' + (r.ok ? 'ok' : 'err') + '">' +
+          '<div class="result-chain">' +
+          '<span class="pill ' + (r.ok ? 'pill-success' : 'pill-danger') + '">' + (r.ok ? '正確' : '錯誤') + '</span>' +
+          '<span>' + esc(r.text) + '</span><span class="result-arrow">→</span><span>' + esc(r.answer) + '</span>' +
+          (!r.ok ? '<small style="color:var(--danger);font-weight:500;">（你連到：' + esc(r.chosen) + '）</small>' : '') +
+          '</div></div>';
+      }).join('');
+
+      var slot = container.querySelector('.js-result-slot');
+      slot.innerHTML =
+        '<div class="result-banner">' +
+        '<div class="result-head">' +
+        '<div><div class="result-score ' + (perfect ? 'perfect' : '') + '">' + rightCount + ' / ' + leftItems.length + ' 條連線正確</div>' +
+        '<div style="font-size:13px;color:var(--text-secondary);">' +
+        (perfect ? '全部歸納正確！右側每個分類都接對了。' : '綠色虛線已標出正確歸屬目標。') +
+        '</div></div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+        (challenge.topicId ? '<button type="button" class="btn btn-soft js-jump">看圖解</button>' : '') +
+        '<button type="button" class="btn btn-primary js-replay">重新洗牌再玩</button>' +
+        (config.onNextTopic ? '<button type="button" class="btn js-next-topic">下一個小主題 →</button>' : '') +
+        '</div></div>' +
+        '<div class="result-list">' + rowsHtml + '</div>' +
+        '</div>';
+
+      var rep = slot.querySelector('.js-replay');
+      if (rep) rep.addEventListener('click', function () {
+        if (config.onNewRound) config.onNewRound();
+      });
+      var jmp = slot.querySelector('.js-jump');
+      if (jmp && config.onJumpTopic) jmp.addEventListener('click', function () {
+        config.onJumpTopic(challenge.chapterId, challenge.topicId);
+      });
+      var nxt = slot.querySelector('.js-next-topic');
+      if (nxt && config.onNextTopic) nxt.addEventListener('click', config.onNextTopic);
+    }
+
+    var leftHtml = leftItems.map(function (li) {
+      return '<div class="link-item" role="button" tabindex="0" data-col="0" data-id="' + li.id + '">' +
+        '<span>' + esc(li.text) + '</span>' +
+        '<span class="link-port link-port-right" data-col="0" data-id="' + li.id + '" data-side="right" aria-hidden="true"><span class="link-port-hit"></span></span>' +
+        '</div>';
+    }).join('');
+
+    var rightHtml = rightTargets.map(function (t) {
+      return '<div class="link-item is-target" role="button" tabindex="0" data-col="1" data-id="' + t.id + '" style="--item-color:' + t.color + ';border-color:' + t.color + '88;">' +
+        '<span class="link-port link-port-left" data-col="1" data-id="' + t.id + '" data-side="left" aria-hidden="true"><span class="link-port-hit"></span></span>' +
+        '<span>' + esc(t.text) + '</span>' +
+        '<span class="target-count-badge">可多連</span>' +
+        '</div>';
+    }).join('');
+
+    container.innerHTML =
+      '<div class="quiz-hint-bar">' +
+      '<span>多對一連線：<strong>' + esc(challenge.title || '歸納連線') + '</strong>（左側每項皆連到右側<strong>同一個正確分類</strong>，右欄可接收多條線！）</span>' +
+      '<span class="pill">已連 <strong class="js-link-count">0 / ' + leftItems.length + '</strong></span>' +
+      '</div>' +
+      '<div class="linker-board-wrap">' +
+      '<div class="linker-board cols-m2o">' +
+      '<svg class="linker-svg" aria-hidden="true"></svg>' +
+      '<div class="linker-col"><div class="linker-col-head">項目／實例（' + leftItems.length + '）</div>' + leftHtml + '</div>' +
+      '<div class="linker-gutter" aria-hidden="true"></div>' +
+      '<div class="linker-col center-targets"><div class="linker-col-head">歸屬目標（可多連）</div>' + rightHtml + '</div>' +
+      '</div></div>' +
+      '<div class="quiz-actions">' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<button type="button" class="btn js-clear-btn">清除連線</button>' +
+      '<button type="button" class="btn js-shuffle-btn">重新洗牌</button>' +
+      '</div>' +
+      '<button type="button" class="btn btn-primary js-check-btn" disabled>對答案</button>' +
+      '</div>' +
+      '<div class="js-result-slot"></div>';
+
+    var board = container.querySelector('.linker-board');
+    board.querySelectorAll('.link-item').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        if (e.target.closest('.link-port')) return;
+        handleNodeClick(Number(el.getAttribute('data-col')), el.getAttribute('data-id'));
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleNodeClick(Number(el.getAttribute('data-col')), el.getAttribute('data-id'));
+        }
+      });
+      el.addEventListener('dblclick', function () {
+        if (checked) return;
+        if (el.getAttribute('data-col') === '0') {
+          delete connections[el.getAttribute('data-id')];
+          renderState();
+        }
+      });
+    });
+
+    attachPointerDrag(board);
+    container.querySelector('.js-clear-btn').addEventListener('click', function () {
+      if (checked) return;
+      connections = {};
+      selected = null;
+      renderState();
+    });
+    container.querySelector('.js-shuffle-btn').addEventListener('click', function () {
+      if (config.onNewRound) config.onNewRound();
+    });
+    container.querySelector('.js-check-btn').addEventListener('click', checkAnswers);
+
+    window.addEventListener('resize', onWinResize);
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(function () { drawWires(); });
+      resizeObserver.observe(board);
+    }
+
+    requestAnimationFrame(function () {
+      requestAnimationFrame(renderState);
+    });
+
+    return {
+      destroy: function () {
+        window.removeEventListener('resize', onWinResize);
+        if (resizeObserver) resizeObserver.disconnect();
+      }
+    };
+  };
 })();

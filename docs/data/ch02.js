@@ -276,6 +276,38 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '品牌形象佳、行銷強', bucket: 'S 優勢（內利）' },
         { text: '新競爭者低價搶市', bucket: 'T 威脅（外弊）' }
       ]
+    },
+    {
+      id: 'c2-s03',
+      topicId: 'entrepreneur',
+      unit: 'u2-entrepreneur',
+      unitName: '企業家特質與角色',
+      title: '企業家：人格特質 vs 組織角色',
+      buckets: ['人格特質（個性）', '組織角色（功能）'],
+      items: [
+        { text: '自主性', bucket: '人格特質（個性）' },
+        { text: '預警性（前瞻性）', bucket: '人格特質（個性）' },
+        { text: '風險承擔性', bucket: '人格特質（個性）' },
+        { text: '決策者（仲裁者）', bucket: '組織角色（功能）' },
+        { text: '資源整合者', bucket: '組織角色（功能）' },
+        { text: '人際關係維繫者', bucket: '組織角色（功能）' }
+      ]
+    },
+    {
+      id: 'c2-s04',
+      topicId: 'crisis',
+      unit: 'u2-crisis',
+      unitName: '危機處理三階段',
+      title: '危機處理行動歸隊',
+      buckets: ['潛伏期（發生前）', '爆發處置期（發生時）', '善後期（發生後）'],
+      items: [
+        { text: '事先擬定標準流程 SOP', bucket: '潛伏期（發生前）' },
+        { text: '定期舉辦防災應變演練', bucket: '潛伏期（發生前）' },
+        { text: '立即下架問題商品止血', bucket: '爆發處置期（發生時）' },
+        { text: '誠實對外召開說明會', bucket: '爆發處置期（發生時）' },
+        { text: '檢討成因修訂內部制度', bucket: '善後期（發生後）' },
+        { text: '公開改善報告重建信譽', bucket: '善後期（發生後）' }
+      ]
     }
   ]
 });

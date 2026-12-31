@@ -255,6 +255,38 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '信用卡（Credit）', bucket: '先消費 / 延後付款' },
         { text: '簽帳卡（Charge）', bucket: '先消費 / 延後付款' }
       ]
+    },
+    {
+      id: 'c3-s03',
+      topicId: 'info-tools',
+      unit: 'u3-info',
+      unitName: '資訊流科技',
+      title: '資訊流工具用途歸隊',
+      buckets: ['感應辨識與支付', '結帳與倉儲作業', '企業間資料交換'],
+      items: [
+        { text: 'RFID（批次盤點/ETC）', bucket: '感應辨識與支付' },
+        { text: 'NFC（手機感應付款）', bucket: '感應辨識與支付' },
+        { text: 'POS 銷售時點系統', bucket: '結帳與倉儲作業' },
+        { text: 'CAPS 亮燈輔助揀貨', bucket: '結帳與倉儲作業' },
+        { text: 'EDI 電子資料交換', bucket: '企業間資料交換' },
+        { text: 'VAN 加值型網路', bucket: '企業間資料交換' }
+      ]
+    },
+    {
+      id: 'c3-s04',
+      topicId: 'service-tri',
+      unit: 'u3-service',
+      unitName: '服務行銷三角形',
+      title: '服務行銷三邊歸隊',
+      buckets: ['外部行銷（公司→顧客）', '內部行銷（公司→員工）', '互動行銷（員工→顧客）'],
+      items: [
+        { text: '廣告承諾 30 分鐘送達', bucket: '外部行銷（公司→顧客）' },
+        { text: '官網標示退換貨保證', bucket: '外部行銷（公司→顧客）' },
+        { text: '新進員工教育訓練', bucket: '內部行銷（公司→員工）' },
+        { text: '服務達標績效獎金', bucket: '內部行銷（公司→員工）' },
+        { text: '店員親切解說與協助', bucket: '互動行銷（員工→顧客）' },
+        { text: '售後電話關懷維修', bucket: '互動行銷（員工→顧客）' }
+      ]
     }
   ]
 });
