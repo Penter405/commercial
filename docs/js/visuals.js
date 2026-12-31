@@ -1,11 +1,40 @@
 /* ============================================================================
-   visuals.js — Interactive Graphical Learning Diagram Renderers
-   Supports: flow, timeline, grid, pyramid, matrix2x2, balance, tree,
-             concentric (SVG), venn (SVG), triangle (SVG), compare,
-             sliders, pipeline5, plc (SVG dual-curve), stp (SVG node-link),
-             channel (SVG length x density)
+   visuals.js — v2 Rich Interactive Infographic Renderers & Inline SVG Icons
+   Renderers: flow, timeline, grid, pyramid (SVG trapezoid), matrix2x2,
+              balance, versus (PK), tree, concentric (SVG + leader lines),
+              venn (SVG), triangle (SVG), compare, sliders, pipeline5,
+              plc (SVG dual-curve + peak markers), stp (SVG node-link),
+              radial (SVG mind-map), rings (SVG inner/outer), pillars,
+              spectrum (gradient ruler), channelMap (SVG length + density),
+              quadrant (SVG coordinate map)
    ============================================================================ */
 (function () {
+  var ICON_PATHS = {
+    building: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-5h4v5"/>',
+    spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/>',
+    store: '<path d="M4 9l1-5h14l1 5"/><path d="M5 9v11h14V9"/><path d="M9 20v-6h6v6"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11 4.9"/><path d="M14 11a5 5 0 0 0-7.1 0L4.1 13.8a5 5 0 0 0 7.1 7.1L13 19.1"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    truck: '<rect x="2" y="7" width="12" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3z"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.2"/><path d="M16 14.5c2.5.4 4.5 2 4.5 4.5"/>',
+    zap: '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    award: '<circle cx="12" cy="9" r="5"/><path d="M9 14l-1.5 7L12 18.5 16.5 21 15 14"/>'
+  };
+
+  window.uiIcon = function (name, size) {
+    size = size || 18;
+    var path = ICON_PATHS[name] || ICON_PATHS.spark;
+    return '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size +
+      '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      path + '</svg>';
+  };
+
   function esc(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -21,7 +50,7 @@
     }).join('');
     var badge = item.badge ? '<span class="pill pill-accent">' + esc(item.badge) + '</span>' : '';
     var example = item.example
-      ? '<p style="margin-top:8px;"><strong>短例：</strong>' + esc(item.example) + '</p>'
+      ? '<p style="margin-top:8px;"><strong>原創短例：</strong>' + esc(item.example) + '</p>'
       : '';
     return '<div class="detail-panel">' +
       '<div class="detail-panel-head">' +
@@ -56,14 +85,14 @@
     return '<div class="meter"><span class="meter-bars">' + bars.join('') + '</span></div>';
   }
 
-  /* ---------- Renderers ---------- */
   var RENDERERS = {
+    /* ---------- Horizontal Flow Chain ---------- */
     flow: function (el, data) {
       var active = 0;
       function draw() {
         var nodes = data.items || [];
-        var html = '<div class="flow-track">' + nodes.map(function (n, idx) {
-          var arrow = idx < nodes.length - 1 ? '<span class="flow-arrow" aria-hidden="true">→</span>' : '';
+        el.innerHTML = '<div class="flow-track">' + nodes.map(function (n, idx) {
+          var arrow = idx < nodes.length - 1 ? '<span class="flow-arrow" aria-hidden="true">➜</span>' : '';
           return '<div class="flow-step">' +
             '<button type="button" class="flow-node ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
             '<span class="flow-node-idx">' + esc(n.badge || ('0' + (idx + 1))) + '</span>' +
@@ -71,7 +100,6 @@
             (n.sub ? '<span class="flow-node-sub">' + esc(n.sub) + '</span>' : '') +
             '</button>' + arrow + '</div>';
         }).join('') + '</div>' + renderDetailPanel(nodes[active]);
-        el.innerHTML = html;
         el.querySelectorAll('.flow-node').forEach(function (b) {
           b.addEventListener('click', function () { active = Number(b.getAttribute('data-idx')); draw(); });
         });
@@ -79,31 +107,38 @@
       draw();
     },
 
+    /* ---------- Connected Infographic Timeline ---------- */
     timeline: function (el, data) {
       var active = 0;
       function draw() {
         var nodes = data.items || [];
-        el.innerHTML = '<div class="timeline-bar">' + nodes.map(function (n, idx) {
-          return '<button type="button" class="timeline-item ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
-            '<span class="timeline-dot">' + esc(n.step || (idx + 1)) + '</span>' +
-            '<span class="timeline-title">' + esc(n.title) + '</span>' +
-            (n.sub ? '<span class="timeline-sub">' + esc(n.sub) + '</span>' : '') +
+        el.innerHTML = '<div class="ig-timeline">' + nodes.map(function (n, idx) {
+          return '<button type="button" class="ig-tl-item ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '" data-step="' + esc(n.step || (idx + 1)) + '">' +
+            '<div>' +
+            '<div style="font-size:15.5px;font-weight:800;">' + esc(n.title) + '</div>' +
+            (n.sub ? '<div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">' + esc(n.sub) + '</div>' : '') +
+            '</div>' +
+            (n.badge ? '<span class="pill pill-accent">' + esc(n.badge) + '</span>' : '<span style="color:var(--text-muted);font-size:12px;">展開詳情 ›</span>') +
             '</button>';
         }).join('') + '</div>' + renderDetailPanel(nodes[active]);
-        el.querySelectorAll('.timeline-item').forEach(function (b) {
+        el.querySelectorAll('.ig-tl-item').forEach(function (b) {
           b.addEventListener('click', function () { active = Number(b.getAttribute('data-idx')); draw(); });
         });
       }
       draw();
     },
 
+    /* ---------- Card Grid ---------- */
     grid: function (el, data) {
       var active = 0;
       function draw() {
         var nodes = data.items || [];
         el.innerHTML = '<div class="v-grid">' + nodes.map(function (n, idx) {
           return '<button type="button" class="v-grid-card ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
-            (n.badge ? '<span class="v-grid-badge">' + esc(n.badge) + '</span>' : '') +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">' +
+            (n.badge ? '<span class="v-grid-badge">' + esc(n.badge) + '</span>' : '<span></span>') +
+            (n.icon ? '<span style="color:var(--ch-color);opacity:.8;">' + window.uiIcon(n.icon, 15) + '</span>' : '') +
+            '</div>' +
             '<span class="v-grid-title">' + esc(n.title) + '</span>' +
             (n.sub ? '<span class="v-grid-sub">' + esc(n.sub) + '</span>' : '') +
             '</button>';
@@ -115,44 +150,257 @@
       draw();
     },
 
+    /* ---------- SVG Trapezoid Pyramid ---------- */
     pyramid: function (el, data) {
-      var active = (data.layers || []).length - 1;
+      var layers = data.layers || [];
+      var active = layers.length - 1;
       function draw() {
-        var layers = data.layers || [];
-        var total = layers.length;
-        el.innerHTML = '<div class="pyramid-wrap">' + layers.map(function (ly, idx) {
-          var widthPct = Math.round(40 + (idx / Math.max(1, total - 1)) * 56);
-          return '<button type="button" class="pyramid-layer ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '" style="width:' + widthPct + '%;">' +
-            (ly.badge ? '<span class="layer-tag">' + esc(ly.badge) + '</span>' : '') +
-            '<span class="layer-title">' + esc(ly.title) + '</span>' +
+        var W = 540, topY = 18, layerH = 58, gap = 6;
+        var n = layers.length;
+        var totalH = n * layerH + (n - 1) * gap + 36;
+        var cx = 240;
+
+        var polys = layers.map(function (ly, idx) {
+          var y1 = topY + idx * (layerH + gap);
+          var y2 = y1 + layerH;
+          var wTop = 96 + (idx / n) * 290;
+          var wBot = 96 + ((idx + 1) / n) * 290;
+          var isAct = idx === active;
+          var pts = (cx - wTop / 2) + ',' + y1 + ' ' +
+                    (cx + wTop / 2) + ',' + y1 + ' ' +
+                    (cx + wBot / 2) + ',' + y2 + ' ' +
+                    (cx - wBot / 2) + ',' + y2;
+          var opac = 0.22 + (idx / Math.max(1, n - 1)) * 0.24;
+          var fill = isAct ? 'var(--ch-color)' : 'var(--ch-color)';
+          var fillOp = isAct ? '0.96' : opac.toFixed(2);
+          var txtColor = isAct ? '#fff' : 'var(--text)';
+          var sideNote = ly.side ? '<text x="454" y="' + ((y1 + y2) / 2 + 1) + '" font-size="11.5" font-weight="700" fill="var(--text-secondary)" dominant-baseline="middle">' + esc(ly.side) + '</text>' +
+            '<line x1="' + (cx + (wTop + wBot) / 4 + 8) + '" y1="' + ((y1 + y2) / 2) + '" x2="446" y2="' + ((y1 + y2) / 2) + '" stroke="var(--border-strong)" stroke-dasharray="3 3" />' : '';
+
+          return '<g class="svg-interactive" data-idx="' + idx + '">' +
+            '<polygon points="' + pts + '" fill="' + fill + '" fill-opacity="' + fillOp + '" stroke="var(--ch-color)" stroke-width="' + (isAct ? 2.4 : 1.3) + '" stroke-linejoin="round" />' +
+            '<text x="' + cx + '" y="' + ((y1 + y2) / 2 - (ly.badge ? 7 : 0)) + '" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="800" fill="' + txtColor + '">' + esc(ly.short || ly.title) + '</text>' +
+            (ly.badge ? '<text x="' + cx + '" y="' + ((y1 + y2) / 2 + 11) + '" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="600" fill="' + txtColor + '" opacity="0.88">' + esc(ly.badge) + '</text>' : '') +
+            sideNote +
+            '</g>';
+        }).join('');
+
+        el.innerHTML = '<div class="svg-frame">' +
+          '<svg viewBox="0 0 ' + W + ' ' + totalH + '" style="max-width:620px;" aria-label="金字塔圖解">' + polys + '</svg>' +
+          '</div>' + renderDetailPanel(layers[active]);
+
+        el.querySelectorAll('[data-idx]').forEach(function (node) {
+          node.addEventListener('click', function () { active = Number(node.getAttribute('data-idx')); draw(); });
+        });
+      }
+      draw();
+    },
+
+    /* ---------- SVG Radial Mind Map ---------- */
+    radial: function (el, data) {
+      var items = data.items || [];
+      var active = 0;
+      function draw() {
+        var cx = 290, cy = 195, rx = 205, ry = 138;
+        var count = items.length;
+        var edges = [];
+        var nodes = [];
+        items.forEach(function (it, idx) {
+          var angle = -Math.PI / 2 + (idx / count) * Math.PI * 2;
+          var nx = cx + Math.cos(angle) * rx;
+          var ny = cy + Math.sin(angle) * ry;
+          var act = idx === active;
+          var mx = (cx + nx) / 2;
+          var my = (cy + ny) / 2;
+          edges.push(
+            '<path d="M ' + cx + ' ' + cy + ' Q ' + mx + ' ' + cy + ' ' + nx + ' ' + ny +
+            '" fill="none" stroke="' + (act ? 'var(--ch-color)' : 'var(--border-strong)') +
+            '" stroke-width="' + (act ? 2.8 : 1.6) + '" opacity="' + (act ? 1 : 0.65) + '" />'
+          );
+          nodes.push(
+            '<g class="svg-interactive" data-idx="' + idx + '">' +
+            '<rect x="' + (nx - 62) + '" y="' + (ny - 21) + '" width="124" height="42" rx="12" fill="' + (act ? 'var(--ch-color)' : 'var(--surface)') + '" stroke="' + (act ? 'var(--ch-color)' : 'var(--border-strong)') + '" stroke-width="' + (act ? 2.2 : 1.5) + '" />' +
+            '<text x="' + nx + '" y="' + (ny + 1) + '" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="' + (act ? '#fff' : 'var(--text)') + '">' + esc(it.short || it.title) + '</text>' +
+            '</g>'
+          );
+        });
+
+        var hub = '<circle cx="' + cx + '" cy="' + cy + '" r="50" fill="var(--ch-soft)" stroke="var(--ch-color)" stroke-width="2.6" />' +
+          '<text x="' + cx + '" y="' + (cy - 6) + '" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="800" fill="var(--ch-color)">' + esc(data.centerTitle || '核心') + '</text>' +
+          (data.centerSub ? '<text x="' + cx + '" y="' + (cy + 13) + '" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="600" fill="var(--text-secondary)">' + esc(data.centerSub) + '</text>' : '');
+
+        el.innerHTML = '<div class="svg-frame">' +
+          '<svg viewBox="0 0 580 390" style="max-width:680px;" aria-label="心智放射圖">' +
+          edges.join('') + nodes.join('') + hub +
+          '</svg></div>' + renderDetailPanel(items[active]);
+
+        el.querySelectorAll('[data-idx]').forEach(function (n) {
+          n.addEventListener('click', function () { active = Number(n.getAttribute('data-idx')); draw(); });
+        });
+      }
+      draw();
+    },
+
+    /* ---------- SVG Inner / Outer Rings (e.g. Risks) ---------- */
+    rings: function (el, data) {
+      var allItems = (data.outerItems || []).concat(data.innerItems || []);
+      var active = 0;
+      function draw() {
+        var outer = data.outerItems || [];
+        var inner = data.innerItems || [];
+        var nodes = [];
+        var cx = 240, cy = 190;
+
+        outer.forEach(function (it, i) {
+          var ang = -Math.PI / 2 + (i / outer.length) * Math.PI * 2;
+          var x = cx + Math.cos(ang) * 145;
+          var y = cy + Math.sin(ang) * 145;
+          var isAct = i === active;
+          nodes.push(
+            '<g class="svg-interactive" data-idx="' + i + '">' +
+            '<rect x="' + (x - 52) + '" y="' + (y - 19) + '" width="104" height="38" rx="11" fill="' + (isAct ? 'var(--danger)' : 'var(--surface)') + '" stroke="var(--danger)" stroke-width="2" />' +
+            '<text x="' + x + '" y="' + (y + 1) + '" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="800" fill="' + (isAct ? '#fff' : 'var(--text)') + '">' + esc(it.title) + '</text>' +
+            '</g>'
+          );
+        });
+
+        inner.forEach(function (it, i) {
+          var idx = outer.length + i;
+          var ang = -Math.PI / 2 + ((i + 0.5) / inner.length) * Math.PI * 2;
+          var x = cx + Math.cos(ang) * 74;
+          var y = cy + Math.sin(ang) * 74;
+          var isAct = idx === active;
+          nodes.push(
+            '<g class="svg-interactive" data-idx="' + idx + '">' +
+            '<rect x="' + (x - 46) + '" y="' + (y - 18) + '" width="92" height="36" rx="10" fill="' + (isAct ? 'var(--ch-color)' : 'var(--surface)') + '" stroke="var(--ch-color)" stroke-width="2" />' +
+            '<text x="' + x + '" y="' + (y + 1) + '" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="800" fill="' + (isAct ? '#fff' : 'var(--text)') + '">' + esc(it.title) + '</text>' +
+            '</g>'
+          );
+        });
+
+        var svg = '<svg viewBox="0 0 480 380" style="max-width:500px;" aria-label="內外雙環風險圖">' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="172" fill="var(--danger-soft)" stroke="var(--danger)" stroke-width="1.6" stroke-dasharray="6 4" />' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="108" fill="var(--ch-soft)" stroke="var(--ch-color)" stroke-width="2" />' +
+          '<text x="' + cx + '" y="32" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--danger)">' + esc(data.outerLabel || '外部環境') + '</text>' +
+          '<text x="' + cx + '" y="' + (cy + 1) + '" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="800" fill="var(--ch-color)">' + esc(data.innerLabel || '內部環境') + '</text>' +
+          nodes.join('') +
+          '</svg>';
+
+        var legendBtns = allItems.map(function (it, idx) {
+          var isOuter = idx < outer.length;
+          return '<button type="button" class="svg-legend-btn ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
+            '<span class="pill ' + (isOuter ? 'pill-danger' : 'pill-accent') + '">' + (isOuter ? '外' : '內') + '</span>' +
+            '<span><strong>' + esc(it.title) + '</strong><br><small style="color:var(--text-muted);">' + esc(it.sub || '') + '</small></span>' +
             '</button>';
-        }).join('') + '</div>' + renderDetailPanel(layers[active]);
-        el.querySelectorAll('.pyramid-layer').forEach(function (b) {
+        }).join('');
+
+        el.innerHTML = '<div class="svg-split">' +
+          '<div class="svg-frame">' + svg + '</div>' +
+          '<div><div class="svg-legend-list">' + legendBtns + '</div>' + renderDetailPanel(allItems[active]) + '</div>' +
+          '</div>';
+
+        el.querySelectorAll('[data-idx]').forEach(function (n) {
+          n.addEventListener('click', function () { active = Number(n.getAttribute('data-idx')); draw(); });
+        });
+      }
+      draw();
+    },
+
+    /* ---------- Three Pillars Temple (3S etc.) ---------- */
+    pillars: function (el, data) {
+      var items = data.items || [];
+      var active = 0;
+      function draw() {
+        el.innerHTML = '<div class="pillars-stage">' +
+          '<div class="pillars-roof">' + esc(data.roof || '核心支柱') + '</div>' +
+          '<div class="pillars-row">' +
+          items.map(function (it, idx) {
+            return '<button type="button" class="pillar-col ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
+              '<span class="pillar-icon">' + window.uiIcon(it.icon || 'spark', 22) + '</span>' +
+              '<span class="v-grid-badge">' + esc(it.badge || '') + '</span>' +
+              '<strong style="font-size:16px;">' + esc(it.title) + '</strong>' +
+              '<span style="font-size:12.5px;color:var(--text-secondary);">' + esc(it.sub || '') + '</span>' +
+              '</button>';
+          }).join('') +
+          '</div>' +
+          '<div class="pillar-base">' + esc(data.base || '穩定品質 × 快速複製') + '</div>' +
+          '</div>' + renderDetailPanel(items[active]);
+
+        el.querySelectorAll('.pillar-col').forEach(function (b) {
           b.addEventListener('click', function () { active = Number(b.getAttribute('data-idx')); draw(); });
         });
       }
       draw();
     },
 
-    matrix2x2: function (el, data) {
+    /* ---------- Gradient Spectrum Ruler (Payment Tools etc.) ---------- */
+    spectrum: function (el, data) {
+      var items = data.items || [];
+      var colors = ['var(--link-1)', 'var(--link-5)', 'var(--link-0)', 'var(--link-4)', 'var(--link-2)', 'var(--link-3)'];
       var active = 0;
       function draw() {
-        var cells = data.cells || [];
-        el.innerHTML = '<div class="matrix-wrap">' +
-          '<div class="matrix-corner">' + esc(data.corner || '') + '</div>' +
-          '<div class="matrix-axis-col">' + esc(data.colLabels[0]) + '</div>' +
-          '<div class="matrix-axis-col">' + esc(data.colLabels[1]) + '</div>' +
-          '<div class="matrix-axis-row">' + esc(data.rowLabels[0]) + '</div>' +
-          cellBtn(cells[0], 0, active) +
-          cellBtn(cells[1], 1, active) +
-          '<div class="matrix-axis-row">' + esc(data.rowLabels[1]) + '</div>' +
-          cellBtn(cells[2], 2, active) +
-          cellBtn(cells[3], 3, active) +
-          '</div>' + renderDetailPanel(cells[active]);
-        el.querySelectorAll('.matrix-cell').forEach(function (b) {
+        el.innerHTML = '<div class="spectrum-wrap">' +
+          '<div class="spectrum-ends"><span>◀ ' + esc(data.leftEnd || '即時扣款') + '</span><span>' + esc(data.rightEnd || '延後付款') + ' ▶</span></div>' +
+          '<div class="spectrum-rail"></div>' +
+          '<div class="spectrum-cards">' +
+          items.map(function (it, idx) {
+            var c = colors[idx % colors.length];
+            return '<button type="button" class="spectrum-stop ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '" style="--stop-color:' + c + ';">' +
+              '<span style="font-size:11px;font-weight:700;color:' + c + ';">' + esc(it.badge || '') + '</span>' +
+              '<strong style="font-size:13.5px;">' + esc(it.title) + '</strong>' +
+              '<span style="font-size:11.5px;color:var(--text-muted);">' + esc(it.sub || '') + '</span>' +
+              '</button>';
+          }).join('') +
+          '</div></div>' + renderDetailPanel(items[active]);
+
+        el.querySelectorAll('.spectrum-stop').forEach(function (b) {
           b.addEventListener('click', function () { active = Number(b.getAttribute('data-idx')); draw(); });
         });
       }
+      draw();
+    },
+
+    /* ---------- PK Versus Comparison ---------- */
+    versus: function (el, data) {
+      function sideHtml(side) {
+        var tone = side.tone === 'good' ? 'is-good' : side.tone === 'bad' ? 'is-bad' : '';
+        return '<div class="versus-side ' + tone + '">' +
+          '<div class="versus-head"><h4>' + esc(side.title) + '</h4>' +
+          (side.badge ? '<span class="pill">' + esc(side.badge) + '</span>' : '') +
+          '</div>' +
+          '<div class="versus-rows">' +
+          (side.items || []).map(function (it) {
+            return '<div class="versus-row"><strong>' + esc(it.label || it.title) + '</strong><span>' + esc(it.value || it.sub) + '</span></div>';
+          }).join('') +
+          '</div></div>';
+      }
+      el.innerHTML = '<div class="versus-wrap">' +
+        sideHtml(data.left || {}) +
+        '<div class="versus-mid"><span class="vs-circle">VS</span></div>' +
+        sideHtml(data.right || {}) +
+        '</div>' + (data.note ? renderDetailPanel(data.note) : '');
+    },
+
+    /* ---------- Legacy Balance alias (renders as sleek versus) ---------- */
+    balance: function (el, data) {
+      RENDERERS.versus(el, {
+        left: {
+          title: (data.left || {}).title,
+          tone: (data.left || {}).tone,
+          items: ((data.left || {}).items || []).map(function (it) { return { label: it.title, value: it.sub }; })
+        },
+        right: {
+          title: (data.right || {}).title,
+          tone: (data.right || {}).tone,
+          items: ((data.right || {}).items || []).map(function (it) { return { label: it.title, value: it.sub }; })
+        },
+        note: data.note
+      });
+    },
+
+    /* ---------- Matrix 2x2 ---------- */
+    matrix2x2: function (el, data) {
+      var active = 0;
       function cellBtn(c, idx, act) {
         if (!c) return '<div></div>';
         return '<button type="button" class="matrix-cell ' + (idx === act ? 'active' : '') + '" data-idx="' + idx + '">' +
@@ -161,23 +409,65 @@
           (c.sub ? '<span class="matrix-cell-sub">' + esc(c.sub) + '</span>' : '') +
           '</button>';
       }
+      function draw() {
+        var cells = data.cells || [];
+        el.innerHTML = '<div class="matrix-wrap">' +
+          '<div class="matrix-corner">' + esc(data.corner || '') + '</div>' +
+          '<div class="matrix-axis-col">' + esc(data.colLabels[0]) + '</div>' +
+          '<div class="matrix-axis-col">' + esc(data.colLabels[1]) + '</div>' +
+          '<div class="matrix-axis-row">' + esc(data.rowLabels[0]) + '</div>' +
+          cellBtn(cells[0], 0, active) + cellBtn(cells[1], 1, active) +
+          '<div class="matrix-axis-row">' + esc(data.rowLabels[1]) + '</div>' +
+          cellBtn(cells[2], 2, active) + cellBtn(cells[3], 3, active) +
+          '</div>' + renderDetailPanel(cells[active]);
+        el.querySelectorAll('.matrix-cell').forEach(function (b) {
+          b.addEventListener('click', function () { active = Number(b.getAttribute('data-idx')); draw(); });
+        });
+      }
       draw();
     },
 
-    balance: function (el, data) {
-      var left = data.left || {};
-      var right = data.right || {};
-      function colHtml(col) {
-        var cls = col.tone === 'good' ? 'is-good' : col.tone === 'bad' ? 'is-bad' : '';
-        var rows = (col.items || []).map(function (it) {
-          return '<div class="balance-item"><strong>' + esc(it.title) + '</strong><span>' + esc(it.sub || '') + '</span></div>';
-        }).join('');
-        return '<div class="balance-col ' + cls + '"><h4>' + esc(col.title) + '</h4><div class="balance-items">' + rows + '</div></div>';
+    /* ---------- SVG 4-Quadrant Coordinate Plane ---------- */
+    quadrant: function (el, data) {
+      var items = data.items || [];
+      var active = 0;
+      function draw() {
+        var svg = '<svg viewBox="0 0 420 300" style="max-width:480px;" aria-label="四象限圖">' +
+          '<rect x="44" y="24" width="166" height="118" rx="10" fill="var(--link-0)" fill-opacity="0.08" />' +
+          '<rect x="216" y="24" width="166" height="118" rx="10" fill="var(--link-1)" fill-opacity="0.08" />' +
+          '<rect x="44" y="148" width="166" height="118" rx="10" fill="var(--link-2)" fill-opacity="0.08" />' +
+          '<rect x="216" y="148" width="166" height="118" rx="10" fill="var(--ch-color)" fill-opacity="0.09" />' +
+          '<line x1="36" y1="145" x2="394" y2="145" stroke="var(--border-strong)" stroke-width="2" />' +
+          '<line x1="213" y1="16" x2="213" y2="274" stroke="var(--border-strong)" stroke-width="2" />' +
+          '<text x="213" y="12" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)">' + esc(data.topLabel || '') + '</text>' +
+          '<text x="213" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)">' + esc(data.bottomLabel || '') + '</text>' +
+          '<text x="20" y="145" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)" transform="rotate(-90 20 145)">' + esc(data.leftLabel || '') + '</text>' +
+          '<text x="404" y="145" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)" transform="rotate(90 404 145)">' + esc(data.rightLabel || '') + '</text>' +
+          items.map(function (it, idx) {
+            var pos = [{ x: 127, y: 83 }, { x: 299, y: 83 }, { x: 127, y: 207 }, { x: 299, y: 207 }][idx] || { x: 213, y: 145 };
+            var act = idx === active;
+            return '<g class="svg-interactive" data-idx="' + idx + '">' +
+              '<rect x="' + (pos.x - 62) + '" y="' + (pos.y - 26) + '" width="124" height="52" rx="12" fill="' + (act ? 'var(--ch-color)' : 'var(--surface)') + '" stroke="var(--ch-color)" stroke-width="' + (act ? 2.4 : 1.5) + '" />' +
+              '<text x="' + pos.x + '" y="' + (pos.y - 5) + '" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="' + (act ? '#fff' : 'var(--text)') + '">' + esc(it.title) + '</text>' +
+              '<text x="' + pos.x + '" y="' + (pos.y + 13) + '" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="600" fill="' + (act ? '#fff' : 'var(--text-muted)') + '">' + esc(it.sub || '') + '</text>' +
+              '</g>';
+          }).join('') +
+          '</svg>';
+
+        el.innerHTML = '<div class="svg-split"><div class="svg-frame">' + svg + '</div>' +
+          '<div><div class="svg-legend-list">' + items.map(function (it, idx) {
+            return '<button type="button" class="svg-legend-btn ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
+              '<span><strong>' + esc(it.title) + '</strong><br><small style="color:var(--text-muted);">' + esc(it.sub || '') + '</small></span></button>';
+          }).join('') + '</div>' + renderDetailPanel(items[active]) + '</div></div>';
+
+        el.querySelectorAll('[data-idx]').forEach(function (n) {
+          n.addEventListener('click', function () { active = Number(n.getAttribute('data-idx')); draw(); });
+        });
       }
-      el.innerHTML = '<div class="balance-grid">' + colHtml(left) + colHtml(right) + '</div>' +
-        (data.note ? renderDetailPanel(data.note) : '');
+      draw();
     },
 
+    /* ---------- Tree ---------- */
     tree: function (el, data) {
       var activeBranch = 0;
       var activeLeaf = 0;
@@ -202,60 +492,51 @@
           renderFormulas(curBranch.formulas || data.formulas);
 
         el.querySelectorAll('.tree-tab').forEach(function (b) {
-          b.addEventListener('click', function () {
-            activeBranch = Number(b.getAttribute('data-b'));
-            activeLeaf = 0;
-            draw();
-          });
+          b.addEventListener('click', function () { activeBranch = Number(b.getAttribute('data-b')); activeLeaf = 0; draw(); });
         });
         el.querySelectorAll('.tree-leaf').forEach(function (b) {
-          b.addEventListener('click', function () {
-            activeLeaf = Number(b.getAttribute('data-l'));
-            draw();
-          });
+          b.addEventListener('click', function () { activeLeaf = Number(b.getAttribute('data-l')); draw(); });
         });
       }
       draw();
     },
 
+    /* ---------- SVG Concentric Circles with Side Leader Lines ---------- */
     concentric: function (el, data) {
-      var layers = data.layers || []; // inner -> outer
+      var layers = data.layers || [];
       var active = 0;
-      var palette = ['#e11d48', '#f43f5e', '#fb7185', '#fda4af', '#fecdd3'];
+      var palette = ['#be123c', '#e11d48', '#f43f5e', '#fb7185', '#fda4af'];
       function draw() {
-        var maxR = 148;
+        var cx = 170, cy = 175, maxR = 148;
         var step = maxR / Math.max(1, layers.length);
-        // Draw outer to inner so inner circles sit on top for clicking
         var circles = [];
+        var leaders = [];
         for (var i = layers.length - 1; i >= 0; i--) {
           var r = step * (i + 1);
           var isAct = i === active;
-          var fillOp = isAct ? '0.92' : '0.26';
-          var stroke = isAct ? 'var(--ch-color)' : 'var(--border-strong)';
-          var textFill = isAct ? '#fff' : 'var(--text)';
-          var labelY = i === 0 ? 175 : 175 - r + step * 0.52;
           circles.push(
+            '<circle class="svg-interactive" data-idx="' + i + '" cx="' + cx + '" cy="' + cy + '" r="' + r +
+            '" fill="' + (isAct ? 'var(--ch-color)' : palette[i % palette.length]) +
+            '" fill-opacity="' + (isAct ? '0.9' : '0.22') +
+            '" stroke="' + (isAct ? 'var(--ch-color)' : palette[i % palette.length]) +
+            '" stroke-width="' + (isAct ? 2.6 : 1.4) + '" />'
+          );
+          var ly = 44 + i * 64;
+          var anchorY = cy - r + step * 0.45;
+          leaders.push(
             '<g class="svg-interactive" data-idx="' + i + '">' +
-            '<circle cx="175" cy="175" r="' + r + '" fill="' + (isAct ? 'var(--ch-color)' : (palette[i % palette.length])) +
-            '" fill-opacity="' + fillOp + '" stroke="' + stroke + '" stroke-width="' + (isAct ? 2.5 : 1.5) + '" />' +
-            '<text x="175" y="' + labelY + '" text-anchor="middle" dominant-baseline="middle" font-size="' + (i === 0 ? 13 : 12) +
-            '" font-weight="700" fill="' + textFill + '">' + esc(layers[i].short || layers[i].title) + '</text>' +
+            '<circle cx="' + (cx + r * 0.35) + '" cy="' + anchorY + '" r="3.5" fill="' + (isAct ? 'var(--ch-color)' : 'var(--text-muted)') + '" />' +
+            '<line x1="' + (cx + r * 0.35) + '" y1="' + anchorY + '" x2="345" y2="' + ly + '" stroke="' + (isAct ? 'var(--ch-color)' : 'var(--border-strong)') + '" stroke-width="' + (isAct ? 2 : 1.2) + '" />' +
+            '<rect x="348" y="' + (ly - 17) + '" width="150" height="34" rx="9" fill="' + (isAct ? 'var(--ch-soft)' : 'var(--surface)') + '" stroke="' + (isAct ? 'var(--ch-color)' : 'var(--border)') + '" stroke-width="' + (isAct ? 1.8 : 1.2) + '" />' +
+            '<text x="360" y="' + (ly + 1) + '" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="' + (isAct ? 'var(--ch-color)' : 'var(--text)') + '">' + esc((layers[i].badge || '') + ' ' + (layers[i].short || layers[i].title)) + '</text>' +
             '</g>'
           );
         }
 
-        var legend = layers.map(function (ly, idx) {
-          return '<button type="button" class="svg-legend-btn ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
-            '<span class="svg-legend-swatch" style="background:' + palette[idx % palette.length] + ';"></span>' +
-            '<span><strong>' + esc(ly.badge || (idx + 1)) + ' ' + esc(ly.title) + '</strong>' +
-            (ly.sub ? '<br><small style="color:var(--text-muted);">' + esc(ly.sub) + '</small>' : '') +
-            '</span></button>';
-        }).join('');
-
-        el.innerHTML = '<div class="svg-split">' +
-          '<div class="svg-frame"><svg viewBox="0 0 350 350" aria-label="同心圓圖解">' + circles.join('') + '</svg></div>' +
-          '<div><div class="svg-legend-list">' + legend + '</div>' + renderDetailPanel(layers[active]) + '</div>' +
-          '</div>';
+        el.innerHTML = '<div class="svg-frame">' +
+          '<svg viewBox="0 0 515 350" style="max-width:600px;" aria-label="同心圓層次圖">' +
+          circles.join('') + leaders.join('') +
+          '</svg></div>' + renderDetailPanel(layers[active]);
 
         el.querySelectorAll('[data-idx]').forEach(function (node) {
           node.addEventListener('click', function () { active = Number(node.getAttribute('data-idx')); draw(); });
@@ -264,28 +545,26 @@
       draw();
     },
 
+    /* ---------- SVG Venn ---------- */
     venn: function (el, data) {
-      var active = 2; // center overlap by default
+      var active = 2;
       function draw() {
-        var items = data.items || []; // [left, right, overlap]
+        var items = data.items || [];
         var lFill = active === 0 ? 'var(--ch-color)' : 'var(--link-0)';
         var rFill = active === 1 ? 'var(--ch-color)' : 'var(--link-1)';
         var svg = '<svg viewBox="0 0 380 220" aria-label="交集圖">' +
-          '<circle class="svg-interactive" data-idx="0" cx="140" cy="110" r="88" fill="' + lFill + '" fill-opacity="' + (active === 0 ? '0.45' : '0.2') + '" stroke="' + lFill + '" stroke-width="2.2" />' +
-          '<circle class="svg-interactive" data-idx="1" cx="240" cy="110" r="88" fill="' + rFill + '" fill-opacity="' + (active === 1 ? '0.45' : '0.2') + '" stroke="' + rFill + '" stroke-width="2.2" />' +
-          '<ellipse class="svg-interactive" data-idx="2" cx="190" cy="110" rx="36" ry="70" fill="var(--ch-color)" fill-opacity="' + (active === 2 ? '0.55' : '0.18') + '" stroke="transparent" />' +
+          '<circle class="svg-interactive" data-idx="0" cx="140" cy="110" r="88" fill="' + lFill + '" fill-opacity="' + (active === 0 ? '0.42' : '0.18') + '" stroke="' + lFill + '" stroke-width="2.2" />' +
+          '<circle class="svg-interactive" data-idx="1" cx="240" cy="110" r="88" fill="' + rFill + '" fill-opacity="' + (active === 1 ? '0.42' : '0.18') + '" stroke="' + rFill + '" stroke-width="2.2" />' +
+          '<ellipse class="svg-interactive" data-idx="2" cx="190" cy="110" rx="36" ry="70" fill="var(--ch-color)" fill-opacity="' + (active === 2 ? '0.62' : '0.2') + '" />' +
           '<text x="102" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">' + esc(items[0].short || items[0].title) + '</text>' +
           '<text x="278" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">' + esc(items[1].short || items[1].title) + '</text>' +
-          '<text x="190" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="' + (active === 2 ? '#fff' : 'var(--text)') + '">' + esc(items[2].short || items[2].title) + '</text>' +
+          '<text x="190" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="' + (active === 2 ? '#fff' : 'var(--text)') + '">' + esc(items[2].short || items[2].title) + '</text>' +
           '</svg>';
 
-        el.innerHTML = '<div class="svg-split">' +
-          '<div class="svg-frame">' + svg + '</div>' +
+        el.innerHTML = '<div class="svg-split"><div class="svg-frame">' + svg + '</div>' +
           '<div><div class="svg-legend-list">' + items.map(function (it, idx) {
-            return '<button type="button" class="svg-legend-btn ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
-              '<strong>' + esc(it.title) + '</strong></button>';
-          }).join('') + '</div>' + renderDetailPanel(items[active]) + '</div>' +
-          '</div>';
+            return '<button type="button" class="svg-legend-btn ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '"><strong>' + esc(it.title) + '</strong></button>';
+          }).join('') + '</div>' + renderDetailPanel(items[active]) + '</div></div>';
         el.querySelectorAll('[data-idx]').forEach(function (n) {
           n.addEventListener('click', function () { active = Number(n.getAttribute('data-idx')); draw(); });
         });
@@ -293,39 +572,31 @@
       draw();
     },
 
+    /* ---------- SVG Triangle ---------- */
     triangle: function (el, data) {
       var active = 0;
       function draw() {
-        var pts = data.items || []; // 3 vertices
-        var coords = [
-          { x: 190, y: 42 },
-          { x: 70, y: 215 },
-          { x: 310, y: 215 }
-        ];
+        var pts = data.items || [];
+        var coords = [{ x: 190, y: 42 }, { x: 70, y: 215 }, { x: 310, y: 215 }];
         var edgeLabels = data.edges || [];
         var svg = '<svg viewBox="0 0 380 260" aria-label="三角關係圖">' +
-          '<polygon points="190,48 72,212 308,212" fill="var(--ch-soft)" stroke="var(--ch-color)" stroke-width="2.2" />' +
-          (edgeLabels[0] ? '<text x="115" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-secondary)">' + esc(edgeLabels[0]) + '</text>' : '') +
-          (edgeLabels[1] ? '<text x="265" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-secondary)">' + esc(edgeLabels[1]) + '</text>' : '') +
-          (edgeLabels[2] ? '<text x="190" y="232" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-secondary)">' + esc(edgeLabels[2]) + '</text>' : '') +
+          '<polygon points="190,48 72,212 308,212" fill="var(--ch-soft)" stroke="var(--ch-color)" stroke-width="2.4" />' +
+          (edgeLabels[0] ? '<text x="115" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)">' + esc(edgeLabels[0]) + '</text>' : '') +
+          (edgeLabels[1] ? '<text x="265" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)">' + esc(edgeLabels[1]) + '</text>' : '') +
+          (edgeLabels[2] ? '<text x="190" y="234" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-secondary)">' + esc(edgeLabels[2]) + '</text>' : '') +
           pts.map(function (pt, idx) {
-            var c = coords[idx];
-            var act = idx === active;
+            var c = coords[idx], act = idx === active;
             return '<g class="svg-interactive" data-idx="' + idx + '">' +
-              '<rect x="' + (c.x - 58) + '" y="' + (c.y - 20) + '" width="116" height="40" rx="12" fill="' + (act ? 'var(--ch-color)' : 'var(--surface)') + '" stroke="var(--ch-color)" stroke-width="2" />' +
-              '<text x="' + c.x + '" y="' + (c.y + 1) + '" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="700" fill="' + (act ? '#fff' : 'var(--text)') + '">' + esc(pt.short || pt.title) + '</text>' +
-              '</g>';
+              '<rect x="' + (c.x - 60) + '" y="' + (c.y - 20) + '" width="120" height="40" rx="12" fill="' + (act ? 'var(--ch-color)' : 'var(--surface)') + '" stroke="var(--ch-color)" stroke-width="2" />' +
+              '<text x="' + c.x + '" y="' + (c.y + 1) + '" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="' + (act ? '#fff' : 'var(--text)') + '">' + esc(pt.short || pt.title) + '</text></g>';
           }).join('') +
-          (data.center ? '<text x="190" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ch-color)">' + esc(data.center) + '</text>' : '') +
+          (data.center ? '<text x="190" y="156" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ch-color)">' + esc(data.center) + '</text>' : '') +
           '</svg>';
 
-        el.innerHTML = '<div class="svg-split">' +
-          '<div class="svg-frame">' + svg + '</div>' +
+        el.innerHTML = '<div class="svg-split"><div class="svg-frame">' + svg + '</div>' +
           '<div><div class="svg-legend-list">' + pts.map(function (it, idx) {
-            return '<button type="button" class="svg-legend-btn ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
-              '<strong>' + esc(it.title) + '</strong></button>';
-          }).join('') + '</div>' + renderDetailPanel(pts[active]) + '</div>' +
-          '</div>';
+            return '<button type="button" class="svg-legend-btn ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '"><strong>' + esc(it.title) + '</strong></button>';
+          }).join('') + '</div>' + renderDetailPanel(pts[active]) + '</div></div>';
         el.querySelectorAll('[data-idx]').forEach(function (n) {
           n.addEventListener('click', function () { active = Number(n.getAttribute('data-idx')); draw(); });
         });
@@ -333,6 +604,7 @@
       draw();
     },
 
+    /* ---------- Retail Compare Matrix + Price Ladder ---------- */
     compare: function (el, data) {
       var entities = data.entities || [];
       var selected = entities.slice(0, 3).map(function (e) { return e.id; });
@@ -342,11 +614,7 @@
           var on = selected.indexOf(e.id) >= 0;
           return '<button type="button" class="compare-chip ' + (on ? 'active' : '') + '" data-id="' + esc(e.id) + '">' + esc(e.name) + '</button>';
         }).join('');
-
-        var head = '<thead><tr><th>比較項目</th>' + shown.map(function (e) {
-          return '<th>' + esc(e.name) + '</th>';
-        }).join('') + '</tr></thead>';
-
+        var head = '<thead><tr><th>比較項目</th>' + shown.map(function (e) { return '<th>' + esc(e.name) + '</th>'; }).join('') + '</tr></thead>';
         var body = '<tbody>' + (data.rows || []).map(function (row) {
           return '<tr><th>' + esc(row.label) + '</th>' + shown.map(function (e) {
             var val = e.values[row.key];
@@ -357,20 +625,23 @@
           }).join('') + '</tr>';
         }).join('') + '</tbody>';
 
-        el.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">點選下方業態可自由勾選並排比較（最少保留 1 項）：</div>' +
+        var ladder = '<div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--surface-muted);border:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;">' +
+          '<span class="pill pill-accent">同商品價格帶</span>' +
+          '<strong style="color:var(--danger);">便利商店（高）</strong><span>›</span>' +
+          '<strong style="color:var(--warning);">超級市場（中）</strong><span>›</span>' +
+          '<strong style="color:var(--success);">量販店（低・大包裝）</strong></div>';
+
+        el.innerHTML = '<div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">自由勾選並排比較（最少 1 項）：</div>' +
           '<div class="compare-picker">' + chips + '</div>' +
           '<div class="compare-table-wrap"><table class="compare-table">' + head + body + '</table></div>' +
+          ladder +
           (data.note ? renderDetailPanel(data.note) : '');
 
         el.querySelectorAll('.compare-chip').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var id = btn.getAttribute('data-id');
             var idx = selected.indexOf(id);
-            if (idx >= 0) {
-              if (selected.length > 1) selected.splice(idx, 1);
-            } else {
-              selected.push(id);
-            }
+            if (idx >= 0) { if (selected.length > 1) selected.splice(idx, 1); } else { selected.push(id); }
             draw();
           });
         });
@@ -378,6 +649,7 @@
       draw();
     },
 
+    /* ---------- Ownership Split Bars (CH5) ---------- */
     sliders: function (el, data) {
       var items = data.items || [];
       var active = 0;
@@ -397,8 +669,7 @@
             }).join('');
             return '<button type="button" class="split-card ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
               '<div class="split-head"><strong>' + esc(it.title) + '</strong><span class="split-code">' + esc(it.code) + '</span></div>' +
-              bars +
-              '</button>';
+              bars + '</button>';
           }).join('') + '</div>' + renderDetailPanel(items[active]);
 
         el.querySelectorAll('.split-card').forEach(function (b) {
@@ -408,6 +679,7 @@
       draw();
     },
 
+    /* ---------- Five Flows Pipeline (CH3) ---------- */
     pipeline5: function (el, data) {
       var lanes = data.lanes || [];
       var active = 0;
@@ -417,25 +689,23 @@
           return '<div class="tree-leaf" style="cursor:default;">' +
             (n.badge ? '<div class="v-grid-badge" style="color:' + esc(cur.color) + ';margin-bottom:3px;">' + esc(n.badge) + '</div>' : '') +
             '<div class="tree-leaf-title">' + esc(n.title) + '</div>' +
-            '<div class="tree-leaf-meta">' + esc(n.desc) + '</div>' +
-            '</div>';
+            '<div class="tree-leaf-meta">' + esc(n.desc) + '</div></div>';
         }).join('');
 
         el.innerHTML = '<div class="pipeline5-lanes">' + lanes.map(function (ln, idx) {
           return '<button type="button" class="lane-btn ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '" style="--lane-color:' + esc(ln.color) + ';">' +
             '<span class="lane-stripe"></span>' +
+            (ln.icon ? '<span style="color:' + esc(ln.color) + ';">' + window.uiIcon(ln.icon, 20) + '</span>' : '') +
             '<strong style="font-size:15px;">' + esc(ln.title) + '</strong>' +
             '<span style="font-size:11.5px;color:var(--text-muted);">' + esc(ln.sub) + '</span>' +
             '</button>';
         }).join('') + '</div>' +
-          '<div class="detail-panel" style="border-color:' + esc(cur.color) + '44;">' +
+          '<div class="detail-panel" style="border-left:4px solid ' + esc(cur.color) + ';">' +
           '<div class="detail-panel-head">' +
           '<span class="pill" style="background:' + esc(cur.color) + '22;color:' + esc(cur.color) + ';">' + esc(cur.sub) + '</span>' +
-          '<h4 style="color:' + esc(cur.color) + ';">' + esc(cur.title) + '</h4>' +
-          '</div>' +
+          '<h4 style="color:' + esc(cur.color) + ';">' + esc(cur.title) + '</h4></div>' +
           '<p>' + esc(cur.desc) + '</p>' +
-          '<div class="tree-children" style="margin-top:12px;">' + subCards + '</div>' +
-          '</div>';
+          '<div class="tree-children" style="margin-top:12px;">' + subCards + '</div></div>';
 
         el.querySelectorAll('.lane-btn').forEach(function (b) {
           b.addEventListener('click', function () { active = Number(b.getAttribute('data-idx')); draw(); });
@@ -444,53 +714,91 @@
       draw();
     },
 
+    /* ---------- SVG Channel Length x Density Map (CH6) ---------- */
+    channelMap: function (el, data) {
+      var densities = data.densities || [];
+      var active = 0;
+      function dotGrid(count, color) {
+        var dots = [];
+        for (var i = 0; i < 12; i++) {
+          var on = i < count;
+          var x = 18 + (i % 6) * 22;
+          var y = 18 + Math.floor(i / 6) * 22;
+          dots.push('<circle cx="' + x + '" cy="' + y + '" r="' + (on ? 6 : 4) + '" fill="' + (on ? color : 'var(--border)') + '" />');
+        }
+        return '<svg viewBox="0 0 148 58" style="max-width:160px;">' + dots.join('') + '</svg>';
+      }
+      function draw() {
+        var cur = densities[active];
+        var lengths = '<div class="flow-track" style="margin-bottom:16px;">' +
+          '<div class="flow-step"><div class="flow-node active" style="cursor:default;"><span class="flow-node-idx">零階通路</span><span class="flow-node-title">製造商 → 消費者</span><span class="flow-node-sub">直銷・生鮮・高單價</span></div></div>' +
+          '<div class="flow-step"><div class="flow-node" style="cursor:default;"><span class="flow-node-idx">一階通路</span><span class="flow-node-title">製造 → 零售 → 消費</span><span class="flow-node-sub">大型量販・超商直採</span></div></div>' +
+          '<div class="flow-step"><div class="flow-node" style="cursor:default;"><span class="flow-node-idx">二階通路</span><span class="flow-node-title">製 → 批 → 零 → 消費</span><span class="flow-node-sub">日用品・一般民生品</span></div></div>' +
+          '</div>';
+        el.innerHTML = lengths +
+          '<div class="v-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">' +
+          densities.map(function (d, idx) {
+            return '<button type="button" class="v-grid-card ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
+              '<span class="v-grid-badge">' + esc(d.badge) + '</span>' +
+              '<span class="v-grid-title">' + esc(d.title) + '</span>' +
+              '<div style="margin:6px 0;">' + dotGrid(d.dots, idx === active ? 'var(--ch-color)' : 'var(--link-0)') + '</div>' +
+              '<span class="v-grid-sub">' + esc(d.sub) + '</span></button>';
+          }).join('') + '</div>' + renderDetailPanel(cur);
+
+        el.querySelectorAll('.v-grid-card').forEach(function (b) {
+          b.addEventListener('click', function () { active = Number(b.getAttribute('data-idx')); draw(); });
+        });
+      }
+      draw();
+    },
+
+    /* ---------- SVG PLC Dual-Curve with Loss Shading & Peak Dots ---------- */
     plc: function (el, data) {
       var stages = data.stages || [];
       var active = 1;
       function draw() {
         var cur = stages[active];
-        // Interactive stage bands on SVG (x: 40..560, 4 bands of 130)
         var bands = stages.map(function (st, idx) {
           var x = 40 + idx * 130;
           var isAct = idx === active;
           return '<g class="svg-interactive" data-idx="' + idx + '">' +
-            '<rect x="' + x + '" y="20" width="130" height="200" fill="' + (isAct ? 'var(--ch-soft)' : 'transparent') + '" stroke="var(--border)" stroke-dasharray="' + (idx === 0 ? '0' : '4 4') + '" />' +
-            '<text x="' + (x + 65) + '" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="' + (isAct ? 'var(--ch-color)' : 'var(--text-secondary)') + '">' + esc(st.title) + '</text>' +
-            '</g>';
+            '<rect x="' + x + '" y="20" width="130" height="202" fill="' + (isAct ? 'var(--ch-soft)' : 'transparent') + '" stroke="var(--border)" stroke-dasharray="' + (idx === 0 ? '0' : '4 4') + '" />' +
+            '<text x="' + (x + 65) + '" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="' + (isAct ? 'var(--ch-color)' : 'var(--text-secondary)') + '">' + esc(st.title) + '</text></g>';
         }).join('');
 
-        var svg = '<svg viewBox="0 0 600 245" aria-label="產品生命週期曲線圖">' +
+        var svg = '<svg viewBox="0 0 600 250" aria-label="產品生命週期曲線圖">' +
           bands +
-          // Zero line
-          '<line x1="40" y1="175" x2="560" y2="175" stroke="var(--border-strong)" stroke-width="1.6" />' +
-          '<line x1="40" y1="20" x2="40" y2="220" stroke="var(--border-strong)" stroke-width="1.6" />' +
+          // Loss shading below zero line
+          '<rect x="40" y="175" width="132" height="44" fill="var(--danger-soft)" />' +
+          '<text x="106" y="211" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--danger)">常見虧損區</text>' +
+          '<line x1="40" y1="175" x2="560" y2="175" stroke="var(--border-strong)" stroke-width="1.8" />' +
+          '<line x1="40" y1="20" x2="40" y2="222" stroke="var(--border-strong)" stroke-width="1.8" />' +
           '<text x="32" y="178" text-anchor="end" font-size="11" fill="var(--text-muted)">0</text>' +
-          '<text x="16" y="120" text-anchor="middle" font-size="11" fill="var(--text-muted)" transform="rotate(-90 16 120)">銷售額 / 利潤</text>' +
-          '<text x="560" y="238" text-anchor="end" font-size="11" fill="var(--text-muted)">時間 →</text>' +
-          // Sales curve
+          '<text x="16" y="122" text-anchor="middle" font-size="11" fill="var(--text-muted)" transform="rotate(-90 16 122)">銷售額 / 利潤</text>' +
+          '<text x="560" y="240" text-anchor="end" font-size="11" fill="var(--text-muted)">時間 →</text>' +
           '<path d="M 45 170 C 120 164, 175 130, 220 96 C 280 54, 340 48, 395 52 C 455 56, 510 106, 555 138" fill="none" stroke="var(--link-0)" stroke-width="3.2" stroke-linecap="round" />' +
-          // Profit curve
           '<path d="M 45 190 C 90 212, 130 208, 170 175 C 215 138, 255 104, 300 106 C 350 108, 415 136, 480 156 C 515 166, 540 172, 555 175" fill="none" stroke="var(--ch-color)" stroke-width="3" stroke-dasharray="7 4" stroke-linecap="round" />' +
-          // Legend
-          '<line x1="415" y1="230" x2="440" y2="230" stroke="var(--link-0)" stroke-width="3" />' +
-          '<text x="445" y="234" font-size="11.5" fill="var(--text-secondary)">銷售曲線</text>' +
-          '<line x1="505" y1="230" x2="530" y2="230" stroke="var(--ch-color)" stroke-width="3" stroke-dasharray="5 3" />' +
-          '<text x="535" y="234" font-size="11.5" fill="var(--text-secondary)">利潤曲線</text>' +
+          // Peak markers
+          '<circle cx="296" cy="106" r="5" fill="var(--ch-color)" />' +
+          '<text x="296" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ch-color)">利潤高峰</text>' +
+          '<circle cx="388" cy="52" r="5" fill="var(--link-0)" />' +
+          '<text x="388" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--link-0)">銷量高峰</text>' +
+          '<line x1="392" y1="234" x2="417" y2="234" stroke="var(--link-0)" stroke-width="3" />' +
+          '<text x="423" y="238" font-size="11.5" fill="var(--text-secondary)">銷售曲線</text>' +
+          '<line x1="482" y1="234" x2="507" y2="234" stroke="var(--ch-color)" stroke-width="3" stroke-dasharray="5 3" />' +
+          '<text x="513" y="238" font-size="11.5" fill="var(--text-secondary)">利潤曲線</text>' +
           '</svg>';
 
         var btns = stages.map(function (st, idx) {
           return '<button type="button" class="tree-tab ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' + esc(st.title) + '</button>';
         }).join('');
-
         var stats = (cur.stats || []).map(function (s) {
           return '<div class="plc-stat-box"><div class="k">' + esc(s.k) + '</div><div class="v">' + esc(s.v) + '</div></div>';
         }).join('');
 
         el.innerHTML = '<div class="plc-controls">' + btns + '</div>' +
           '<div class="svg-frame">' + svg + '</div>' +
-          '<div class="plc-stats-grid">' + stats + '</div>' +
-          renderDetailPanel(cur);
-
+          '<div class="plc-stats-grid">' + stats + '</div>' + renderDetailPanel(cur);
         el.querySelectorAll('[data-idx]').forEach(function (n) {
           n.addEventListener('click', function () { active = Number(n.getAttribute('data-idx')); draw(); });
         });
@@ -498,6 +806,7 @@
       draw();
     },
 
+    /* ---------- SVG STP Funnel + P->S Node Maps ---------- */
     stp: function (el, data) {
       var strategies = data.strategies || [];
       var active = 1;
@@ -526,20 +835,17 @@
             '<text x="' + p.x + '" y="' + (p.y + 1) + '" text-anchor="middle" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="#fff">' + p.label + '</text>';
         }).join('');
         var sNodes = segs.map(function (s, idx) {
-          var hi = (type === 'undiff') ||
-            (type === 'diff' && (idx === 0 || idx === 1 || idx === 5)) ||
-            (type === 'conc' && idx === 4);
+          var hi = (type === 'undiff') || (type === 'diff' && (idx === 0 || idx === 1 || idx === 5)) || (type === 'conc' && idx === 4);
           return '<rect x="' + (s.x - 18) + '" y="' + (s.y - 6) + '" width="36" height="36" rx="8" fill="' + (hi ? 'var(--ch-soft)' : 'var(--surface)') + '" stroke="' + (hi ? 'var(--ch-color)' : 'var(--border-strong)') + '" stroke-width="1.6" />' +
             '<text x="' + s.x + '" y="' + (s.y + 13) + '" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="var(--text)">' + s.label + '</text>';
         }).join('');
         return '<svg viewBox="0 0 286 122">' + edges.join('') + pNodes + sNodes + '</svg>';
       }
-
       function draw() {
         var cur = strategies[active];
         el.innerHTML = '<div class="flow-track" style="margin-bottom:16px;">' +
-          '<div class="flow-step"><div class="flow-node active" style="cursor:default;"><span class="flow-node-idx">S</span><span class="flow-node-title">市場區隔</span><span class="flow-node-sub">Segmentation</span></div><span class="flow-arrow">→</span></div>' +
-          '<div class="flow-step"><div class="flow-node active" style="cursor:default;"><span class="flow-node-idx">T</span><span class="flow-node-title">目標市場選擇</span><span class="flow-node-sub">Targeting</span></div><span class="flow-arrow">→</span></div>' +
+          '<div class="flow-step"><div class="flow-node active" style="cursor:default;"><span class="flow-node-idx">S</span><span class="flow-node-title">市場區隔</span><span class="flow-node-sub">Segmentation</span></div><span class="flow-arrow">➜</span></div>' +
+          '<div class="flow-step"><div class="flow-node active" style="cursor:default;"><span class="flow-node-idx">T</span><span class="flow-node-title">目標市場選擇</span><span class="flow-node-sub">Targeting</span></div><span class="flow-arrow">➜</span></div>' +
           '<div class="flow-step"><div class="flow-node active" style="cursor:default;"><span class="flow-node-idx">P</span><span class="flow-node-title">市場定位</span><span class="flow-node-sub">Positioning</span></div></div>' +
           '</div>' +
           '<div class="v-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">' +
@@ -547,11 +853,8 @@
             return '<button type="button" class="v-grid-card ' + (idx === active ? 'active' : '') + '" data-idx="' + idx + '">' +
               '<span class="v-grid-badge">' + esc(st.alias) + '</span>' +
               '<span class="v-grid-title">' + esc(st.title) + '</span>' +
-              '<div style="margin-top:6px;">' + makeMiniSvg(st.svgType) + '</div>' +
-              '</button>';
-          }).join('') +
-          '</div>' + renderDetailPanel(cur);
-
+              '<div style="margin-top:6px;">' + makeMiniSvg(st.svgType) + '</div></button>';
+          }).join('') + '</div>' + renderDetailPanel(cur);
         el.querySelectorAll('.v-grid-card').forEach(function (b) {
           b.addEventListener('click', function () { active = Number(b.getAttribute('data-idx')); draw(); });
         });

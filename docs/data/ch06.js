@@ -3,6 +3,7 @@ window.COMMERCIAL_CHAPTERS.push({
   id: 'ch06',
   shortTitle: 'CH6',
   title: '行銷管理',
+  icon: 'target',
   weight: '15%',
   color: 'var(--ch6)',
   softColor: 'var(--ch6-soft)',
@@ -49,18 +50,21 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'segmentation',
       shortTitle: '市場區隔變數',
-      title: '市場區隔四大變數與五個有效條件',
-      subtitle: '區分外在客觀資料（人口）vs 內在個性（心理）vs 實際購買反應（行為）。',
+      title: '市場區隔四大變數象限圖',
+      subtitle: '看座標分清：「外在客觀條件 vs 內在想法」與「個人環境 vs 購買反應」。',
+      mnemonic: '有效五條件：可衡量・可接近・足量・可行動・可差異',
       hot: true,
       diagram: {
-        type: 'grid',
+        type: 'quadrant',
+        topLabel: '個人背景與環境特徵',
+        bottomLabel: '內在態度與消費行為',
+        leftLabel: '外部／環境面',
+        rightLabel: '個人／反應面',
         items: [
-          { badge: '地理環境變數', title: '地理區隔', sub: '區域・氣候・城市規模', desc: '依自然或人文地理差異區隔市場，如北中南或熱帶／寒帶。', tags: ['氣候差異', '行政區'] },
-          { badge: '外在人口特徵', title: '人口統計變數', sub: '年齡・性別・所得・階層', desc: '最容易衡量的變數，包含教育程度、家庭生命週期與社會階層。', tags: ['銀髮族', '家庭型態', '社會階層'] },
-          { badge: '內在心理特質', title: '心理變數', sub: '個性・價值觀・生活型態', desc: '依消費者內在想法與生活風格切分，如極簡主義、愛露營族群。', tags: ['生活型態', '人格特質'] },
-          { badge: '實際購買反應', title: '行為變數', sub: '頻率・利益・忠誠度', desc: '依消費時機、追求利益、使用量與品牌忠誠度分群。', tags: ['追求低卡', '鐵粉回購', '節慶送禮'] },
-          { badge: '有效條件 1～3', title: '可衡量 / 可接近 / 足量', sub: '量得到・觸及到・夠大', desc: '區隔規模須可計算、媒體通路接觸得到，且有足夠利潤空間。', tags: ['可衡量性', '可接近性', '足量性'] },
-          { badge: '有效條件 4～5', title: '可行動 / 可差異性', sub: '做得到・分得出', desc: '企業資源能推出對應方案，且不同區隔間的反應明顯有別。', tags: ['可行動性', '可差異性'] }
+          { title: '地理環境變數', sub: '區域・氣候・都市規模', desc: '依自然或人文地理差異區隔市場，如北中南或熱帶／寒帶。', tags: ['氣候差異', '行政區'] },
+          { title: '人口統計變數', sub: '年齡・性別・所得・階層', desc: '最容易衡量的變數，包含教育程度、家庭生命週期與社會階層。', tags: ['銀髮族', '家庭型態', '社會階層'] },
+          { title: '心理變數', sub: '個性・價值觀・生活型態', desc: '依消費者內在想法與生活風格切分，如極簡主義、愛露營族群。', tags: ['生活型態', '人格特質'] },
+          { title: '行為變數', sub: '頻率・利益・忠誠度', desc: '依消費時機、追求利益、使用量與品牌忠誠度分群。', tags: ['追求低卡', '鐵粉回購', '節慶送禮'] }
         ]
       }
     },
@@ -85,7 +89,8 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'plc',
       shortTitle: '產品生命週期',
       title: '互動式產品生命週期（PLC）雙曲線圖',
-      subtitle: '點擊階段切換銷售曲線、利潤曲線、價格與對應廣告類型！',
+      subtitle: '圖上直接標出虧損區、利潤高峰與銷量高峰；點擊階段切換指標！',
+      mnemonic: '廣告順序：導入「告知」→ 成長「說服」→ 成熟「提醒」→ 衰退「減少」',
       hot: true,
       diagram: {
         type: 'plc',
@@ -192,83 +197,139 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'channel-promo',
       shortTitle: '通路・推廣・4C',
-      title: '通路長度/密度策略 & 促銷組合 & 4P ↔ 4C',
-      subtitle: '把產品特性連到對的通路與推廣工具。',
+      title: '通路長度/密度點陣圖',
+      subtitle: '上方看「經過幾層中間商（長度）」，下方圓點看「鋪貨有多密（密度）」。',
+      mnemonic: '4P → 4C：產品→需求・價格→成本・通路→便利・推廣→溝通',
       hot: true,
       diagram: {
-        type: 'tree',
-        branches: [
-          {
-            label: '通路密度（3 種）',
-            summary: '衡量在同一區域內透過多少中間商鋪貨。',
-            children: [
-              { badge: '最多中間商', title: '密集性（一般性）配銷', sub: '全面鋪貨', desc: '追求最大市場覆蓋率，適合低單價、常買的便利品。', tags: ['日用品', '飲料'] },
-              { badge: '挑選合適', title: '選擇性配銷', sub: '重質不重量', desc: '篩選部分配合度高的門市銷售，適合需比較的選購品。', tags: ['家電', '品牌服飾'] },
-              { badge: '極少/唯一', title: '獨家（專賣性）配銷', sub: '高度控管形象', desc: '僅授權單一或極少數經銷商，維持高形象與強控管力。', tags: ['限量精品', '名車'] }
-            ]
-          },
-          {
-            label: '促銷組合（5 工具）',
-            summary: '企業與顧客溝通資訊、刺激購買的五大武器。',
-            children: [
-              { badge: '付費・非人員', title: '廣告', sub: '大眾傳播', desc: '透過電視、網路、看板等公開付費媒體廣泛傳遞訊息。' },
-              { badge: '面對面', title: '人員銷售（直銷）', sub: '雙向互動解說', desc: '銷售員直接接觸顧客說明示範，即時回應疑慮。' },
-              { badge: '非面對面', title: '直效行銷', sub: '精準一對一回應', desc: '透過 EDM、簡訊、電話或型錄直接訴求特定對象並促成訂購。' },
-              { badge: '短期誘因', title: '銷售推廣', sub: '贈品・折價券・抽獎', desc: '用短期優惠刺激消費者當下立刻下單。' },
-              { badge: '建立好感', title: '公共關係（公關）', sub: '新聞報導・公益形象', desc: '非直接付費廣告，透過媒體曝光與活動維持社會正面評價。' }
-            ]
-          },
-          {
-            label: '4P ↔ 4C 顧客視角',
-            summary: '把企業出發點（4P）轉換成顧客思考點（4C）。',
-            children: [
-              { badge: 'Product', title: '產品 → 顧客需求', sub: 'Customer needs', desc: '從「我要賣什麼」轉為「顧客需要什麼」。' },
-              { badge: 'Price', title: '價格 → 顧客成本', sub: 'Cost', desc: '考量顧客取得產品願付的金錢與時間代價。' },
-              { badge: 'Place', title: '通路 → 購買便利性', sub: 'Convenience', desc: '實現顧客隨時隨地輕鬆買到的便利。' },
-              { badge: 'Promotion', title: '推廣 → 雙向溝通', sub: 'Communication', desc: '從單向推銷轉為與顧客建立對話與共鳴。' }
-            ]
-          }
+        type: 'channelMap',
+        densities: [
+          { badge: '最多中間商', title: '密集性（一般性）配銷', sub: '全面鋪貨・覆蓋最大', dots: 12, desc: '追求最大市場覆蓋率，適合低單價、常買的便利品。', tags: ['日用品', '飲料', '超商超市全面鋪'] },
+          { badge: '挑選合適', title: '選擇性配銷', sub: '精選門市・重質配合', dots: 6, desc: '篩選部分配合度高的門市銷售，適合需比較的選購品。', tags: ['家電', '運動品牌服飾'] },
+          { badge: '極少／唯一', title: '獨家（專賣性）配銷', sub: '高度控管品牌形象', dots: 2, desc: '僅授權單一或極少數經銷商，維持高形象與強控管力。', tags: ['限量精品', '名車旗艦店'] }
         ]
+      }
+    },
+    {
+      id: 'promo-4c',
+      shortTitle: '推廣與 4C',
+      title: '促銷組合五工具 VS 4P ↔ 4C 顧客視角',
+      subtitle: '左看企業溝通工具，右看顧客角度的 4C 轉換。',
+      diagram: {
+        type: 'versus',
+        left: {
+          title: '促銷組合五大工具',
+          badge: '溝通武器',
+          items: [
+            { label: '廣告', value: '付費大眾媒體・非人員單向' },
+            { label: '人員銷售（直銷）', value: '面對面解說・即時互動回應' },
+            { label: '直效行銷', value: '簡訊/型錄/EDM 精準回應' },
+            { label: '銷售推廣', value: '短期贈品・折價券・抽獎' },
+            { label: '公共關係（公關）', value: '新聞曝光・塑造長期好感' }
+          ]
+        },
+        right: {
+          title: '4P → 4C 顧客轉換',
+          badge: '顧客導向',
+          tone: 'good',
+          items: [
+            { label: 'Product 產品', value: 'Customer needs 顧客需求' },
+            { label: 'Price 價格', value: 'Cost 顧客願付成本' },
+            { label: 'Place 通路', value: 'Convenience 購買便利性' },
+            { label: 'Promotion 推廣', value: 'Communication 雙向溝通' }
+          ]
+        }
       }
     }
   ],
 
   pairs: [
-    { id: 'c6-p01', topicId: 'stp', a: '無差異行銷', b: '大眾行銷・單一品打全市場' },
-    { id: 'c6-p02', topicId: 'stp', a: '差異化行銷', b: '分眾行銷・多品對多區隔' },
-    { id: 'c6-p03', topicId: 'stp', a: '集中式行銷', b: '利基行銷・聚焦單一區隔' },
-    { id: 'c6-p04', topicId: 'segmentation', a: '地理環境變數', b: '氣候・區域・都市規模' },
-    { id: 'c6-p05', topicId: 'segmentation', a: '人口統計變數', b: '年齡・所得・社會階層' },
-    { id: 'c6-p06', topicId: 'segmentation', a: '心理變數', b: '價值觀・生活型態・個性' },
-    { id: 'c6-p07', topicId: 'segmentation', a: '行為變數', b: '購買頻率・追求利益・忠誠' },
-    { id: 'c6-p08', topicId: 'product-levels', a: '核心產品', b: '滿足最根本的抽象需求' },
-    { id: 'c6-p09', topicId: 'product-levels', a: '基本產品', b: '具象外觀・包裝・基本功能' },
-    { id: 'c6-p10', topicId: 'product-levels', a: '附加產品', b: '保固・免費安裝等額外服務' },
-    { id: 'c6-p11', topicId: 'product-levels', a: '潛在產品', b: '目前未有・未來可能創新' },
-    { id: 'c6-p12', topicId: 'plc', a: 'PLC 導入期', b: '告知性廣告・經常虧損' },
-    { id: 'c6-p13', topicId: 'plc', a: 'PLC 成長期', b: '說服性廣告・利潤衝高點' },
-    { id: 'c6-p14', topicId: 'plc', a: 'PLC 成熟期', b: '提醒性廣告・競爭者最多' },
-    { id: 'c6-p15', topicId: 'plc', a: 'PLC 衰退期', b: '減少廣告・規劃逐步停產' },
-    { id: 'c6-p16', topicId: 'pricing', a: '吸脂（高價榨取）訂價', b: '先高價回本・再慢慢降價' },
-    { id: 'c6-p17', topicId: 'pricing', a: '滲透（低價）訂價', b: '先低價薄利・快速搶市占' },
-    { id: 'c6-p18', topicId: 'pricing', a: '犧牲打訂價法', b: '低於或近成本吸客進店' },
-    { id: 'c6-p19', topicId: 'channel-promo', a: '密集性配銷', b: '全面鋪貨・適合日用品' },
-    { id: 'c6-p20', topicId: 'channel-promo', a: '獨家（專賣性）配銷', b: '單一或極少通路・高控管' },
-    { id: 'c6-p21', topicId: 'channel-promo', a: '4P 的 Place（通路）', b: '4C 的便利性（Convenience）' },
-    { id: 'c6-p22', topicId: 'channel-promo', a: '4P 的 Promotion（推廣）', b: '4C 的溝通（Communication）' },
-    { id: 'c6-p23', topicId: 'channel-promo', a: '銷售推廣', b: '短期折價券・贈品・抽獎' },
-    { id: 'c6-p24', topicId: 'channel-promo', a: '公共關係', b: '新聞曝光・塑造正面形象' }
+    // u6-stp（只考 STP 與目標市場選擇）
+    { id: 'c6-p01', topicId: 'stp', unit: 'u6-stp', unitName: 'STP 目標市場策略', a: '無差異行銷', b: '大眾行銷・單一品打全市場' },
+    { id: 'c6-p02', topicId: 'stp', unit: 'u6-stp', unitName: 'STP 目標市場策略', a: '差異化行銷', b: '分眾行銷・多品對多區隔' },
+    { id: 'c6-p03', topicId: 'stp', unit: 'u6-stp', unitName: 'STP 目標市場策略', a: '集中式行銷', b: '利基行銷・聚焦單一區隔' },
+    { id: 'c6-p03b', topicId: 'stp', unit: 'u6-stp', unitName: 'STP 目標市場策略', a: '市場定位（P）', b: '在顧客心中塑造獨特形象' },
+    // u6-seg（只考市場區隔四大變數）
+    { id: 'c6-p04', topicId: 'segmentation', unit: 'u6-seg', unitName: '市場區隔四變數', a: '地理環境變數', b: '氣候・區域・都市規模' },
+    { id: 'c6-p05', topicId: 'segmentation', unit: 'u6-seg', unitName: '市場區隔四變數', a: '人口統計變數', b: '年齡・所得・社會階層' },
+    { id: 'c6-p06', topicId: 'segmentation', unit: 'u6-seg', unitName: '市場區隔四變數', a: '心理變數', b: '價值觀・生活型態・個性' },
+    { id: 'c6-p07', topicId: 'segmentation', unit: 'u6-seg', unitName: '市場區隔四變數', a: '行為變數', b: '購買頻率・追求利益・忠誠' },
+    // u6-levels（只考產品五層次）
+    { id: 'c6-p08', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '核心產品', b: '滿足最根本的抽象需求' },
+    { id: 'c6-p09', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '基本產品', b: '具象外觀・包裝・基本功能' },
+    { id: 'c6-p09b', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '期望產品', b: '顧客合理期待的品質水準' },
+    { id: 'c6-p10', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '附加產品', b: '保固・免費安裝等額外服務' },
+    { id: 'c6-p11', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '潛在產品', b: '目前未有・未來可能創新' },
+    // u6-plc（只考產品生命週期 PLC）
+    { id: 'c6-p12', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: 'PLC 導入期', b: '告知性廣告・經常虧損' },
+    { id: 'c6-p13', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: 'PLC 成長期', b: '說服性廣告・利潤衝高點' },
+    { id: 'c6-p14', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: 'PLC 成熟期', b: '提醒性廣告・競爭者最多' },
+    { id: 'c6-p15', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: 'PLC 衰退期', b: '減少廣告・規劃逐步停產' },
+    // u6-pricing（只考訂價策略）
+    { id: 'c6-p16', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '吸脂（高價榨取）訂價', b: '先高價回本・再慢慢降價' },
+    { id: 'c6-p17', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '滲透（低價）訂價', b: '先低價薄利・快速搶市占' },
+    { id: 'c6-p18', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '犧牲打訂價法', b: '低於或近成本吸客進店' },
+    { id: 'c6-p18b', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '成本加成訂價', b: '單位成本 × (1 + 加成率)' },
+    { id: 'c6-p18c', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '認知價值訂價', b: '依顧客心中價值決定價格' },
+    // u6-channel（只考通路長度與密度）
+    { id: 'c6-p19', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '密集性配銷', b: '全面鋪貨・適合日用品' },
+    { id: 'c6-p19b', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '選擇性配銷', b: '精選門市・適合選購家電' },
+    { id: 'c6-p20', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '獨家（專賣性）配銷', b: '單一或極少通路・高控管' },
+    { id: 'c6-p20b', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '短通路適用商品', b: '體積重・易腐生鮮蔬果' },
+    // u6-promo（只考促銷組合五工具）
+    { id: 'c6-p23', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '廣告', b: '付費大眾媒體・廣泛宣傳' },
+    { id: 'c6-p23b', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '人員銷售（直銷）', b: '面對面解說示範與互動' },
+    { id: 'c6-p23c', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '直效行銷', b: 'EDM/簡訊/型錄精準溝通' },
+    { id: 'c6-p23d', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '銷售推廣', b: '短期折價券・贈品・抽獎' },
+    { id: 'c6-p24', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '公共關係', b: '新聞曝光・塑造正面形象' },
+    // u6-4c（只考 4P ↔ 4C）
+    { id: 'c6-p21a', topicId: 'promo-4c', unit: 'u6-4c', unitName: '4P ↔ 4C 對應', a: '4P 的 Product（產品）', b: '4C 的顧客需求（Needs）' },
+    { id: 'c6-p21b', topicId: 'promo-4c', unit: 'u6-4c', unitName: '4P ↔ 4C 對應', a: '4P 的 Price（價格）', b: '4C 的顧客成本（Cost）' },
+    { id: 'c6-p21', topicId: 'promo-4c', unit: 'u6-4c', unitName: '4P ↔ 4C 對應', a: '4P 的 Place（通路）', b: '4C 的便利性（Convenience）' },
+    { id: 'c6-p22', topicId: 'promo-4c', unit: 'u6-4c', unitName: '4P ↔ 4C 對應', a: '4P 的 Promotion（推廣）', b: '4C 的溝通（Communication）' }
   ],
 
   chains: [
-    { id: 'c6-ch01', topicId: 'plc', a: '導入期', b: '消費者剛認識', c: '告知性廣告' },
-    { id: 'c6-ch02', topicId: 'plc', a: '成長期', b: '利潤攀至最高', c: '說服性廣告' },
-    { id: 'c6-ch03', topicId: 'plc', a: '成熟期', b: '競爭者數量最多', c: '提醒性廣告' },
-    { id: 'c6-ch04', topicId: 'plc', a: '衰退期', b: '銷量與利潤續降', c: '減少廣告與成本' },
-    { id: 'c6-ch05', topicId: 'product-levels', a: '核心產品', b: '最內層利益', c: '解渴與提神需求' },
-    { id: 'c6-ch06', topicId: 'product-levels', a: '附加產品', b: '超越期待服務', c: '三年免費到府保固' },
-    { id: 'c6-ch07', topicId: 'channel-promo', a: '生鮮蔬果', b: '易腐敗特性', c: '適合短通路' },
-    { id: 'c6-ch08', topicId: 'channel-promo', a: '低價日用品', b: '密集性配銷', c: '全面鋪貨廣覆蓋' },
-    { id: 'c6-ch09', topicId: 'channel-promo', a: 'Price（價格）', b: '4P → 4C 轉換', c: 'Cost（顧客成本）' }
+    { id: 'c6-ch01', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: '導入期', b: '消費者剛認識', c: '告知性廣告' },
+    { id: 'c6-ch02', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: '成長期', b: '利潤攀至最高', c: '說服性廣告' },
+    { id: 'c6-ch03', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: '成熟期', b: '競爭者數量最多', c: '提醒性廣告' },
+    { id: 'c6-ch04', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: '衰退期', b: '銷量與利潤續降', c: '減少廣告與成本' },
+    { id: 'c6-ch07', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '生鮮蔬果', b: '易腐敗特性', c: '適合短通路' },
+    { id: 'c6-ch08', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '低價日用品', b: '密集性配銷', c: '全面鋪貨廣覆蓋' },
+    { id: 'c6-ch09', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '限量精品', b: '獨家配銷', c: '單一門市高控管' }
+  ],
+
+  sorts: [
+    {
+      id: 'c6-s01',
+      topicId: 'segmentation',
+      unit: 'u6-seg',
+      unitName: '市場區隔四變數',
+      title: '市場區隔四大變數歸隊',
+      buckets: ['地理變數', '人口統計變數', '心理變數', '行為變數'],
+      items: [
+        { text: '南部熱帶氣候區', bucket: '地理變數' },
+        { text: '年齡 65 歲以上', bucket: '人口統計變數' },
+        { text: '社會階層與所得', bucket: '人口統計變數' },
+        { text: '熱愛戶外露營生活型態', bucket: '心理變數' },
+        { text: '追求低糖健康利益', bucket: '行為變數' },
+        { text: '高回購品牌忠誠度', bucket: '行為變數' }
+      ]
+    },
+    {
+      id: 'c6-s02',
+      topicId: 'product-levels',
+      unit: 'u6-levels',
+      unitName: '產品五層次',
+      title: '產品五層次標籤歸隊（以冷氣機為例）',
+      buckets: ['核心產品', '基本／期望', '附加產品', '潛在產品'],
+      items: [
+        { text: '涼爽舒適的室內感受', bucket: '核心產品' },
+        { text: '壓縮機與製冷功能', bucket: '基本／期望' },
+        { text: '運轉安靜且省電', bucket: '基本／期望' },
+        { text: '免費到府安裝與三年保固', bucket: '附加產品' },
+        { text: '未來自動依情緒調溫 AI', bucket: '潛在產品' }
+      ]
+    }
   ]
 });

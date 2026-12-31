@@ -3,6 +3,7 @@ window.COMMERCIAL_CHAPTERS.push({
   id: 'ch02',
   shortTitle: 'CH2',
   title: '企業家精神與創業',
+  icon: 'spark',
   weight: '11.5%',
   color: 'var(--ch2)',
   softColor: 'var(--ch2-soft)',
@@ -13,29 +14,31 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'entrepreneur',
       shortTitle: '特質與角色',
-      title: '企業家的五大特質與五大角色',
-      subtitle: '區分「人格特質」與「在組織中扮演的功能角色」。',
+      title: '企業家特質 VS 組織角色',
+      subtitle: '左右 PK 對照，快速分清「內在特質」與「對外對內扮演的功能角色」。',
       diagram: {
-        type: 'balance',
+        type: 'versus',
         left: {
-          title: '五大特質',
+          title: '五大特質（個性）',
+          badge: '內在特質',
           tone: 'good',
           items: [
-            { title: '自主性', sub: '獨立判斷・掌握決定權' },
-            { title: '預警性（前瞻性）', sub: '提前察覺趨勢變化' },
-            { title: '競爭積極性', sub: '主動搶占市場先機' },
-            { title: '風險承擔性', sub: '面對不確定・勇於負責' },
-            { title: '創新性', sub: '推出新點子與新模式' }
+            { label: '自主性', value: '獨立判斷・掌握決定權' },
+            { label: '預警性（前瞻性）', value: '提前察覺趨勢變化' },
+            { label: '競爭積極性', value: '主動搶占市場先機' },
+            { label: '風險承擔性', value: '面對不確定・勇於負責' },
+            { label: '創新性', value: '推出新點子與新模式' }
           ]
         },
         right: {
-          title: '五大角色',
+          title: '五大角色（職責）',
+          badge: '扮演功能',
           items: [
-            { title: '決策者（仲裁者）', sub: '拍板方向・化解歧見' },
-            { title: '公益者', sub: '回饋社會與環境' },
-            { title: '人際關係維繫者', sub: '聯絡・協商夥伴關係' },
-            { title: '資訊傳遞者', sub: '內外溝通政策與情報' },
-            { title: '資源整合者', sub: '統籌資金、人才與技術' }
+            { label: '決策者（仲裁者）', value: '拍板方向・化解歧見' },
+            { label: '公益者', value: '回饋社會與環境' },
+            { label: '人際關係維繫者', value: '聯絡・協商夥伴關係' },
+            { label: '資訊傳遞者', value: '內外溝通政策與情報' },
+            { label: '資源整合者', value: '統籌資金、人才與技術' }
           ]
         }
       }
@@ -60,33 +63,24 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'risks',
       shortTitle: '創業風險',
-      title: '創業的外部風險 vs 內部風險',
-      subtitle: '超高頻重點！用「環境在企業外還是企業內」快速分類。',
+      title: '創業風險內外雙環圖',
+      subtitle: '超高頻重點！用同心雙環一眼區分「無法直控的外部環境」與「可改善的內部因素」。',
+      mnemonic: '外環「市法災」（市場・法律・災害）／內環「經資合」（經營・資金・合夥）',
       hot: true,
       diagram: {
-        type: 'balance',
-        left: {
-          title: '外部風險（外在環境引起）',
-          tone: 'bad',
-          items: [
-            { title: '市場風險', sub: '景氣波動・競爭飽和・需求轉變' },
-            { title: '法律風險', sub: '政府法規與政策變動' },
-            { title: '災害風險', sub: '颱風地震・疫病・火災等天災人禍' }
-          ]
-        },
-        right: {
-          title: '內部風險（企業自身引起）',
-          items: [
-            { title: '經營風險', sub: '管理不善・技術不足・策略失誤' },
-            { title: '資金風險', sub: '現金周轉失靈・資產配置不當' },
-            { title: '合夥風險（團隊風險）', sub: '理念不合・意見分歧而拆夥' }
-          ]
-        },
-        note: {
-          badge: '記憶訣竅',
-          title: '外在「市法災」・內在「經資合」',
-          desc: '外部因素企業無法直接控制（市場、法規、災害）；內部因素可透過制度、財控與溝通改善。'
-        }
+        type: 'rings',
+        outerLabel: '外部風險（外在環境引起）',
+        innerLabel: '內部風險（自身引起）',
+        outerItems: [
+          { title: '市場風險', sub: '景氣波動・競爭飽和', desc: '因市場需求轉變、景氣衰退、政治變動或競爭者湧入導致營收下滑。', tags: ['景氣循環', '市場飽和'] },
+          { title: '法律風險', sub: '法規政策突然變動', desc: '政府政策與法規修訂或企業未能符合新規範所帶來的衝擊。', tags: ['環保新規', '法規修訂'] },
+          { title: '災害風險', sub: '天災・疫病・火災', desc: '颱風、地震、火災、交通意外或傳染病造成營運中斷。', tags: ['不可抗力', '職災人禍'] }
+        ],
+        innerItems: [
+          { title: '經營風險', sub: '管理不善・策略失誤', desc: '研發技術不足、人力管理不當、錯估需求或行銷失靈。', tags: ['策略因素', '人才流失'] },
+          { title: '資金風險', sub: '現金周轉不靈', desc: '資金調度不當、現金準備不足或資產配置失衡。', tags: ['財務調度', '周轉失靈'] },
+          { title: '合夥風險', sub: '理念不合而拆夥', desc: '創辦團隊間意見分歧、權責不清導致拆夥停業。', tags: ['團隊風險', '權責溝通'] }
+        ]
       }
     },
     {
@@ -159,7 +153,8 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'swot',
       shortTitle: 'SWOT 矩陣',
       title: '互動式 SWOT 交叉策略矩陣',
-      subtitle: '統測年年必考！口訣：「增・扭・多・防」。點擊四格查看對應策略。',
+      subtitle: '統測年年必考！點擊四格查看對應策略與原創短例。',
+      mnemonic: 'SO 增・WO 扭・ST 多・WT 防（內 S/W × 外 O/T）',
       hot: true,
       diagram: {
         type: 'matrix2x2',
@@ -205,39 +200,82 @@ window.COMMERCIAL_CHAPTERS.push({
   ],
 
   pairs: [
-    { id: 'c2-p01', topicId: 'entrepreneur', a: '自主性（特質）', b: '獨立決策・掌握主導權' },
-    { id: 'c2-p02', topicId: 'entrepreneur', a: '預警性（前瞻性）', b: '提前察覺市場變化趨勢' },
-    { id: 'c2-p03', topicId: 'entrepreneur', a: '資源整合者（角色）', b: '統籌資金、人力與技術' },
-    { id: 'c2-p04', topicId: 'startup-modes', a: '斜槓族（Slasher）', b: '同時具備多重專業身分' },
-    { id: 'c2-p05', topicId: 'startup-modes', a: '業配', b: '廠商付費的業務配合置入' },
-    { id: 'c2-p06', topicId: 'startup-modes', a: '抖內（Donate）', b: '觀眾自願打賞贊助創作者' },
-    { id: 'c2-p07', topicId: 'startup-modes', a: 'Podcaster', b: '網路聲音節目創作者' },
-    { id: 'c2-p08', topicId: 'risks', a: '市場風險（外部）', b: '景氣變差・競爭者湧入' },
-    { id: 'c2-p09', topicId: 'risks', a: '法律風險（外部）', b: '政策法規突然修改' },
-    { id: 'c2-p10', topicId: 'risks', a: '災害風險（外部）', b: '颱風地震或疫病停擺' },
-    { id: 'c2-p11', topicId: 'risks', a: '經營風險（內部）', b: '管理不佳或策略失誤' },
-    { id: 'c2-p12', topicId: 'risks', a: '資金風險（內部）', b: '現金周轉不靈' },
-    { id: 'c2-p13', topicId: 'risks', a: '合夥風險（內部）', b: '創辦團隊理念不合拆夥' },
-    { id: 'c2-p14', topicId: 'insurance', a: '要保人', b: '簽約投保並繳交保費者' },
-    { id: 'c2-p15', topicId: 'insurance', a: '受益人', b: '事故後有權領取保險金者' },
-    { id: 'c2-p16', topicId: 'insurance', a: '勞工保險的保險人', b: '勞工保險局' },
-    { id: 'c2-p17', topicId: 'crisis', a: '危機潛伏期', b: '擬定 SOP・事先進行演練' },
-    { id: 'c2-p18', topicId: 'crisis', a: '危機爆發與處置期', b: '啟動應變小組・即時止血' },
-    { id: 'c2-p19', topicId: 'crisis', a: '危機善後期', b: '檢討成因・重建品牌信譽' },
-    { id: 'c2-p20', topicId: 'swot', a: 'SWOT：SO 策略', b: '增長性（擴大優勢搶機會）' },
-    { id: 'c2-p21', topicId: 'swot', a: 'SWOT：WO 策略', b: '扭轉性（補強短板搭機會）' },
-    { id: 'c2-p22', topicId: 'swot', a: 'SWOT：ST 策略', b: '多元化（強項分散外在威脅）' },
-    { id: 'c2-p23', topicId: 'swot', a: 'SWOT：WT 策略', b: '防禦性（縮減規模度過危機）' }
+    // u2-entrepreneur（只考企業家特質與角色）
+    { id: 'c2-p01', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '自主性（特質）', b: '獨立決策・掌握主導權' },
+    { id: 'c2-p02', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '預警性（前瞻性）', b: '提前察覺市場變化趨勢' },
+    { id: 'c2-p03', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '資源整合者（角色）', b: '統籌資金、人力與技術' },
+    { id: 'c2-p03b', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '決策者（仲裁者）', b: '拍板方向・化解歧見' },
+    // u2-startup（只考 SOHO 與網路開業）
+    { id: 'c2-p04', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '斜槓族（Slasher）', b: '同時具備多重專業身分' },
+    { id: 'c2-p05', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '業配', b: '廠商付費的業務配合置入' },
+    { id: 'c2-p06', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '抖內（Donate）', b: '觀眾自願打賞贊助創作者' },
+    { id: 'c2-p07', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: 'Podcaster', b: '網路聲音節目創作者' },
+    // u2-risks（只考創業風險）
+    { id: 'c2-p08', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '市場風險（外部）', b: '景氣變差・競爭者湧入' },
+    { id: 'c2-p09', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '法律風險（外部）', b: '政策法規突然修改' },
+    { id: 'c2-p10', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '災害風險（外部）', b: '颱風地震或疫病停擺' },
+    { id: 'c2-p11', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '經營風險（內部）', b: '管理不佳或策略失誤' },
+    { id: 'c2-p12', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '資金風險（內部）', b: '現金周轉不靈' },
+    { id: 'c2-p13', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '合夥風險（內部）', b: '創辦團隊理念不合拆夥' },
+    // u2-insurance（只考保險關係人）
+    { id: 'c2-p14', topicId: 'insurance', unit: 'u2-insurance', unitName: '保險四大關係人', a: '要保人', b: '簽約投保並繳交保費者' },
+    { id: 'c2-p15', topicId: 'insurance', unit: 'u2-insurance', unitName: '保險四大關係人', a: '受益人', b: '事故後有權領取保險金者' },
+    { id: 'c2-p16', topicId: 'insurance', unit: 'u2-insurance', unitName: '保險四大關係人', a: '被保險人', b: '風險事故發生之受保障主體' },
+    { id: 'c2-p16b', topicId: 'insurance', unit: 'u2-insurance', unitName: '保險四大關係人', a: '保險人', b: '承擔風險並負責理賠者' },
+    // u2-crisis（只考危機處理三階段）
+    { id: 'c2-p17', topicId: 'crisis', unit: 'u2-crisis', unitName: '危機處理三階段', a: '危機潛伏期（發生前）', b: '擬定 SOP・事先進行演練' },
+    { id: 'c2-p18', topicId: 'crisis', unit: 'u2-crisis', unitName: '危機處理三階段', a: '危機爆發期（發生時）', b: '立即啟動應變小組通知' },
+    { id: 'c2-p18b', topicId: 'crisis', unit: 'u2-crisis', unitName: '危機處理三階段', a: '危機處置期（發生時）', b: '誠實說明・控制損害擴大' },
+    { id: 'c2-p19', topicId: 'crisis', unit: 'u2-crisis', unitName: '危機處理三階段', a: '危機善後期（發生後）', b: '檢討成因・重建品牌信譽' },
+    // u2-swot（只考 SWOT 策略）
+    { id: 'c2-p20', topicId: 'swot', unit: 'u2-swot', unitName: 'SWOT 交叉策略', a: 'SWOT：SO 策略', b: '增長性（擴大優勢搶機會）' },
+    { id: 'c2-p21', topicId: 'swot', unit: 'u2-swot', unitName: 'SWOT 交叉策略', a: 'SWOT：WO 策略', b: '扭轉性（補強短板搭機會）' },
+    { id: 'c2-p22', topicId: 'swot', unit: 'u2-swot', unitName: 'SWOT 交叉策略', a: 'SWOT：ST 策略', b: '多元化（強項分散外在威脅）' },
+    { id: 'c2-p23', topicId: 'swot', unit: 'u2-swot', unitName: 'SWOT 交叉策略', a: 'SWOT：WT 策略', b: '防禦性（縮減規模度過危機）' }
   ],
 
   chains: [
-    { id: 'c2-ch01', topicId: 'risks', a: '同業搶開致飽和', b: '市場風險', c: '外部風險（外在環境）' },
-    { id: 'c2-ch02', topicId: 'risks', a: '現金不足付貨款', b: '資金風險', c: '內部風險（財務控管）' },
-    { id: 'c2-ch03', topicId: 'risks', a: '好友意見歧異拆夥', b: '合夥風險', c: '內部風險（團隊溝通）' },
-    { id: 'c2-ch04', topicId: 'swot', a: '優勢(S) + 機會(O)', b: 'SO 增長性策略', c: '擴大投資拓商機' },
-    { id: 'c2-ch05', topicId: 'swot', a: '劣勢(W) + 機會(O)', b: 'WO 扭轉性策略', c: '策略聯盟補短板' },
-    { id: 'c2-ch06', topicId: 'swot', a: '優勢(S) + 威脅(T)', b: 'ST 多元化策略', c: '跨入新領域避險' },
-    { id: 'c2-ch07', topicId: 'swot', a: '劣勢(W) + 威脅(T)', b: 'WT 防禦性策略', c: '關店縮編減損失' },
-    { id: 'c2-ch08', topicId: 'crisis', a: '危機潛伏期', b: '發生前', c: '制定 SOP 與演練' }
+    { id: 'c2-ch01', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '同業搶開致飽和', b: '市場風險', c: '外部風險（外在環境）' },
+    { id: 'c2-ch02', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '現金不足付貨款', b: '資金風險', c: '內部風險（財務控管）' },
+    { id: 'c2-ch03', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '好友意見歧異拆夥', b: '合夥風險', c: '內部風險（團隊溝通）' },
+    { id: 'c2-ch04', topicId: 'swot', unit: 'u2-swot', unitName: 'SWOT 交叉策略', a: '優勢(S) + 機會(O)', b: 'SO 增長性策略', c: '擴大投資拓商機' },
+    { id: 'c2-ch05', topicId: 'swot', unit: 'u2-swot', unitName: 'SWOT 交叉策略', a: '劣勢(W) + 機會(O)', b: 'WO 扭轉性策略', c: '策略聯盟補短板' },
+    { id: 'c2-ch06', topicId: 'swot', unit: 'u2-swot', unitName: 'SWOT 交叉策略', a: '優勢(S) + 威脅(T)', b: 'ST 多元化策略', c: '跨入新領域避險' },
+    { id: 'c2-ch07', topicId: 'swot', unit: 'u2-swot', unitName: 'SWOT 交叉策略', a: '劣勢(W) + 威脅(T)', b: 'WT 防禦性策略', c: '關店縮編減損失' }
+  ],
+
+  sorts: [
+    {
+      id: 'c2-s01',
+      topicId: 'risks',
+      unit: 'u2-risks',
+      unitName: '創業風險（外/內）',
+      title: '創業風險：外部 vs 內部',
+      buckets: ['外部風險（市法災）', '內部風險（經資合）'],
+      items: [
+        { text: '同業瘋狂展店導致飽和', bucket: '外部風險（市法災）' },
+        { text: '環保法規突然大幅修改', bucket: '外部風險（市法災）' },
+        { text: '強震與颱風造成停業', bucket: '外部風險（市法災）' },
+        { text: '現金周轉不足付貨款', bucket: '內部風險（經資合）' },
+        { text: '合夥人理念歧異拆夥', bucket: '內部風險（經資合）' },
+        { text: '管理不善致員工集體離職', bucket: '內部風險（經資合）' }
+      ]
+    },
+    {
+      id: 'c2-s02',
+      topicId: 'swot',
+      unit: 'u2-swot',
+      unitName: 'SWOT 交叉策略',
+      title: 'SWOT 四象限因素歸類',
+      buckets: ['S 優勢（內利）', 'W 劣勢（內弊）', 'O 機會（外利）', 'T 威脅（外弊）'],
+      items: [
+        { text: '擁有獨家專利技術', bucket: 'S 優勢（內利）' },
+        { text: '設備老舊、資金短缺', bucket: 'W 劣勢（內弊）' },
+        { text: '政府補助新興產業', bucket: 'O 機會（外利）' },
+        { text: '替代品大量出現', bucket: 'T 威脅（外弊）' },
+        { text: '品牌形象佳、行銷強', bucket: 'S 優勢（內利）' },
+        { text: '新競爭者低價搶市', bucket: 'T 威脅（外弊）' }
+      ]
+    }
   ]
 });

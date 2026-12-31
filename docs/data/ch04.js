@@ -3,6 +3,7 @@ window.COMMERCIAL_CHAPTERS.push({
   id: 'ch04',
   shortTitle: 'CH4',
   title: '商業的經營型態',
+  icon: 'store',
   weight: '9.5%',
   color: 'var(--ch4)',
   softColor: 'var(--ch4-soft)',
@@ -13,30 +14,33 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'kind-vs-type',
       shortTitle: '業種 vs 業態',
-      title: '業種店 vs 業態店雙欄對比',
+      title: '業種店 VS 業態店 PK 對決',
       subtitle: '一句話分辨：業種看「賣什麼」，業態看「怎麼賣」。',
+      mnemonic: '業種＝替廠商賣貨（看店名知商品）｜業態＝替顧客挑貨（重經營型態）',
       hot: true,
       diagram: {
-        type: 'balance',
+        type: 'versus',
         left: {
-          title: '業種店（賣什麼商品）',
+          title: '業種店（賣什麼）',
+          badge: '傳統思維',
           items: [
-            { title: '興起背景', sub: '物資缺乏（需求＞供給）' },
-            { title: '判斷方式', sub: '通常可從店名猜出商品' },
-            { title: '核心理念', sub: '以販賣商品為主' },
-            { title: '商家角色', sub: '銷售代理（替製造商賣）' },
-            { title: '原創舉例', sub: '五金行・眼鏡店・麵包店' }
+            { label: '興起背景', value: '物資缺乏（需求＞供給）' },
+            { label: '判斷方式', value: '可從店名猜出商品種類' },
+            { label: '核心理念', value: '以販賣特定商品為主' },
+            { label: '商家角色', value: '銷售代理（替製造商賣）' },
+            { label: '原創短例', value: '五金行・眼鏡店・麵包店' }
           ]
         },
         right: {
-          title: '業態店（怎麼經營方式）',
+          title: '業態店（怎麼賣）',
+          badge: '現代思維',
           tone: 'good',
           items: [
-            { title: '興起背景', sub: '物質充足（需求＜供給）' },
-            { title: '判斷方式', sub: '通常無法從店名判斷單一商品' },
-            { title: '核心理念', sub: '滿足顧客多樣化需求' },
-            { title: '商家角色', sub: '採購代理（替顧客挑貨）' },
-            { title: '原創舉例', sub: '超商・量販店・百貨・購物中心' }
+            { label: '興起背景', value: '物質充足（需求＜供給）' },
+            { label: '判斷方式', value: '無法從店名判斷單一商品' },
+            { label: '核心理念', value: '滿足顧客多樣化需求' },
+            { label: '商家角色', value: '採購代理（替顧客挑貨）' },
+            { label: '原創短例', value: '超商・量販店・百貨・購物中心' }
           ]
         }
       }
@@ -134,29 +138,32 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'mlm-vs-pyramid',
       shortTitle: '傳銷 vs 老鼠會',
-      title: '多層次傳銷（合法）vs 老鼠會（違法）',
+      title: '多層次傳銷（合法）VS 老鼠會（違法）',
       subtitle: '高頻辨析！關鍵看「收入來源」是賣商品還是拉人頭繳會費。',
+      mnemonic: '合法＝賣商品＋有報備＋可退貨｜違法＝拉人頭＋高額會費＋無報備',
       hot: true,
       diagram: {
-        type: 'balance',
+        type: 'versus',
         left: {
           title: '合法：多層次傳銷',
+          badge: '公平會報備',
           tone: 'good',
           items: [
-            { title: '向公平會報備', sub: '有合法登記報備' },
-            { title: '入會費', sub: '低或無' },
-            { title: '利潤與收入來源', sub: '零售獎金＋組織銷售額佣金' },
-            { title: '商品與退貨', sub: '合理訂價・一定期間可退貨' }
+            { label: '主管報備', value: '有向公平交易委員會報備' },
+            { label: '入會門檻', value: '低或免入會費' },
+            { label: '收入來源', value: '零售獎金＋組織銷售額佣金' },
+            { label: '退貨保障', value: '訂價合理・一定期間可退貨' }
           ]
         },
         right: {
           title: '違法：老鼠會',
+          badge: '法令禁止',
           tone: 'bad',
           items: [
-            { title: '向公平會報備', sub: '無報備（法令禁止）' },
-            { title: '入會費', sub: '高額入會費' },
-            { title: '利潤與收入來源', sub: '純靠新人入會費（拉人頭）' },
-            { title: '商品與退貨', sub: '價格虛高・不可退或條件嚴苛' }
+            { label: '主管報備', value: '未報備（變質多層次傳銷）' },
+            { label: '入會門檻', value: '收取高額入會費' },
+            { label: '收入來源', value: '純靠新人入會費（拉人頭）' },
+            { label: '退貨保障', value: '價格虛高・不可退或條件嚴苛' }
           ]
         }
       }
@@ -164,36 +171,20 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'online-goods',
       shortTitle: '網購商品分類',
-      title: '無店鋪零售與網路購物商品三分法',
-      subtitle: '區分「實體商品」、「數位化商品」與「線上服務商品（即時互動）」！',
+      title: '網購商品種類四象限座標圖',
+      subtitle: '關鍵判別：「錄播函授課程（非即時）」＝數位化；「同步視訊（即時互動）」＝線上服務！',
       hot: true,
       diagram: {
-        type: 'flow',
+        type: 'quadrant',
+        topLabel: '需物流／實體交付',
+        bottomLabel: '透過網路傳送／無實體',
+        leftLabel: '非即時互動',
+        rightLabel: '即時雙向／服務',
         items: [
-          {
-            badge: '有形交付',
-            title: '實體商品',
-            sub: '須物流配送',
-            desc: '具有實際形體，須透過貨運或超商取貨交付消費者。',
-            example: '球鞋、藍牙耳機、常溫零食、書本。',
-            tags: ['物流配送', '超商取貨']
-          },
-          {
-            badge: '網路傳送・非即時互動',
-            title: '數位化商品',
-            sub: '下載或串流檔案',
-            desc: '無實體包裝，可透過網路直接傳輸內容。錄播函授課程亦屬此類。',
-            example: '電子書、遊戲軟體、預錄影音課程、串流音樂。',
-            tags: ['零運送運費', '非即時互動']
-          },
-          {
-            badge: '網路提供・即時互動',
-            title: '線上服務商品',
-            sub: '即時體驗與媒合',
-            desc: '透過網路即時提供服務或雙向互動功能。',
-            example: '線上真人同步家教、線上購票、求職媒合、雲端 AI 對話。',
-            tags: ['即時互動', '無形服務']
-          }
+          { title: '實體商品', sub: '常溫零售・須宅配', desc: '具有實際形體，須透過貨運或超商取貨交付消費者。', example: '運動鞋、藍牙耳機、日用百貨。', tags: ['物流配送', '超商取貨'] },
+          { title: 'O2O 實體結合', sub: '線上下單・到店體驗', desc: '線上選購預約，線下門市取貨或享受實體服務。', example: '網訂咖啡門市快取、線上下訂預約保養。', tags: ['虛實整合', '複合通路'] },
+          { title: '數位化商品', sub: '非即時互動・檔案', desc: '無實體包裝，可透過網路直接下載或串流觀看。錄播函授屬此類！', example: '電子書、遊戲軟體、預錄影音課程。', tags: ['零運費', '非即時互動'] },
+          { title: '線上服務商品', sub: '即時互動・雲端服務', desc: '透過網路即時提供雙向互動或功能性服務。', example: '同步視訊家教、線上購票、求職媒合、雲端 AI。', tags: ['即時互動', '無形服務'] }
         ]
       }
     },
@@ -233,7 +224,8 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'wholesalers',
       shortTitle: '盤商・代理・經銷',
       title: '盤商、代理商與經銷商的關鍵差異',
-      subtitle: '口訣：「代理不買貨（賺佣金）、經銷先買貨（賺價差）」。',
+      subtitle: '最容易搞混的一題！看「有沒有買斷商品所有權」就能秒分。',
+      mnemonic: '代理不買貨（賺佣金）・經銷先買貨（賺價差）',
       hot: true,
       diagram: {
         type: 'grid',
@@ -250,34 +242,82 @@ window.COMMERCIAL_CHAPTERS.push({
   ],
 
   pairs: [
-    { id: 'c4-p01', topicId: 'kind-vs-type', a: '業種店', b: '看賣什麼・替廠商賣貨' },
-    { id: 'c4-p02', topicId: 'kind-vs-type', a: '業態店', b: '看怎麼賣・替顧客挑貨' },
-    { id: 'c4-p03', topicId: 'store-retail', a: '便利商店', b: '24H 高周轉・即時需求' },
-    { id: 'c4-p04', topicId: 'store-retail', a: '量販店', b: '數萬種大包裝・單價較低' },
-    { id: 'c4-p05', topicId: 'store-retail', a: '百貨公司', b: '流行精緻・同類同樓層' },
-    { id: 'c4-p06', topicId: 'store-retail', a: '專賣店', b: '單一類別或特定品牌深度' },
-    { id: 'c4-p07', topicId: 'mlm-vs-pyramid', a: '合法多層次傳銷', b: '向公平會報備・賣貨抽佣' },
-    { id: 'c4-p08', topicId: 'mlm-vs-pyramid', a: '違法老鼠會', b: '高額入會費・靠拉人頭賺錢' },
-    { id: 'c4-p09', topicId: 'online-goods', a: '實體商品（網購）', b: '耳機・家電・須物流配送' },
-    { id: 'c4-p10', topicId: 'online-goods', a: '數位化商品（網購）', b: '電子書・預錄函授課程' },
-    { id: 'c4-p11', topicId: 'online-goods', a: '線上服務商品（網購）', b: '同步視訊家教・線上購票' },
-    { id: 'c4-p12', topicId: 'fresh-logistics', a: '封閉型物流中心', b: '只配自家體系・不對外' },
-    { id: 'c4-p13', topicId: 'fresh-logistics', a: '營業型物流中心', b: '自家為主＋對外＋可賣貨' },
-    { id: 'c4-p14', topicId: 'fresh-logistics', a: '中立型物流中心', b: '專責代配送・不擁有商品' },
-    { id: 'c4-p15', topicId: 'wholesalers', a: '代理商', b: '無商品所有權・賺取佣金' },
-    { id: 'c4-p16', topicId: 'wholesalers', a: '經銷商', b: '買斷取得所有權・賺價差' },
-    { id: 'c4-p17', topicId: 'wholesalers', a: '製造代理商', b: '代售 2 家+ 互補商品' },
-    { id: 'c4-p18', topicId: 'wholesalers', a: '大盤商', b: '向製造商進貨（一次批發）' }
+    // u4-kindtype（只考業種 vs 業態）
+    { id: 'c4-p01', topicId: 'kind-vs-type', unit: 'u4-kindtype', unitName: '業種店 vs 業態店', a: '業種店（核心）', b: '看賣什麼・替廠商賣貨' },
+    { id: 'c4-p02', topicId: 'kind-vs-type', unit: 'u4-kindtype', unitName: '業種店 vs 業態店', a: '業態店（核心）', b: '看怎麼賣・替顧客挑貨' },
+    { id: 'c4-p02b', topicId: 'kind-vs-type', unit: 'u4-kindtype', unitName: '業種店 vs 業態店', a: '業種店判斷線索', b: '通常可從店名判別商品' },
+    { id: 'c4-p02c', topicId: 'kind-vs-type', unit: 'u4-kindtype', unitName: '業種店 vs 業態店', a: '業態店興起背景', b: '物質充足（需求＜供給）' },
+    // u4-retail（只考有店鋪零售業）
+    { id: 'c4-p03', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '便利商店', b: '24H 高周轉・即時需求' },
+    { id: 'c4-p04', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '超級市場', b: '生鮮蔬果為主・社區採買' },
+    { id: 'c4-p05', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '量販店', b: '數萬種大包裝・單價較低' },
+    { id: 'c4-p06', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '百貨公司', b: '流行精緻・同類同樓層' },
+    { id: 'c4-p06b', topicId: 'store-retail', unit: 'u4-retail', unitName: '有店鋪零售業', a: '專賣店', b: '單一類別或特定品牌深度' },
+    // u4-mlm（只考合法傳銷 vs 老鼠會）
+    { id: 'c4-p07', topicId: 'mlm-vs-pyramid', unit: 'u4-mlm', unitName: '傳銷 vs 老鼠會', a: '合法多層次傳銷（報備）', b: '有向公平會合法報備' },
+    { id: 'c4-p07b', topicId: 'mlm-vs-pyramid', unit: 'u4-mlm', unitName: '傳銷 vs 老鼠會', a: '合法多層次傳銷（收入）', b: '零售獎金與組織銷售佣金' },
+    { id: 'c4-p08', topicId: 'mlm-vs-pyramid', unit: 'u4-mlm', unitName: '傳銷 vs 老鼠會', a: '違法老鼠會（入會費）', b: '收取高額入會費・禁退貨' },
+    { id: 'c4-p08b', topicId: 'mlm-vs-pyramid', unit: 'u4-mlm', unitName: '傳銷 vs 老鼠會', a: '違法老鼠會（利潤來源）', b: '純靠新人入會費（拉人頭）' },
+    // u4-online（只考網購商品分類）
+    { id: 'c4-p09', topicId: 'online-goods', unit: 'u4-online', unitName: '網購商品三分法', a: '實體商品（網購）', b: '耳機家電・須物流配送' },
+    { id: 'c4-p10', topicId: 'online-goods', unit: 'u4-online', unitName: '網購商品三分法', a: '數位化商品（網購）', b: '電子書・單機遊戲軟體' },
+    { id: 'c4-p10b', topicId: 'online-goods', unit: 'u4-online', unitName: '網購商品三分法', a: '預錄式函授課程', b: '非即時互動→數位化商品' },
+    { id: 'c4-p11', topicId: 'online-goods', unit: 'u4-online', unitName: '網購商品三分法', a: '線上服務商品（網購）', b: '同步視訊家教・線上購票' },
+    // u4-logistics（只考物流中心型態）
+    { id: 'c4-p12', topicId: 'fresh-logistics', unit: 'u4-logistics', unitName: '物流中心型態', a: '封閉型物流中心', b: '只配自家體系・不對外' },
+    { id: 'c4-p13', topicId: 'fresh-logistics', unit: 'u4-logistics', unitName: '物流中心型態', a: '營業型物流中心', b: '自家為主＋對外＋可賣貨' },
+    { id: 'c4-p14', topicId: 'fresh-logistics', unit: 'u4-logistics', unitName: '物流中心型態', a: '中立型物流中心', b: '專責代配送・不擁有商品' },
+    { id: 'c4-p14b', topicId: 'fresh-logistics', unit: 'u4-logistics', unitName: '物流中心型態', a: '生鮮處理中心', b: '集貨→加工→分級→包裝→冷運' },
+    // u4-wholesaler（只考盤商代理經銷）
+    { id: 'c4-p15', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '代理商', b: '無商品所有權・賺取佣金' },
+    { id: 'c4-p16', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '經銷商', b: '買斷取得所有權・賺價差' },
+    { id: 'c4-p17', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '製造代理商', b: '代售 2 家+ 互補商品' },
+    { id: 'c4-p18', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '大盤商', b: '向製造商進貨（一次批發）' }
   ],
 
   chains: [
-    { id: 'c4-ch01', topicId: 'kind-vs-type', a: '街角眼鏡行', b: '業種店', c: '從店名可判別商品' },
-    { id: 'c4-ch02', topicId: 'kind-vs-type', a: '大型購物中心', b: '業態店', c: '整合多元業態服務' },
-    { id: 'c4-ch03', topicId: 'online-goods', a: '預錄線上函授', b: '非即時互動', c: '數位化商品' },
-    { id: 'c4-ch04', topicId: 'online-goods', a: '即時互動家教', b: '同步線上提供', c: '線上服務商品' },
-    { id: 'c4-ch05', topicId: 'fresh-logistics', a: '封閉型物流', b: '專用／專屬型', c: '僅配自身企業體系' },
-    { id: 'c4-ch06', topicId: 'fresh-logistics', a: '中立型物流', b: '泛用型', c: '純配送・無所有權' },
-    { id: 'c4-ch07', topicId: 'wholesalers', a: '代理商', b: '無商品所有權', c: '領取委託佣金' },
-    { id: 'c4-ch08', topicId: 'wholesalers', a: '經銷商', b: '有商品所有權', c: '轉售賺取價差' }
+    { id: 'c4-ch01', topicId: 'kind-vs-type', unit: 'u4-kindtype', unitName: '業種店 vs 業態店', a: '街角眼鏡行', b: '業種店', c: '從店名可判別商品' },
+    { id: 'c4-ch02', topicId: 'kind-vs-type', unit: 'u4-kindtype', unitName: '業種店 vs 業態店', a: '大型購物中心', b: '業態店', c: '整合多元業態服務' },
+    { id: 'c4-ch03', topicId: 'online-goods', unit: 'u4-online', unitName: '網購商品三分法', a: '預錄線上函授', b: '非即時互動', c: '數位化商品' },
+    { id: 'c4-ch04', topicId: 'online-goods', unit: 'u4-online', unitName: '網購商品三分法', a: '即時互動家教', b: '同步線上提供', c: '線上服務商品' },
+    { id: 'c4-ch05', topicId: 'fresh-logistics', unit: 'u4-logistics', unitName: '物流中心型態', a: '封閉型物流', b: '專用／專屬型', c: '僅配自身企業體系' },
+    { id: 'c4-ch06', topicId: 'fresh-logistics', unit: 'u4-logistics', unitName: '物流中心型態', a: '中立型物流', b: '泛用型', c: '純配送・無所有權' },
+    { id: 'c4-ch07', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '代理商', b: '無商品所有權', c: '領取委託佣金' },
+    { id: 'c4-ch08', topicId: 'wholesalers', unit: 'u4-wholesaler', unitName: '盤商・代理・經銷', a: '經銷商', b: '有商品所有權', c: '轉售賺取價差' }
+  ],
+
+  sorts: [
+    {
+      id: 'c4-s01',
+      topicId: 'online-goods',
+      unit: 'u4-online',
+      unitName: '網購商品三分法',
+      title: '網購商品三分法歸隊',
+      buckets: ['實體商品', '數位化商品（非即時）', '線上服務商品（即時互動）'],
+      items: [
+        { text: '藍牙耳機與鍵盤', bucket: '實體商品' },
+        { text: '常溫堅果零食禮盒', bucket: '實體商品' },
+        { text: '電子書與單機軟體', bucket: '數位化商品（非即時）' },
+        { text: '預錄式函授影音課', bucket: '數位化商品（非即時）' },
+        { text: '真人同步線上英文課', bucket: '線上服務商品（即時互動）' },
+        { text: '線上購票與求職媒合', bucket: '線上服務商品（即時互動）' }
+      ]
+    },
+    {
+      id: 'c4-s02',
+      topicId: 'kind-vs-type',
+      unit: 'u4-kindtype',
+      unitName: '業種店 vs 業態店',
+      title: '門市歸類：業種店 vs 業態店',
+      buckets: ['業種店（看賣什麼）', '業態店（看怎麼賣）'],
+      items: [
+        { text: '街角眼鏡行', bucket: '業種店（看賣什麼）' },
+        { text: '傳統五金行', bucket: '業種店（看賣什麼）' },
+        { text: '社區皮鞋店', bucket: '業種店（看賣什麼）' },
+        { text: '24H 便利商店', bucket: '業態店（看怎麼賣）' },
+        { text: '倉儲式量販店', bucket: '業態店（看怎麼賣）' },
+        { text: '大型百貨公司', bucket: '業態店（看怎麼賣）' }
+      ]
+    }
   ]
 });

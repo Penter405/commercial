@@ -3,6 +3,7 @@ window.COMMERCIAL_CHAPTERS.push({
   id: 'ch01',
   shortTitle: 'CH1',
   title: '商業基本概念',
+  icon: 'building',
   weight: '8%',
   color: 'var(--ch1)',
   softColor: 'var(--ch1-soft)',
@@ -174,37 +175,41 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'traits',
       shortTitle: '現代特質',
-      title: '現代商業九大特質與數位科技',
-      subtitle: '統測超高頻重點！點選卡片掌握每個名詞的核心關鍵詞。',
+      title: '現代商業九大特質心智圖',
+      subtitle: '以「現代商業」為核心向外展開九大特質，點選外圍節點看短詞關鍵。',
+      mnemonic: '專標大國業・人客多數（分工專業・標準化・資本大眾・國際・業際・人性・客製・多角・數位）',
       hot: true,
       diagram: {
-        type: 'grid',
+        type: 'radial',
+        centerTitle: '現代商業',
+        centerSub: '九大特質',
         items: [
-          { badge: '特質 1', title: '分工專業化', sub: '各司其職', desc: '將複雜流程拆解由專人負責，提高效率與品質。', tags: ['技術專業化', '例：產線分站'] },
-          { badge: '特質 2', title: '生產標準化', sub: '統一規格', desc: '依共同標準製造與作業，確保品質穩定且便於量產。', tags: ['統一規格', '品質一致'] },
-          { badge: '特質 3', title: '資本大眾化', sub: '股權分散', desc: '透過股票公開發行向大眾募資，促成所有與經營分離。', tags: ['上市上櫃', '小額投資'] },
-          { badge: '特質 4', title: '經營國際化', sub: '跨國布局', desc: '突破國界限制進行跨國採購、設廠與行銷。', tags: ['跨國企業', '全球供應鏈'] },
-          { badge: '特質 5', title: '業際整合化', sub: '跨業結合', desc: '不同產業彼此合作或整合資源，創造更佳綜效。', tags: ['異業結合', '一站服務'] },
-          { badge: '特質 6', title: '管理人性化', sub: '以人為本', desc: '重視員工心理需求、自主參與與友善職場。', tags: ['彈性工時', '員工關懷'] },
-          { badge: '特質 7', title: '商品客製化', sub: '量身打造', desc: '依個別消費者偏好設計專屬規格與內容。', tags: ['少量多樣', '差異需求'] },
-          { badge: '特質 8', title: '經營多角化', sub: '多元事業', desc: '同時跨足多項產品線或事業領域以分散風險。', tags: ['分散風險', '新成長點'] },
-          { badge: '數位關鍵', title: '資訊數位化', sub: 'AI / IoT / Big Data', desc: '結合大數據、物聯網、人工智慧、金融科技與工業 4.0 提升決策與自動化。', tags: ['大數據分析', 'IoT 聯網', 'FinTech', '工業 4.0', '無人商店'] }
+          { badge: '特質 1', short: '分工專業化', title: '分工專業化', desc: '將複雜流程拆解由專人負責，提高效率與品質。', tags: ['技術專業化', '例：產線分站'] },
+          { badge: '特質 2', short: '生產標準化', title: '生產標準化', desc: '依共同標準製造與作業，確保品質穩定且便於量產。', tags: ['統一規格', '品質一致'] },
+          { badge: '特質 3', short: '資本大眾化', title: '資本大眾化', desc: '透過股票公開發行向大眾募資，促成所有與經營分離。', tags: ['上市上櫃', '小額投資'] },
+          { badge: '特質 4', short: '經營國際化', title: '經營國際化', desc: '突破國界限制進行跨國採購、設廠與行銷。', tags: ['跨國企業', '全球供應鏈'] },
+          { badge: '特質 5', short: '業際整合化', title: '業際整合化', desc: '不同產業彼此合作或整合資源，創造更佳綜效。', tags: ['異業結合', '一站服務'] },
+          { badge: '特質 6', short: '管理人性化', title: '管理人性化', desc: '重視員工心理需求、自主參與與友善職場。', tags: ['彈性工時', '員工關懷'] },
+          { badge: '特質 7', short: '商品客製化', title: '商品客製化', desc: '依個別消費者偏好設計專屬規格與內容。', tags: ['少量多樣', '差異需求'] },
+          { badge: '特質 8', short: '經營多角化', title: '經營多角化', desc: '同時跨足多項產品線或事業領域以分散風險。', tags: ['分散風險', '新成長點'] },
+          { badge: '數位關鍵', short: '資訊數位化', title: '資訊數位化', desc: '結合大數據、物聯網、人工智慧、金融科技與工業 4.0 提升決策與自動化。', tags: ['大數據', 'IoT', 'FinTech', '工業 4.0', '無人商店'] }
         ]
       }
     },
     {
       id: 'csr',
       shortTitle: 'CSR 與 ESG',
-      title: '企業社會責任金字塔與 ESG 永續',
-      subtitle: '從最底層「獲利生存」往上累積至企業公民與永續治理。',
+      title: '企業社會責任金字塔',
+      subtitle: '由下而上累積：先站穩經濟基礎，再守法、重倫理，最後自願回饋社會。',
+      mnemonic: '由底向上：經（基本）→ 法（義務）→ 倫（期待）→ 自（自願公益）',
       hot: true,
       diagram: {
         type: 'pyramid',
         layers: [
-          { badge: '第 4 層（自願）', title: '自由裁量責任（公益責任）', desc: '出於自願回饋社會，如贊助偏鄉教育、文化展演或擔任志工。', tags: ['公益捐贈', '非強制性'] },
-          { badge: '第 3 層（期待）', title: '倫理責任', desc: '法律未明文規定但社會期待的道德標準，如不使用廉價劣質原料欺瞞。', tags: ['商業道德', '誠信正直'] },
-          { badge: '第 2 層（義務）', title: '法律責任', desc: '必須遵守環保、勞基法、食安與標示等法令規範。', tags: ['守法前提', '不得侵權'] },
-          { badge: '第 1 層（最基本）', title: '經濟責任', desc: '提供合理價格商品、合理薪資並賺取利潤回饋股東，是企業存活根本。', tags: ['最基本責任', '合理利潤'] }
+          { badge: '自願層', short: '自由裁量責任', side: '非強制・公益回饋', title: '自由裁量責任（公益責任）', desc: '出於自願回饋社會，如贊助偏鄉教育、文化展演或擔任志工。', tags: ['公益捐贈', '非強制性'] },
+          { badge: '期待層', short: '倫理責任', side: '道德標準', title: '倫理責任', desc: '法律未明文規定但社會期待的道德標準，如不使用廉價劣質原料欺瞞。', tags: ['商業道德', '誠信正直'] },
+          { badge: '義務層', short: '法律責任', side: '必須守法', title: '法律責任', desc: '必須遵守環保、勞基法、食安與標示等法令規範。', tags: ['守法前提', '不得侵權'] },
+          { badge: '基礎層', short: '經濟責任', side: '最基本生存', title: '經濟責任', desc: '提供合理價格商品、合理薪資並賺取利潤回饋股東，是企業存活根本。', tags: ['最基本責任', '合理利潤'] }
         ]
       }
     },
@@ -224,40 +229,102 @@ window.COMMERCIAL_CHAPTERS.push({
     }
   ],
 
-  // 100% 原創短詞配對（零閱讀題、絕不複製 PDF 題目）
+  // 100% 原創短詞配對 — 依「最小原子主題 unit」嚴格切分，測驗絕不混雜其他主題！
   pairs: [
-    { id: 'c1-p01', topicId: 'utilities', a: '原始生產', b: '採集自然資源・本源效用' },
-    { id: 'c1-p02', topicId: 'utilities', a: '形式生產', b: '原料加工・改變外觀性質' },
-    { id: 'c1-p03', topicId: 'utilities', a: '地方（地域）效用', b: '產地運往都會門市' },
-    { id: 'c1-p04', topicId: 'utilities', a: '時間效用', b: '冷凍倉儲跨季銷售' },
-    { id: 'c1-p05', topicId: 'utilities', a: '產權（所有權）效用', b: '買賣成交・移轉擁有權' },
-    { id: 'c1-p06', topicId: 'evolution', a: '北宋「交子」', b: '世界最早使用的紙幣' },
-    { id: 'c1-p07', topicId: 'orgs', a: '獨資', b: '1 人出資・無限清償責任' },
-    { id: 'c1-p08', topicId: 'orgs', a: '有限公司', b: '出資額為限・過半同意轉讓' },
-    { id: 'c1-p09', topicId: 'orgs', a: '股份有限公司', b: '1 股 1 權・可自由轉讓' },
-    { id: 'c1-p10', topicId: 'orgs', a: '閉鎖性股份有限公司', b: '股東 ≤ 50 人・不可公開發行' },
-    { id: 'c1-p11', topicId: 'orgs', a: '財團法人', b: '以財產為基礎・公益目的' },
-    { id: 'c1-p12', topicId: 'orgs', a: '社團法人', b: '以社員為基礎・如公司' },
-    { id: 'c1-p13', topicId: 'traits', a: '資本大眾化', b: '股票公開發行・兩權分離' },
-    { id: 'c1-p14', topicId: 'traits', a: '業際整合化', b: '跨產業合作互補資源' },
-    { id: 'c1-p15', topicId: 'traits', a: '商品客製化', b: '依個別喜好打造專屬品' },
-    { id: 'c1-p16', topicId: 'traits', a: '大數據（Big Data）', b: '分析海量資料挖出商機' },
-    { id: 'c1-p17', topicId: 'traits', a: '物聯網（IoT）', b: '裝置聯網・自動控管互動' },
-    { id: 'c1-p18', topicId: 'csr', a: '經濟責任', b: '最基本 CSR・合理利潤' },
-    { id: 'c1-p19', topicId: 'csr', a: '自由裁量責任', b: '自願投入公益慈善回饋' },
-    { id: 'c1-p20', topicId: 'esg-social', a: 'ESG 的 E', b: '碳足跡・包材減量・綠能' },
-    { id: 'c1-p21', topicId: 'esg-social', a: 'ESG 的 G', b: '財務透明・內部稽核治理' },
-    { id: 'c1-p22', topicId: 'esg-social', a: '社會企業', b: '營利手段・解決社會問題' }
+    // unit: utilities（只考生產與效用）
+    { id: 'c1-p01', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '原始生產', b: '採集自然資源・本源效用' },
+    { id: 'c1-p02', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '形式生產', b: '原料加工・改變外觀性質' },
+    { id: 'c1-p03', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '勞務生產', b: '提供專業服務・勞務效用' },
+    { id: 'c1-p04', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '地方（地域）效用', b: '產地運往都會門市' },
+    { id: 'c1-p05', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '時間效用', b: '冷凍倉儲跨季銷售' },
+    { id: 'c1-p06', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '產權（所有權）效用', b: '買賣成交・移轉擁有權' },
+    // unit: orgs（只考商號與公司型態）
+    { id: 'c1-p07', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '獨資', b: '1 人出資・無限清償責任' },
+    { id: 'c1-p08', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '合夥', b: '2 人+・連帶無限責任' },
+    { id: 'c1-p09', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '有限公司', b: '出資額為限・過半同意轉讓' },
+    { id: 'c1-p10', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '股份有限公司', b: '1 股 1 權・可自由轉讓' },
+    { id: 'c1-p11', topicId: 'orgs', unit: 'u1-orgs', unitName: '商號與公司組織', a: '閉鎖性股份有限公司', b: '股東 ≤ 50 人・不可公開發行' },
+    // unit: juridical（只考法人二分）
+    { id: 'c1-p12', topicId: 'orgs', unit: 'u1-juridical', unitName: '社團 vs 財團法人', a: '社團法人', b: '以社員（人）為基礎' },
+    { id: 'c1-p13', topicId: 'orgs', unit: 'u1-juridical', unitName: '社團 vs 財團法人', a: '財團法人', b: '以財產為基礎・公益目的' },
+    { id: 'c1-p14', topicId: 'orgs', unit: 'u1-juridical', unitName: '社團 vs 財團法人', a: '營利社團法人代表', b: '各類公司組織' },
+    { id: 'c1-p15', topicId: 'orgs', unit: 'u1-juridical', unitName: '社團 vs 財團法人', a: '財團法人代表', b: '文教公益基金會' },
+    // unit: traits（只考現代商業特質與數位科技）
+    { id: 'c1-p16', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '資本大眾化', b: '股票公開發行・兩權分離' },
+    { id: 'c1-p17', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '業際整合化', b: '跨產業合作互補資源' },
+    { id: 'c1-p18', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '商品客製化', b: '依個別喜好打造專屬品' },
+    { id: 'c1-p19', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '大數據（Big Data）', b: '分析海量資料挖出商機' },
+    { id: 'c1-p20', topicId: 'traits', unit: 'u1-traits', unitName: '現代商業特質', a: '物聯網（IoT）', b: '裝置聯網・自動控管互動' },
+    // unit: csr（只考 CSR 四層責任）
+    { id: 'c1-p21', topicId: 'csr', unit: 'u1-csr', unitName: 'CSR 四層責任', a: '經濟責任', b: '最基本生存・合理利潤' },
+    { id: 'c1-p22', topicId: 'csr', unit: 'u1-csr', unitName: 'CSR 四層責任', a: '法律責任', b: '義務層・遵守法令規範' },
+    { id: 'c1-p23', topicId: 'csr', unit: 'u1-csr', unitName: 'CSR 四層責任', a: '倫理責任', b: '期待層・誠信商業道德' },
+    { id: 'c1-p24', topicId: 'csr', unit: 'u1-csr', unitName: 'CSR 四層責任', a: '自由裁量責任', b: '自願層・公益慈善回饋' },
+    // unit: esg（只考 ESG 與社會企業）
+    { id: 'c1-p25', topicId: 'esg-social', unit: 'u1-esg', unitName: 'ESG 與社會企業', a: 'ESG 的 E（環境）', b: '碳足跡・包材減量・綠能' },
+    { id: 'c1-p26', topicId: 'esg-social', unit: 'u1-esg', unitName: 'ESG 與社會企業', a: 'ESG 的 S（社會）', b: '多元職場・勞權・社區關懷' },
+    { id: 'c1-p27', topicId: 'esg-social', unit: 'u1-esg', unitName: 'ESG 與社會企業', a: 'ESG 的 G（治理）', b: '財務透明・內部稽核治理' },
+    { id: 'c1-p28', topicId: 'esg-social', unit: 'u1-esg', unitName: 'ESG 與社會企業', a: '社會企業', b: '營利手段・解決社會問題' }
   ],
 
   chains: [
-    { id: 'c1-ch01', topicId: 'utilities', a: '農林漁牧礦', b: '原始生產', c: '原始（本源）效用' },
-    { id: 'c1-ch02', topicId: 'utilities', a: '烘焙加工廠', b: '形式生產', c: '形式效用' },
-    { id: 'c1-ch03', topicId: 'utilities', a: '冷鏈運輸車', b: '空間移轉', c: '地域（地方）效用' },
-    { id: 'c1-ch04', topicId: 'utilities', a: '大型冷藏庫', b: '跨期保存', c: '時間效用' },
-    { id: 'c1-ch05', topicId: 'orgs', a: '財團法人', b: '財產為基礎', c: '文教公益基金會' },
-    { id: 'c1-ch06', topicId: 'csr', a: 'CSR 經濟責任', b: '最底層基礎', c: '合理價格與利潤' },
-    { id: 'c1-ch07', topicId: 'esg-social', a: 'ESG：E（環境）', b: '環境保護指標', c: '減碳與循環包裝' },
-    { id: 'c1-ch08', topicId: 'esg-social', a: 'ESG：S（社會）', b: '社會責任指標', c: '多元職場與勞權' }
+    { id: 'c1-ch01', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '農林漁牧礦', b: '原始生產', c: '原始（本源）效用' },
+    { id: 'c1-ch02', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '烘焙加工廠', b: '形式生產', c: '形式效用' },
+    { id: 'c1-ch03', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '冷鏈運輸車', b: '空間移轉', c: '地域（地方）效用' },
+    { id: 'c1-ch04', topicId: 'utilities', unit: 'u1-utilities', unitName: '生產與效用', a: '大型冷藏庫', b: '跨期保存', c: '時間效用' },
+    { id: 'c1-ch05', topicId: 'esg-social', unit: 'u1-esg', unitName: 'ESG 與社會企業', a: 'ESG：E（環境）', b: '環境保護指標', c: '減碳與循環包裝' },
+    { id: 'c1-ch06', topicId: 'esg-social', unit: 'u1-esg', unitName: 'ESG 與社會企業', a: 'ESG：S（社會）', b: '社會責任指標', c: '多元職場與勞權' },
+    { id: 'c1-ch07', topicId: 'esg-social', unit: 'u1-esg', unitName: 'ESG 與社會企業', a: 'ESG：G（治理）', b: '公司治理指標', c: '財務透明與稽核' }
+  ],
+
+  sorts: [
+    {
+      id: 'c1-s00',
+      topicId: 'utilities',
+      unit: 'u1-utilities',
+      unitName: '生產與效用',
+      title: '生產種類歸隊（原始 / 形式 / 商業）',
+      buckets: ['原始生產', '形式生產', '商業生產'],
+      items: [
+        { text: '茶農採收茶葉', bucket: '原始生產' },
+        { text: '漁船出海捕魚', bucket: '原始生產' },
+        { text: '芒果加工製成果乾', bucket: '形式生產' },
+        { text: '布料車縫成外套', bucket: '形式生產' },
+        { text: '冷藏物流跨縣市配送', bucket: '商業生產' },
+        { text: '超市將商品賣給顧客', bucket: '商業生產' }
+      ]
+    },
+    {
+      id: 'c1-s01',
+      topicId: 'orgs',
+      unit: 'u1-orgs',
+      unitName: '商號與公司組織',
+      title: '清償責任歸隊',
+      buckets: ['有限責任（出資額為限）', '無限／連帶無限責任'],
+      items: [
+        { text: '獨資商號', bucket: '無限／連帶無限責任' },
+        { text: '合夥商號', bucket: '無限／連帶無限責任' },
+        { text: '無限公司', bucket: '無限／連帶無限責任' },
+        { text: '有限公司', bucket: '有限責任（出資額為限）' },
+        { text: '股份有限公司', bucket: '有限責任（出資額為限）' },
+        { text: '閉鎖性股份有限公司', bucket: '有限責任（出資額為限）' }
+      ]
+    },
+    {
+      id: 'c1-s02',
+      topicId: 'esg-social',
+      unit: 'u1-esg',
+      unitName: 'ESG 與社會企業',
+      title: 'ESG 三支柱歸類',
+      buckets: ['E 環境保護', 'S 社會責任', 'G 公司治理'],
+      items: [
+        { text: '碳足跡管理', bucket: 'E 環境保護' },
+        { text: '綠色能源與減塑包裝', bucket: 'E 環境保護' },
+        { text: '員工多元職場與勞權', bucket: 'S 社會責任' },
+        { text: '社區關懷與公益贊助', bucket: 'S 社會責任' },
+        { text: '財務報表透明公開', bucket: 'G 公司治理' },
+        { text: '內部稽核與反貪腐', bucket: 'G 公司治理' }
+      ]
+    }
   ]
 });
