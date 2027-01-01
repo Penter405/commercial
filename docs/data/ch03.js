@@ -61,27 +61,60 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'five-flows',
       shortTitle: '五流總覽比較',
-      title: '現代化商業「五流」全景對照表',
+      title: '現代化商業「五流」流動圖',
       subtitle: '商流・物流・金流・資訊流・服務流之標的與機能',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'flowBand',
+        lanes: [
           {
-            title: '五大商業機能比較總表',
-            rowHead: '項目',
-            cols: [
-              { id: 'c', label: '商流' },
-              { id: 'l', label: '物流' },
-              { id: 'f', label: '金流' },
-              { id: 'i', label: '資訊流' },
-              { id: 's', label: '服務流' }
-            ],
-            rows: [
-              { label: '流動標的', values: { c: { text: '所有權', tone: 'blue' }, l: { text: '實體貨物', tone: 'green' }, f: { text: '資金款項', tone: 'amber' }, i: { text: '數據情報', tone: 'purple' }, s: { text: '無形服務價值', tone: 'red' } } },
-              { label: '核心機能', values: { c: '發掘顧客需求・移轉產權', l: '運輸配送（核心）＋倉儲包裝', f: '安全快速收付款項', i: '蒐集分析・加速決策', s: '售前售中售後・CRM' } },
-              { label: '關鍵二分', values: { c: '一般型(長廣)／選擇型(短窄)', l: '消費品物流／工業品物流', f: '傳統(現金票據)／現代(卡/行動)', i: '條碼POS／RFID/NFC/EDI', s: '無形・異質・不可分・易逝' } },
-              { label: '常見誤區', values: { c: '不等於實體運貨', l: '不含研發・製造・銷售', f: 'Debit≠Credit≠Charge', i: 'VAN 為封閉式安全網', s: '服務無法預先儲存' } }
+            label: '商流',
+            tone: 'blue',
+            sub: '發掘需求・移轉產權（非實體運貨）',
+            nodes: [
+              { title: '供應商／賣方', sub: '持有所有權', tone: 'blue', edge: '交易買賣' },
+              { title: '所有權移轉', sub: '一般型（長廣）／選擇型（短窄）', tone: 'blue', edge: '移轉產權' },
+              { title: '買方／消費者', sub: '取得所有權', tone: 'blue' }
+            ]
+          },
+          {
+            label: '物流',
+            tone: 'green',
+            sub: '核心＝運輸配送（不含研發・製造・銷售）',
+            nodes: [
+              { title: '工廠／產地', sub: '消費品／工業品物流', tone: 'green', edge: '倉儲・包裝' },
+              { title: '物流中心', sub: '集貨・分類・流通加工', tone: 'green', edge: '運輸配送' },
+              { title: '門市／顧客端', sub: '實體貨物送達', tone: 'green' }
+            ]
+          },
+          {
+            label: '金流',
+            tone: 'amber',
+            sub: '安全快速收付款項',
+            nodes: [
+              { title: '買方付款', sub: '傳統現金票據／現代卡與行動支付', tone: 'amber', edge: '清算結算' },
+              { title: '金融／支付機構', sub: 'Debit ≠ Credit ≠ Charge', tone: 'amber', edge: '撥付貨款' },
+              { title: '賣方收款', sub: '完成資金移轉', tone: 'amber' }
+            ]
+          },
+          {
+            label: '資訊流',
+            tone: 'purple',
+            sub: '蒐集分析數據・加速決策',
+            nodes: [
+              { title: '銷售與感測端', sub: '條碼・POS・RFID・NFC', tone: 'purple', edge: 'EDI／VAN' },
+              { title: '數據交換分析', sub: 'VAN 為封閉式安全網・巨量資料', tone: 'purple', edge: '即時回饋' },
+              { title: '庫存與決策端', sub: '補貨預測與行銷調整', tone: 'purple' }
+            ]
+          },
+          {
+            label: '服務流',
+            tone: 'red',
+            sub: '售前・售中・售後無形價值與 CRM',
+            nodes: [
+              { title: '售前諮詢', sub: '無形性・異質性', tone: 'red', edge: '履行承諾' },
+              { title: '售中體驗', sub: '不可分割性（產消同步）', tone: 'red', edge: '維繫關係' },
+              { title: '售後維繫', sub: '易逝性（無法儲存）', tone: 'red' }
             ]
           }
         ]

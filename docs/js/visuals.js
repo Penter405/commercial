@@ -992,7 +992,236 @@
       }
     },
 
-    /* ---------- All-Visible Visual Cheat-Sheet (No click-to-read hiding!) ---------- */
+    /* ---------- All-Visible Mind/Classification Tree (supports 3+ levels!) ---------- */
+    mindTree: function (el, data) {
+      function renderNodeList(nodes, depth) {
+        return '<ul class="mt-list mt-depth-' + depth + '">' + (nodes || []).map(function (n) {
+          var tone = esc(n.tone || 'blue');
+          var chips = (n.tags || []).length
+            ? '<div class="mt-tags">' + n.tags.map(function (tg) {
+                return '<span class="mt-tag">' + esc(tg) + '</span>';
+              }).join('') + '</div>'
+            : '';
+          var children = (n.children || []).length ? renderNodeList(n.children, depth + 1) : '';
+          return '<li class="mt-item">' +
+            '<div class="mt-node mt-tone-' + tone + '">' +
+            '<div class="mt-node-head">' +
+            '<strong>' + esc(n.title) + '</strong>' +
+            (n.badge ? '<span class="hl-pill hl-' + tone + '">' + esc(n.badge) + '</span>' : '') +
+            '</div>' +
+            (n.desc ? '<div class="mt-desc">' + esc(n.desc) + '</div>' : '') +
+            (n.example ? '<div class="mt-ex">例：' + esc(n.example) + '</div>' : '') +
+            chips +
+            '</div>' +
+            children +
+            '</li>';
+        }).join('') + '</ul>';
+      }
+
+      var rootHtml = data.root
+        ? '<div class="mt-root"><span>' + esc(data.root) + '</span>' +
+          (data.rootSub ? '<small>' + esc(data.rootSub) + '</small>' : '') + '</div>'
+        : '';
+
+      var branches = (data.branches || []).map(function (br) {
+        var tone = esc(br.tone || 'blue');
+        return '<section class="mt-branch mt-tone-' + tone + '">' +
+          '<div class="mt-branch-head">' +
+          '<div class="mt-branch-title">' + esc(br.title) + '</div>' +
+          (br.badge ? '<span class="hl-pill hl-' + tone + '">' + esc(br.badge) + '</span>' : '') +
+          (br.sub ? '<span class="mt-branch-sub">' + esc(br.sub) + '</span>' : '') +
+          '</div>' +
+          renderNodeList(br.children, 1) +
+          (br.note ? '<div class="mt-branch-note">' + esc(br.note) + '</div>' : '') +
+          '</section>';
+      }).join('');
+
+      var noteHtml = data.note ? '<div class="sheet-callout" style="margin-top:12px;">' + esc(data.note) + '</div>' : '';
+      el.innerHTML = '<div class="mt-wrap">' + rootHtml +
+        '<div class="mt-branches cols-' + Math.min(3, Math.max(1, (data.branches || []).length)) + '">' + branches + '</div>' +
+        noteHtml + '</div>';
+    },
+
+    /* ---------- All-Visible Step Timeline (Horizontal/Vertical Stages) ---------- */
+    stepTimeline: function (el, data) {
+      var stages = data.stages || [];
+      var html = stages.map(function (st, idx) {
+        var tone = esc(st.tone || 'blue');
+        var subGroups = (st.groups || []).length
+          ? st.groups.map(function (g) {
+              return '<div class="stl-subgroup">' +
+                '<div class="stl-subhead">' + esc(g.title) + '</div>' +
+                '<ul class="stl-bullets">' + (g.points || []).map(function (p) {
+                  return '<li>' + esc(p) + '</li>';
+                }).join('') + '</ul></div>';
+            }).join('')
+          : '<ul class="stl-bullets">' + (st.points || []).map(function (p) {
+              return '<li>' + esc(p) + '</li>';
+            }).join('') + '</ul>';
+
+        return '<article class="stl-step mt-tone-' + tone + '">' +
+          '<div class="stl-marker">' +
+          '<span class="stl-num">' + esc(st.step || String(idx + 1)) + '</span>' +
+          (idx < stages.length - 1 ? '<span class="stl-rail" aria-hidden="true"></span>' : '') +
+          '</div>' +
+          '<div class="stl-card">' +
+          '<div class="stl-card-head">' +
+          '<div><h3>' + esc(st.title) + '</h3>' +
+          (st.time ? '<span class="stl-time">' + esc(st.time) + '</span>' : '') + '</div>' +
+          (st.goal ? '<span class="hl-pill hl-' + tone + '">' + esc(st.goal) + '</span>' : '') +
+          '</div>' +
+          subGroups +
+          (st.example ? '<div class="mt-ex" style="margin-top:8px;">例：' + esc(st.example) + '</div>' : '') +
+          '</div></article>';
+      }).join('');
+
+      var noteHtml = data.note ? '<div class="sheet-callout" style="margin-top:10px;">' + esc(data.note) + '</div>' : '';
+      el.innerHTML = '<div class="stl-wrap">' + html + noteHtml + '</div>';
+    },
+
+    /* ---------- All-Visible 2x2 Quadrant Matrix ---------- */
+    quadGrid: function (el, data) {
+      var cells = data.cells || [];
+      var xLabels = data.xLabels || [];
+      var yLabels = data.yLabels || [];
+      var topAxis = xLabels.length === 2
+        ? '<div class="qg-axis-row"><div class="qg-corner"></div>' +
+          '<div class="qg-x">' + esc(xLabels[0]) + '</div>' +
+          '<div class="qg-x">' + esc(xLabels[1]) + '</div></div>'
+        : '';
+
+      function renderCell(c) {
+        var tone = esc(c.tone || 'blue');
+        var items = (c.items || []).length
+          ? '<ul class="stl-bullets">' + c.items.map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul>'
+          : '';
+        return '<div class="qg-cell mt-tone-' + tone + '">' +
+          '<div class="qg-cell-head">' +
+          (c.code ? '<span class="hl-pill hl-' + tone + '">' + esc(c.code) + '</span>' : '') +
+          '<strong>' + esc(c.title) + '</strong>' +
+          '</div>' +
+          (c.desc ? '<p class="qg-desc">' + esc(c.desc) + '</p>' : '') +
+          items +
+          (c.example ? '<div class="mt-ex" style="margin-top:6px;">例：' + esc(c.example) + '</div>' : '') +
+          '</div>';
+      }
+
+      var rowsHtml = '';
+      if (yLabels.length === 2 && cells.length === 4) {
+        rowsHtml =
+          '<div class="qg-row"><div class="qg-y">' + esc(yLabels[0]) + '</div>' + renderCell(cells[0]) + renderCell(cells[1]) + '</div>' +
+          '<div class="qg-row"><div class="qg-y">' + esc(yLabels[1]) + '</div>' + renderCell(cells[2]) + renderCell(cells[3]) + '</div>';
+      } else {
+        rowsHtml = '<div class="qg-plain cols-' + Math.min(2, Math.max(1, cells.length)) + '">' + cells.map(renderCell).join('') + '</div>';
+      }
+      var noteHtml = data.note ? '<div class="sheet-callout" style="margin-top:10px;">' + esc(data.note) + '</div>' : '';
+      el.innerHTML = '<div class="qg-wrap">' + topAxis + rowsHtml + noteHtml + '</div>';
+    },
+
+    /* ---------- All-Visible Visual Relationship / Flow Band ---------- */
+    flowBand: function (el, data) {
+      var lanes = data.lanes || [];
+      var lanesHtml = lanes.map(function (ln) {
+        var tone = esc(ln.tone || 'blue');
+        var steps = (ln.nodes || []).map(function (nd, i) {
+          var arrow = '';
+          if (i < ln.nodes.length - 1) {
+            var dir = nd.arrowDir === 'both' ? '⇄' : (nd.arrowDir === 'left' ? '←' : '→');
+            arrow = '<div class="fb-arrow">' +
+              (nd.edge ? '<span class="fb-edge">' + esc(nd.edge) + '</span>' : '') +
+              '<span class="fb-sym">' + dir + '</span>' +
+              '</div>';
+          }
+          return '<div class="fb-node mt-tone-' + esc(nd.tone || tone) + '">' +
+            '<strong>' + esc(nd.title) + '</strong>' +
+            (nd.sub ? '<span>' + esc(nd.sub) + '</span>' : '') +
+            '</div>' + arrow;
+        }).join('');
+        return '<div class="fb-lane">' +
+          (ln.label ? '<div class="fb-lane-label"><span class="hl-pill hl-' + tone + '">' + esc(ln.label) + '</span>' +
+            (ln.sub ? '<small>' + esc(ln.sub) + '</small>' : '') + '</div>' : '') +
+          '<div class="fb-track">' + steps + '</div></div>';
+      }).join('');
+      var noteHtml = data.note ? '<div class="sheet-callout" style="margin-top:10px;">' + esc(data.note) + '</div>' : '';
+      el.innerHTML = '<div class="fb-wrap">' + lanesHtml + noteHtml + '</div>';
+    },
+
+    /* ---------- All-Visible Pyramid / Concentric Rings + Full Side List ---------- */
+    layerStack: function (el, data) {
+      var layers = data.layers || [];
+      var mode = data.shape === 'concentric' ? 'concentric' : 'pyramid';
+      var palette = ['#be123c', '#2563eb', '#7c3aed', '#059669', '#d97706'];
+      var svgHtml = '';
+
+      if (mode === 'concentric') {
+        var cx = 135, cy = 135, maxR = 122;
+        var step = maxR / Math.max(1, layers.length);
+        var circles = [];
+        for (var i = layers.length - 1; i >= 0; i--) {
+          var r = step * (i + 1);
+          var col = layers[i].hex || palette[i % palette.length];
+          circles.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="' + col + '" fill-opacity="0.18" stroke="' + col + '" stroke-width="2" />');
+          var ly = i === 0 ? cy + 4 : cy - r + step * 0.55;
+          circles.push('<text x="' + cx + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text)">' + esc(layers[i].short || layers[i].badge || '') + '</text>');
+        }
+        svgHtml = '<svg viewBox="0 0 270 270" class="ls-svg" aria-label="同心圓層次圖">' + circles.join('') + '</svg>';
+      } else {
+        var n = layers.length, h = 54, gap = 6, cxp = 150, topY = 12;
+        var polys = layers.map(function (ly, idx) {
+          var y1 = topY + idx * (h + gap);
+          var y2 = y1 + h;
+          var wTop = 76 + (idx / n) * 195;
+          var wBot = 76 + ((idx + 1) / n) * 195;
+          var col = ly.hex || palette[idx % palette.length];
+          var pts = (cxp - wTop / 2) + ',' + y1 + ' ' + (cxp + wTop / 2) + ',' + y1 + ' ' + (cxp + wBot / 2) + ',' + y2 + ' ' + (cxp - wBot / 2) + ',' + y2;
+          return '<polygon points="' + pts + '" fill="' + col + '" fill-opacity="0.22" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" />' +
+            '<text x="' + cxp + '" y="' + ((y1 + y2) / 2 + 4) + '" text-anchor="middle" font-size="12.5" font-weight="800" fill="var(--text)">' + esc(ly.short || ly.title) + '</text>';
+        }).join('');
+        svgHtml = '<svg viewBox="0 0 300 ' + (n * (h + gap) + 22) + '" class="ls-svg" aria-label="金字塔層次圖">' + polys + '</svg>';
+      }
+
+      var listHtml = layers.map(function (ly, idx) {
+        var tone = esc(ly.tone || ['red', 'blue', 'purple', 'green', 'amber'][idx % 5]);
+        return '<div class="ls-row mt-tone-' + tone + '">' +
+          '<div class="ls-row-head">' +
+          (ly.badge ? '<span class="hl-pill hl-' + tone + '">' + esc(ly.badge) + '</span>' : '') +
+          '<strong>' + esc(ly.title) + '</strong>' +
+          '</div>' +
+          (ly.desc ? '<p>' + esc(ly.desc) + '</p>' : '') +
+          (ly.example ? '<div class="mt-ex">例：' + esc(ly.example) + '</div>' : '') +
+          '</div>';
+      }).join('');
+
+      var noteHtml = data.note ? '<div class="sheet-callout" style="margin-top:10px;">' + esc(data.note) + '</div>' : '';
+      el.innerHTML = '<div class="ls-wrap"><div class="ls-visual">' + svgHtml + '</div><div class="ls-list">' + listHtml + '</div></div>' + noteHtml;
+    },
+
+    /* ---------- All-Visible Independent Grouped Columns (non-table!) ---------- */
+    splitPills: function (el, data) {
+      var groups = data.groups || [];
+      var cols = Math.min(3, Math.max(1, groups.length));
+      var html = groups.map(function (g) {
+        var tone = esc(g.tone || 'blue');
+        var items = (g.items || []).map(function (it) {
+          return '<div class="sp-item">' +
+            '<div class="sp-item-head"><strong>' + esc(it.title) + '</strong>' +
+            (it.badge ? '<span class="hl-pill hl-' + esc(it.tone || tone) + '">' + esc(it.badge) + '</span>' : '') + '</div>' +
+            (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') +
+            (it.example ? '<div class="mt-ex">例：' + esc(it.example) + '</div>' : '') +
+            '</div>';
+        }).join('');
+        return '<section class="sp-col mt-tone-' + tone + '">' +
+          '<div class="sp-col-head"><span>' + esc(g.title) + '</span>' +
+          (g.badge ? '<span class="hl-pill hl-' + tone + '">' + esc(g.badge) + '</span>' : '') + '</div>' +
+          (g.sub ? '<div class="sp-col-sub">' + esc(g.sub) + '</div>' : '') +
+          '<div class="sp-items">' + items + '</div>' +
+          '</section>';
+      }).join('');
+      var noteHtml = data.note ? '<div class="sheet-callout" style="margin-top:10px;">' + esc(data.note) + '</div>' : '';
+      el.innerHTML = '<div class="sp-grid cols-' + cols + '">' + html + '</div>' + noteHtml;
+    },
+
+    /* ---------- All-Visible Visual Cheat-Sheet (mix tables & non-table visuals!) ---------- */
     sheet: function (el, data) {
       var blocks = data.blocks || [];
       var html = blocks.map(function (b, bIdx) {
@@ -1010,7 +1239,7 @@
               (it.example ? '<p style="color:var(--text-muted);font-size:11.5px;">例：' + esc(it.example) + '</p>' : '') +
               '</div>';
           }).join('') + '</div>';
-        } else if (b.kind === 'table' || b.kind === 'routes' || b.kind === 'plc') {
+        } else {
           body = '<div class="js-sheet-sub-' + bIdx + '"></div>';
         }
 
@@ -1029,6 +1258,18 @@
           RENDERERS.routeCompare(mount, b.routeData);
         } else if (b.kind === 'plc') {
           RENDERERS.plc(mount, b.plcData);
+        } else if (b.kind === 'mindTree') {
+          RENDERERS.mindTree(mount, b.data);
+        } else if (b.kind === 'stepTimeline') {
+          RENDERERS.stepTimeline(mount, b.data);
+        } else if (b.kind === 'quadGrid') {
+          RENDERERS.quadGrid(mount, b.data);
+        } else if (b.kind === 'flowBand') {
+          RENDERERS.flowBand(mount, b.data);
+        } else if (b.kind === 'layerStack') {
+          RENDERERS.layerStack(mount, b.data);
+        } else if (b.kind === 'splitPills') {
+          RENDERERS.splitPills(mount, b.data);
         }
       });
     }

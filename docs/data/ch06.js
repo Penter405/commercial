@@ -73,20 +73,27 @@ window.COMMERCIAL_CHAPTERS.push({
         type: 'sheet',
         blocks: [
           {
-            kind: 'table',
-            title: '一、四大市場區隔變數比較',
-            table: {
-              rowHead: '區隔變數',
-              cols: [
-                { id: 'basis', label: '判斷基準' },
-                { id: 'items', label: '常見項目' },
-                { id: 'ex', label: '舉例' }
-              ],
-              rows: [
-                { label: '地理環境變數', values: { basis: '自然與人文環境', items: '區域・都市規模・氣候・地形', ex: '寒帶國家熱賣厚羽絨外套' } },
-                { label: '人口統計變數', values: { basis: '外在客觀特徵', items: '年齡・性別・所得・教育・社會階層・家庭生命週期', ex: '銀髮族專屬低負擔護具' } },
-                { label: '心理變數', values: { basis: '內在心理特質', items: '個性・價值觀・生活型態・人格特質', ex: '極簡生活風格家具品牌' } },
-                { label: '行為變數', values: { basis: '實際購買反應', items: '購買頻率・時機・追求利益・品牌忠誠度', ex: '針對鐵粉會員提供續購優惠' } }
+            kind: 'mindTree',
+            title: '一、四大市場區隔變數分類樹',
+            data: {
+              root: '市場區隔四大變數',
+              branches: [
+                {
+                  title: '地理環境與人口統計',
+                  tone: 'blue',
+                  children: [
+                    { title: '地理環境變數', desc: '依自然與人文環境區分', tags: ['區域', '都市規模', '氣候', '地形'], example: '寒帶國家熱賣厚羽絨外套', tone: 'blue' },
+                    { title: '人口統計變數', desc: '依外在客觀人口特徵區分', tags: ['年齡', '性別', '所得', '教育', '社會階層', '家庭生命週期'], example: '銀髮族專屬低負擔護具', tone: 'blue' }
+                  ]
+                },
+                {
+                  title: '心理與行為變數',
+                  tone: 'purple',
+                  children: [
+                    { title: '心理變數', desc: '依內在心理特質區分', tags: ['個性', '價值觀', '生活型態', '人格特質'], example: '極簡生活風格家具品牌', tone: 'purple' },
+                    { title: '行為變數', desc: '依實際購買與使用反應區分', tags: ['購買頻率', '時機', '追求利益', '品牌忠誠度'], example: '針對高頻會員推續購優惠', tone: 'purple' }
+                  ]
+                }
               ]
             }
           },
@@ -106,27 +113,55 @@ window.COMMERCIAL_CHAPTERS.push({
     },
     {
       id: 'product-levels',
-      shortTitle: '產品五層次',
-      title: '產品五層次全覽（核心 → 潛在）',
-      subtitle: '核心・基本・期望・附加・潛在五層次產品概念',
+      shortTitle: '產品分類與五層次',
+      title: '產品分類樹（工業品／消費品）& 產品五層次同心圓',
+      subtitle: '依使用目的區分工業品與四大消費品，以及由內而外五層產品結構',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'sheet',
+        blocks: [
           {
-            rowHead: '產品層次',
-            cols: [
-              { id: 'nature', label: '定位重點' },
-              { id: 'desc', label: '關鍵定義' },
-              { id: 'ex', label: '舉例（空氣清淨機）' }
-            ],
-            rows: [
-              { label: '① 核心產品', values: { nature: { text: '最內層・抽象利益', tone: 'red' }, desc: '顧客真正想滿足的根本需求或解決的問題', ex: '呼吸乾淨安心的空氣' } },
-              { label: '② 基本產品', values: { nature: { text: '有形最低條件', tone: 'amber' }, desc: '品牌、包裝、品質與核心基本功能（缺此不成該品）', ex: '含濾網與風扇的清淨機本體' } },
-              { label: '③ 期望產品', values: { nature: { text: '合理預期水準', tone: 'blue' }, desc: '顧客購買時自然期待具備的規格與體驗', ex: '運轉安靜・省電・操作直覺' } },
-              { label: '④ 附加產品', values: { nature: { text: '競爭差異優勢', tone: 'green' }, desc: '超越期待的額外服務、保固、安裝或分期方案', ex: '免費到府清潔・三年延長保固' } },
-              { label: '⑤ 潛在產品', values: { nature: { text: '未來創新可能', tone: 'purple' }, desc: '目前尚未推出但未來可能發展的突破功能', ex: '自動偵測過敏原並預先啟動 AI' } }
-            ]
+            kind: 'mindTree',
+            title: '一、產品分類樹（依使用目的）',
+            data: {
+              root: '產品分類',
+              branches: [
+                {
+                  title: '工業品（生產活動使用）',
+                  badge: 'B2B',
+                  tone: 'amber',
+                  children: [
+                    { title: '原料與零組件', desc: '投入製造加工之基礎材料與組裝零件', tone: 'amber' },
+                    { title: '資本設備與耗材', desc: '廠房機具及維持生產運作之消耗品', tone: 'amber' }
+                  ]
+                },
+                {
+                  title: '消費品（最終直接消費）',
+                  badge: '4 大類',
+                  tone: 'green',
+                  children: [
+                    { title: '便利品', desc: '經常購買、價格低、不太花時間比較', tags: ['例行日用品', '緊急購買品', '衝動購買品'], example: '衛生紙、鹽巴、結帳櫃檯零食', tone: 'green' },
+                    { title: '選購品', desc: '較不常買、單價較高，願意貨比三家', example: '家電、家具、服飾、筆電', tone: 'blue' },
+                    { title: '特殊品', desc: '具獨特性與高知名度、價格昂貴，願花心力尋找', example: '名錶、珠寶、限量超跑', tone: 'purple' },
+                    { title: '冷門品（非尋求品／忽略品）', desc: '平時沒聽過或聽過但通常無主動購買意願', example: '生前契約、靈骨塔', tone: 'gray' }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            kind: 'layerStack',
+            title: '二、產品五層次同心圓（由核心往外擴張）',
+            data: {
+              shape: 'concentric',
+              layers: [
+                { short: '①核心', badge: '最內層', tone: 'red', hex: '#be123c', title: '核心產品（抽象利益）', desc: '顧客真正想滿足的根本需求或解決的問題。', example: '呼吸乾淨安心的空氣' },
+                { short: '②基本', badge: '最低條件', tone: 'amber', hex: '#d97706', title: '基本產品（有形功能）', desc: '品牌、包裝、品質與核心功能，缺此即不成該商品。', example: '含濾網與風扇的清淨機本體' },
+                { short: '③期望', badge: '合理期待', tone: 'blue', hex: '#2563eb', title: '期望產品（預期規格）', desc: '顧客購買時自然期待具備的水準與體驗。', example: '運轉安靜・省電・操作直覺' },
+                { short: '④附加', badge: '差異優勢', tone: 'green', hex: '#059669', title: '附加產品（超值服務）', desc: '超越期待的保固、安裝、售後或彈性付款方案。', example: '免費到府清潔・三年延長保固' },
+                { short: '⑤潛在', badge: '未來創新', tone: 'purple', hex: '#7c3aed', title: '潛在產品（突破可能）', desc: '目前尚未出現、未來可能發展出的新功能與型態。', example: '自動感測過敏原並預先啟動 AI' }
+              ]
+            }
           }
         ]
       }
@@ -181,34 +216,63 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'pricing',
       shortTitle: '訂價策略',
-      title: '五大訂價策略全景分類表 & 公式',
-      subtitle: '成本・顧客・競爭・新產品・促銷五大訂價法',
+      title: '五大訂價策略完整分類樹',
+      subtitle: '成本・顧客與心理・競爭・新產品・促銷五大分支',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'mindTree',
+        root: '常見訂價策略五大導向',
+        branches: [
           {
-            rowHead: '訂價方法',
-            cols: [
-              { id: 'cat', label: '所屬導向' },
-              { id: 'rule', label: '核心邏輯／公式' },
-              { id: 'ex', label: '舉例' }
-            ],
-            rows: [
-              { label: '成本加成訂價', values: { cat: { text: '成本導向', tone: 'blue' }, rule: '單位成本 × (1 ＋ 加成百分比)', ex: '成本穩定商品直接加固定毛利率' } },
-              { label: '損益平衡點訂價', values: { cat: { text: '成本導向', tone: 'blue' }, rule: '總收入 ＝ 總成本（不賺不賠）', ex: '先算出保本銷售量反推最低單價' } },
-              { label: '目標報酬訂價', values: { cat: { text: '成本導向', tone: 'blue' }, rule: '成本 ＋ (報酬率 × 投資額 ÷ 預估銷量)', ex: '需預估銷量，估錯易虧損' } },
-              { label: '認知價值訂價', values: { cat: { text: '顧客導向', tone: 'green' }, rule: '依顧客心中感受之價值訂價', ex: '景觀咖啡廳飲品比一般外帶高價' } },
-              { label: '差別訂價法', values: { cat: { text: '顧客導向', tone: 'green' }, rule: '依時段・地點・座位・客群訂異價', ex: '早場電影較便宜・搖滾區票價較高' } },
-              { label: '奇數（畸零）訂價', values: { cat: { text: '顧客／心理', tone: 'green' }, rule: '用 9 結尾營造便宜錯覺', ex: '標價 499 元比 500 元顯得划算' } },
-              { label: '炫耀（名望）訂價', values: { cat: { text: '顧客／心理', tone: 'green' }, rule: '高價塑造尊貴與品質形象', ex: '限量奢華腕錶維持高門檻定價' } },
-              { label: '現行價格／追隨領袖', values: { cat: { text: '競爭導向', tone: 'amber' }, rule: '貼近同業行情或跟隨市場龍頭', ex: '參考鄰近飲料店定價／跟龍頭調價' } },
-              { label: '競標訂價法', values: { cat: { text: '競爭導向', tone: 'amber' }, rule: '公開招標・最低價者得標', ex: '機關或大企業批量採購招標' } },
-              { label: '吸脂（高價榨取）', values: { cat: { text: '新產品', tone: 'purple' }, rule: { text: '先高價回本 → 後期降價', tone: 'purple' }, ex: '創新高階科技新品剛上市訂高價' } },
-              { label: '滲透（低價）訂價', values: { cat: { text: '新產品', tone: 'purple' }, rule: { text: '先低價薄利 → 快速搶市占', tone: 'purple' }, ex: '新上市民生消費品以優惠價普及' } },
-              { label: '犧牲打訂價法', values: { cat: { text: '促銷／組合', tone: 'red' }, rule: '貼近或低於成本吸客進店', ex: '超低價生鮮吸客再帶動其他消費' } },
-              { label: '專用／後續產品訂價', values: { cat: { text: '促銷／組合', tone: 'red' }, rule: '主機平價或免費・靠專屬耗材賺', ex: '低價主機搭配高毛利專用濾芯' } },
-              { label: '現金／數量／季節折扣', values: { cat: { text: '促銷／組合', tone: 'red' }, rule: '早付・多買・換季出清優惠', ex: '任買 3 件 8 折・換季出清特賣' } }
+            title: '成本導向（看成本）',
+            tone: 'blue',
+            children: [
+              { title: '成本加成訂價', desc: '單位成本 × (1 ＋ 加成百分比)', example: '成本穩定商品加固定毛利率', tone: 'blue' },
+              { title: '損益平衡點訂價', desc: '總收入 ＝ 總成本（不賺不賠），反推保本價與量', tone: 'blue' },
+              { title: '目標報酬訂價', desc: '成本 ＋ (報酬率 × 投資額 ÷ 預估銷量)', tone: 'blue' }
+            ]
+          },
+          {
+            title: '顧客導向（看感受與心理）',
+            tone: 'green',
+            children: [
+              { title: '認知價值訂價', desc: '依顧客心中感受之商品價值決定價格', example: '景觀咖啡廳飲品單價較高', tone: 'green' },
+              { title: '差別訂價法', desc: '依時段、地點、座位或客群訂出不同價格', example: '早場電影優惠・搖滾區較貴', tone: 'green' },
+              {
+                title: '心理訂價法',
+                tone: 'green',
+                children: [
+                  { title: '奇數（畸零）訂價', desc: '以 9 或非整數結尾營造便宜感（如 499 元）', tone: 'green' },
+                  { title: '炫耀（名望）訂價', desc: '維持高價塑造尊貴與高品質形象', tone: 'green' }
+                ]
+              }
+            ]
+          },
+          {
+            title: '競爭導向（看同業）',
+            tone: 'amber',
+            children: [
+              { title: '現行價格訂價法', desc: '貼近市場同業平均行情', tone: 'amber' },
+              { title: '追隨領袖訂價法', desc: '跟隨產業龍頭品牌之調價步調', tone: 'amber' },
+              { title: '競標訂價法', desc: '公開招標，常以合理最低價者得標', tone: 'amber' },
+              { title: '習慣性訂價法', desc: '沿襲長期約定俗成之價格，避免輕易更動引發反感', tone: 'amber' }
+            ]
+          },
+          {
+            title: '新產品訂價',
+            tone: 'purple',
+            children: [
+              { title: '高價榨取法（吸脂訂價）', desc: '上市初期訂高價回收研發成本，後期再逐步降價', tone: 'purple' },
+              { title: '低價滲透法', desc: '初期訂低價薄利多銷，快速搶占市占率並築起門檻', tone: 'purple' }
+            ]
+          },
+          {
+            title: '促銷與組合訂價',
+            tone: 'red',
+            children: [
+              { title: '促銷折扣 4 類', tags: ['現金折扣（提早付）', '數量折扣（多買省）', '季節折扣（換季清）', '特賣價格法'], tone: 'red' },
+              { title: '犧牲打訂價法', desc: '以低於或貼近成本價的商品吸引人流帶動其他消費', tone: 'red' },
+              { title: '專用／後續產品訂價', desc: '主機平價或低利，靠高毛利專屬耗材獲利', example: '平價淨水器搭專用濾芯', tone: 'red' }
             ]
           }
         ]
@@ -217,39 +281,57 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'channel-promo',
       shortTitle: '通路策略',
-      title: '通路長度（短 vs 長）& 通路密度（三種配銷）比較',
+      title: '通路長度階層圖 & 長短與密度策略比較',
       subtitle: '通路長度考量因素與密集・選擇・獨家配銷策略',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'sheet',
+        blocks: [
           {
-            title: '一、通路長度考量因素（短通路 vs 長通路）',
-            rowHead: '產品特性',
-            cols: [
-              { id: 'short', label: '適合短通路（零／一階）' },
-              { id: 'long', label: '適合長通路（二階以上）' }
-            ],
-            rows: [
-              { label: '體積與重量', values: { short: '大且重（如鋼琴、大型家電）', long: '小且輕（如原子筆、零食）' } },
-              { label: '易腐敗性', values: { short: { text: '高（如生鮮蔬果、鮮乳）', tone: 'amber' }, long: '低（如罐頭、乾貨日用品）' } },
-              { label: '專業性程度', values: { short: '高（須專人解說安裝）', long: '低（顧客可自行選購）' } },
-              { label: '單價水準', values: { short: '偏高', long: '偏低' } }
-            ]
+            kind: 'flowBand',
+            title: '一、常見行銷通路長度（零階～三階）',
+            data: {
+              lanes: [
+                { label: '零階（直接通路）', tone: 'green', nodes: [{ title: '製造商', edge: '直售' }, { title: '最終消費者', sub: '官網直購・工廠直營' }] },
+                { label: '一階通路', tone: 'blue', nodes: [{ title: '製造商' }, { title: '零售商' }, { title: '最終消費者' }] },
+                { label: '二階通路', tone: 'purple', nodes: [{ title: '製造商' }, { title: '批發商' }, { title: '零售商' }, { title: '最終消費者' }] },
+                { label: '三階通路', tone: 'amber', nodes: [{ title: '製造商' }, { title: '代理商' }, { title: '批發商' }, { title: '零售商' }, { title: '最終消費者' }] }
+              ]
+            }
           },
           {
-            title: '二、通路密度策略三種配銷 PK',
-            rowHead: '比較項目',
-            cols: [
-              { id: 'int', label: '密集性（一般性）配銷' },
-              { id: 'sel', label: '選擇性配銷' },
-              { id: 'exc', label: '獨家（專賣性）配銷' }
-            ],
-            rows: [
-              { label: '中間商數量', values: { int: { text: '盡量最多（全面鋪貨）', tone: 'green' }, sel: { text: '挑選合適之部分商家', tone: 'blue' }, exc: { text: '僅 1 個或極少數', tone: 'purple' } } },
-              { label: '控管力與形象', values: { int: '控管力較低・重覆蓋率', sel: '中等・重配合度', exc: { text: '控管力最高・形象強', tone: 'amber' } } },
-              { label: '適合產品', values: { int: '日用品・瓶裝飲料（便利品）', sel: '家電・品牌服飾（選購品）', exc: '限量精品・頂級名車（特殊品）' } }
-            ]
+            kind: 'table',
+            title: '二、通路長度考量因素（短通路 vs 長通路）',
+            table: {
+              rowHead: '產品特性',
+              cols: [
+                { id: 'short', label: '適合短通路（零／一階）' },
+                { id: 'long', label: '適合長通路（二階以上）' }
+              ],
+              rows: [
+                { label: '體積與重量', values: { short: '大且重（如鋼琴、大型家電）', long: '小且輕（如原子筆、零食）' } },
+                { label: '易腐敗性', values: { short: { text: '高（如生鮮蔬果、鮮乳）', tone: 'amber' }, long: '低（如罐頭、乾貨日用品）' } },
+                { label: '專業性程度', values: { short: '高（須專人解說安裝）', long: '低（顧客可自行選購）' } },
+                { label: '單價水準', values: { short: '偏高', long: '偏低' } }
+              ]
+            }
+          },
+          {
+            kind: 'table',
+            title: '三、通路密度策略三種配銷比較',
+            table: {
+              rowHead: '比較項目',
+              cols: [
+                { id: 'int', label: '密集性（一般性）配銷' },
+                { id: 'sel', label: '選擇性配銷' },
+                { id: 'exc', label: '獨家（專賣性）配銷' }
+              ],
+              rows: [
+                { label: '中間商數量', values: { int: { text: '盡量最多（全面鋪貨）', tone: 'green' }, sel: { text: '挑選合適之部分商家', tone: 'blue' }, exc: { text: '僅 1 個或極少數', tone: 'purple' } } },
+                { label: '控管力與形象', values: { int: '控管力較低・重覆蓋率', sel: '中等・重配合度', exc: { text: '控管力最高・形象強', tone: 'amber' } } },
+                { label: '適合產品', values: { int: '日用品・瓶裝飲料（便利品）', sel: '家電・品牌服飾（選購品）', exc: '限量精品・頂級名車（特殊品）' } }
+              ]
+            }
           }
         ]
       }
@@ -283,8 +365,36 @@ window.COMMERCIAL_CHAPTERS.push({
             }
           },
           {
+            kind: 'flowBand',
+            title: '二、推廣策略模式：推式策略 vs 拉式策略',
+            data: {
+              lanes: [
+                {
+                  label: '推式策略（Push）',
+                  tone: 'amber',
+                  sub: '對象＝中間商｜常用＝人員銷售｜適用＝工業品',
+                  nodes: [
+                    { title: '製造商', edge: '人員銷售推銷', tone: 'amber' },
+                    { title: '中間商', edge: '鋪貨推給買家', tone: 'amber' },
+                    { title: '消費者', sub: '被動接觸商品', tone: 'amber' }
+                  ]
+                },
+                {
+                  label: '拉式策略（Pull）',
+                  tone: 'blue',
+                  sub: '對象＝最終消費者｜常用＝廣告／銷售推廣｜適用＝消費品',
+                  nodes: [
+                    { title: '製造商', edge: '廣告促銷吸引', tone: 'blue' },
+                    { title: '消費者', edge: '主動要求購買', tone: 'blue' },
+                    { title: '中間商', sub: '受需求帶動進貨', tone: 'blue' }
+                  ]
+                }
+              ]
+            }
+          },
+          {
             kind: 'table',
-            title: '二、4P（企業視角）↔ 4C（顧客視角）對應',
+            title: '三、4P（企業視角）↔ 4C（顧客視角）對應',
             table: {
               rowHead: '4P（企業）',
               cols: [
@@ -326,6 +436,11 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c6-p09b', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '期望產品', b: '顧客合理期待的品質水準' },
     { id: 'c6-p10', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '附加產品', b: '保固・免費安裝等額外服務' },
     { id: 'c6-p11', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '潛在產品', b: '目前未有・未來可能創新' },
+    { id: 'c6-p11a', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '工業品', b: '投入生產製造活動之設備原料' },
+    { id: 'c6-p11b', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '便利品（消費品）', b: '常買低價・含例行／緊急／衝動品' },
+    { id: 'c6-p11c', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '選購品（消費品）', b: '單價較高・顧客會貨比三家' },
+    { id: 'c6-p11d', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '特殊品（消費品）', b: '具獨特性且昂貴・願專程尋找' },
+    { id: 'c6-p11e', topicId: 'product-levels', unit: 'u6-levels', unitName: '產品五層次', a: '冷門品（非尋求品）', b: '平常無主動購買意願之產品' },
     // u6-plc（只考產品生命週期 PLC）
     { id: 'c6-p12', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: 'PLC 導入期', b: '告知性廣告・經常虧損' },
     { id: 'c6-p13', topicId: 'plc', unit: 'u6-plc', unitName: '產品生命週期 PLC', a: 'PLC 成長期', b: '說服性廣告・利潤衝高點' },
@@ -348,6 +463,7 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c6-p18l', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '專用（附屬）產品訂價', b: '主產品搭專屬配件合算' },
     { id: 'c6-p18m', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '後續產品訂價法', b: '主機平價甚至免費靠耗材賺' },
     { id: 'c6-p18n', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '數量折扣', b: '鼓勵大量購買之降價優惠' },
+    { id: 'c6-p18o', topicId: 'pricing', unit: 'u6-pricing', unitName: '訂價策略', a: '習慣性訂價法', b: '維持長期約定俗成之熟悉價' },
     // u6-channel（只考通路長度與密度）
     { id: 'c6-p19', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '密集性配銷', b: '全面鋪貨・適合日用品' },
     { id: 'c6-p19b', topicId: 'channel-promo', unit: 'u6-channel', unitName: '通路長度與密度', a: '選擇性配銷', b: '精選門市・適合選購家電' },
@@ -359,6 +475,8 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c6-p23c', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '直效行銷', b: 'EDM/簡訊/型錄精準溝通' },
     { id: 'c6-p23d', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '銷售推廣', b: '短期折價券・贈品・抽獎' },
     { id: 'c6-p24', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '公共關係', b: '新聞曝光・塑造正面形象' },
+    { id: 'c6-p23e', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '推式策略（Push）', b: '對中間商人員銷售・適用工業品' },
+    { id: 'c6-p23f', topicId: 'promo-4c', unit: 'u6-promo', unitName: '促銷組合五工具', a: '拉式策略（Pull）', b: '對消費者打廣告促銷・適用消費品' },
     // u6-4c（只考 4P ↔ 4C）
     { id: 'c6-p21a', topicId: 'promo-4c', unit: 'u6-4c', unitName: '4P ↔ 4C 對應', a: '4P 的 Product（產品）', b: '4C 的顧客需求（Needs）' },
     { id: 'c6-p21b', topicId: 'promo-4c', unit: 'u6-4c', unitName: '4P ↔ 4C 對應', a: '4P 的 Price（價格）', b: '4C 的顧客成本（Cost）' },

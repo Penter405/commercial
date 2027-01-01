@@ -78,25 +78,41 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: '3s',
       shortTitle: '3S 原則',
-      title: '連鎖經營 3S 三支柱圖',
+      title: '連鎖經營 3S 三支柱',
       subtitle: '簡單化・專業化・標準化（3S 原則）',
       mnemonic: '簡（手冊流程）・專（總部分工）・標（CIS / SOP / 中央廚房）',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'splitPills',
+        groups: [
           {
-            rowHead: '3S 原則',
-            cols: [
-              { id: 'eng', label: '英文' },
-              { id: 'goal', label: '核心精神' },
-              { id: 'tool', label: '常用做法' },
-              { id: 'ex', label: '舉例' }
-            ],
-            rows: [
-              { label: '簡單化', values: { eng: 'Simplification', goal: { text: '化繁為簡', tone: 'blue' }, tool: '工作手冊・簡化作業程序', ex: '圖解沖泡比例表讓新人快速上手' } },
-              { label: '專業化', values: { eng: 'Specialization', goal: { text: '職能分工', tone: 'green' }, tool: '總部與門市分工・教育訓練', ex: '內場製餐與外場收銀各司其職' } },
-              { label: '標準化', values: { eng: 'Standardization', goal: { text: '品質一致', tone: 'purple' }, tool: 'CIS 企業識別・SOP・中央廚房', ex: '全國分店統一制服裝潢與配方' } }
+            title: '簡單化 Simplification',
+            badge: '化繁為簡',
+            tone: 'blue',
+            sub: '降低作業難度，讓新人快速上手',
+            items: [
+              { title: '工作手冊與圖解', desc: '把複雜步驟簡化為清楚的作業指引。', example: '圖解沖泡比例表讓工讀生不靠經驗也能做對。' },
+              { title: '縮減不必要流程', desc: '減少重複操作與人工判斷，降低出錯率。' }
+            ]
+          },
+          {
+            title: '專業化 Specialization',
+            badge: '職能分工',
+            tone: 'green',
+            sub: '總部與門市、內場與外場各司其職',
+            items: [
+              { title: '總部分工支援', desc: '採購、行銷、研發、稽核交由總部專業部門統籌。' },
+              { title: '門市專注服務', desc: '現場人員專注執行銷售與顧客接待，配合教育訓練。', example: '內場製餐與外場收銀明確分工。' }
+            ]
+          },
+          {
+            title: '標準化 Standardization',
+            badge: '品質一致',
+            tone: 'purple',
+            sub: '確保不同分店呈現一致品牌形象與品質',
+            items: [
+              { title: 'CIS 企業識別系統', desc: '統一標誌、配色、制服與店鋪裝潢規範。' },
+              { title: 'SOP 與中央廚房', desc: '統一標準作業流程、食材規格與中央廚房配送。', example: '全國分店配方、份量與服務話術一致。' }
             ]
           }
         ]
@@ -152,18 +168,36 @@ window.COMMERCIAL_CHAPTERS.push({
       title: '微型企業籌設三階段 & 營運計畫書六要素',
       subtitle: '員工（不含負責人）未滿 5 人之企業發展三階段',
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'stepTimeline',
+        stages: [
           {
-            rowHead: '階段',
-            cols: [
-              { id: 'focus', label: '核心目標' },
-              { id: 'tasks', label: '主要工作內容' }
-            ],
-            rows: [
-              { label: '1. 創業評估階段', values: { focus: { text: '盤點適不適合', tone: 'blue' }, tasks: '評估抗壓能力、專業技能、個人特質與可用資金資源' } },
-              { label: '2. 創業準備階段', values: { focus: { text: '擬定計畫與登記', tone: 'amber' }, tasks: '選址、辦理登記並撰寫營運計畫書（摘要・基本資料・市場分析・經營模式・財務預估・總結附錄）' } },
-              { label: '3. 創業營運階段', values: { focus: { text: '執行與動態修正', tone: 'green' }, tasks: '落實行銷、品質與財務控管，並依顧客回饋彈性調整經營' } }
+            step: '1',
+            title: '創業評估階段',
+            goal: '盤點適不適合',
+            tone: 'blue',
+            points: [
+              '檢視個人特質、抗壓能力與創業動機',
+              '盤點專業技能、人脈及可用資金與資源'
+            ]
+          },
+          {
+            step: '2',
+            title: '創業準備階段',
+            goal: '擬定計畫與登記',
+            tone: 'amber',
+            points: [
+              '商圈評估與選址、辦理商業或公司登記',
+              '撰寫營運計畫書六大要素：① 計畫摘要 ② 基本資料 ③ 市場分析 ④ 經營模式 ⑤ 財務預估 ⑥ 總結與附錄'
+            ]
+          },
+          {
+            step: '3',
+            title: '創業營運階段',
+            goal: '執行與動態修正',
+            tone: 'green',
+            points: [
+              '落實日常行銷、服務品質與現金流財務控管',
+              '依據顧客回饋與業績指標彈性調整商品與策略'
             ]
           }
         ]

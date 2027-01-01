@@ -145,44 +145,37 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'evolution-prod',
       shortTitle: '產銷與經濟演進',
-      title: '產銷經營五時期 & 商業價值四時期對照表',
+      title: '產銷經營五時期 & 商業價值四時期',
       subtitle: '產銷經營五時期與經濟價值四時期',
       mnemonic: '手工業分離「消」費・茅舍分離「銷」售・工廠誕生「複式簿記」',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'sheet',
+        blocks: [
           {
-            title: '一、產銷經營五時期',
-            rowHead: '時期',
-            cols: [
-              { id: 'time', label: '年代' },
-              { id: 'sep', label: '關鍵特徵' },
-              { id: 'milestone', label: '代表制度／產物' }
-            ],
-            rows: [
-              { label: '家庭生產', values: { time: '早期', sep: { text: '產・消合一', tone: 'gray' }, milestone: '自給自足・多餘物物交換' } },
-              { label: '手工業生產', values: { time: '5～15 世紀', sep: { text: '產「消」分離', tone: 'blue' }, milestone: '出現類似「同業公會」' } },
-              { label: '茅舍生產', values: { time: '16～17 世紀', sep: { text: '產「銷」分離', tone: 'purple' }, milestone: '商人供料包銷・工廠前身' } },
-              { label: '工廠生產', values: { time: '18 世紀', sep: { text: '機器專業分工', tone: 'amber' }, milestone: '誕生「複式簿記」制度' } },
-              { label: '現代化生產', values: { time: '19 世紀後', sep: { text: '多角化・客製化', tone: 'green' }, milestone: '公司組織大量出現' } }
-            ]
+            kind: 'stepTimeline',
+            title: '一、產銷經營五時期演進',
+            data: {
+              stages: [
+                { step: '1', title: '家庭生產', time: '早期', goal: '產・消合一', tone: 'gray', points: ['自給自足，偶有多餘物品進行物物交換。'] },
+                { step: '2', title: '手工業生產', time: '5～15 世紀', goal: '產「消」分離', tone: 'blue', points: ['工匠專業製作賣給顧客，出現類似「同業公會」組織。'] },
+                { step: '3', title: '茅舍生產', time: '16～17 世紀', goal: '產「銷」分離', tone: 'purple', points: ['商人供應原料並包銷成品，為工廠制度前身。'] },
+                { step: '4', title: '工廠生產', time: '18 世紀', goal: '機器專業分工', tone: 'amber', points: ['工業革命大量生產，誕生「複式簿記」制度。'] },
+                { step: '5', title: '現代化生產', time: '19 世紀後', goal: '多角化・客製化', tone: 'green', points: ['大規模公司組織出現，重視品牌與差異化服務。'] }
+              ]
+            }
           },
           {
+            kind: 'stepTimeline',
             title: '二、商業（經濟）價值四時期',
-            rowHead: '時期',
-            cols: [
-              { id: 'lv', label: '產業層級' },
-              { id: 'prod', label: '生產／產品特色' },
-              { id: 'val', label: '訴求與附加價值' },
-              { id: 'ex', label: '舉例' }
-            ],
-            rows: [
-              { label: '農業經濟', values: { lv: '第一級', prod: '原始生產・初級品', val: { text: '自給自足（低價值）', tone: 'gray' }, ex: '種稻自食' } },
-              { label: '工業經濟', values: { lv: '第二級', prod: '形式生產・標準化', val: { text: '重視功能（中）', tone: 'blue' }, ex: '量產素色制服' } },
-              { label: '服務業經濟', values: { lv: '第三級', prod: '勞務生產・客製化', val: { text: '重視品質（中高）', tone: 'purple' }, ex: '量身訂製西裝' } },
-              { label: '體驗經濟', values: { lv: '第四級', prod: '豐富顧客個性感受', val: { text: '重視體驗（高價值）', tone: 'green' }, ex: '觀光工廠 DIY' } }
-            ]
+            data: {
+              stages: [
+                { step: 'I', title: '農業經濟（第一級）', goal: '自給自足・低價值', tone: 'gray', points: ['原始生產・初級產品。'], example: '種稻自食' },
+                { step: 'II', title: '工業經濟（第二級）', goal: '重視功能・中價值', tone: 'blue', points: ['形式生產・標準化量產。'], example: '量產素色制服' },
+                { step: 'III', title: '服務業經濟（第三級）', goal: '重視品質・中高價值', tone: 'purple', points: ['勞務生產・客製化服務。'], example: '量身訂製西裝' },
+                { step: 'IV', title: '體驗經濟（第四級）', goal: '重視體驗・高價值', tone: 'green', points: ['創造難忘的顧客個性化感受。'], example: '觀光工廠 DIY 體驗' }
+              ]
+            }
           }
         ]
       }
@@ -380,28 +373,18 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'csr',
       shortTitle: 'CSR 四層判斷',
-      title: 'CSR 四層責任判斷速查表（最容易考「倫理 vs 自由裁量」）',
+      title: 'CSR 四層責任金字塔（由基礎到最高）',
       subtitle: '經濟・法律・倫理・自由裁量四層責任比較',
       mnemonic: '經濟（錢）・法律（法）・倫理（社會期待）・自由裁量（自願行善）',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
-          {
-            rowHead: '責任層級',
-            cols: [
-              { id: 'nature', label: '性質' },
-              { id: 'key', label: '判斷關鍵' },
-              { id: 'law', label: '違法了嗎？' },
-              { id: 'blame', label: '沒做會被譴責？' }
-            ],
-            rows: [
-              { label: '1. 經濟責任', values: { nature: '最基本生存', key: '金錢・報酬・利潤', law: '不涉及', blame: '倒閉失業' } },
-              { label: '2. 法律責任', values: { nature: { text: '義務性', tone: 'blue' }, key: '法律規範（標示/勞基）', law: { text: '✓ 觸法違法', tone: 'red' }, blame: { text: '✓ 受法律制裁', tone: 'red' } } },
-              { label: '3. 倫理責任', values: { nature: { text: '被動回應', tone: 'amber' }, key: '道德與社會期待', law: { text: '✕ 沒違法', tone: 'green' }, blame: { text: '✓ 易被社會譴責', tone: 'red' } } },
-              { label: '4. 自由裁量', values: { nature: { text: '主動自願', tone: 'green' }, key: '公益・增進社會福祉', law: { text: '✕ 沒違法', tone: 'green' }, blame: { text: '✕ 不會被譴責', tone: 'green' } } }
-            ]
-          }
+        type: 'layerStack',
+        shape: 'pyramid',
+        layers: [
+          { short: '4. 自由裁量', badge: '主動自願', tone: 'green', hex: '#059669', title: '自由裁量責任（最高層）', desc: '為公益與社會福祉主動行善。沒違法、沒做不會被社會譴責。', example: '捐助偏鄉獎學金・認養森林生態。' },
+          { short: '3. 倫理責任', badge: '被動回應', tone: 'amber', hex: '#d97706', title: '倫理責任', desc: '符合道德與社會期待。沒違法，但沒做到容易被社會譴責。', example: '採用動物友善原料・減少過度包裝。' },
+          { short: '2. 法律責任', badge: '義務性', tone: 'blue', hex: '#2563eb', title: '法律責任', desc: '遵守國家法規（標示・勞基・環保）。違反即觸法並受法律制裁。', example: '依法投保勞保・正確標示食品成分。' },
+          { short: '1. 經濟責任', badge: '最基本生存', tone: 'gray', hex: '#64748b', title: '經濟責任（基石）', desc: '創造利潤、維持營運、提供報酬與就業機會。做不到可能倒閉失業。', example: '穩定獲利・準時發薪與配息。' }
         ]
       }
     },

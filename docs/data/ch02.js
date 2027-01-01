@@ -14,35 +14,63 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'entrepreneur',
       shortTitle: '特質與角色',
-      title: '企業家精神：五大特質與五大角色',
-      subtitle: '內在人格特質與對外組織角色（兩欄獨立對照）',
+      title: '企業家精神：五大特質、五大角色、熊彼得創新說與社會貢獻',
+      subtitle: '內在特質與組織角色各自獨立，並涵蓋創新五模式與三大社會貢獻',
       hot: true,
       diagram: {
         type: 'sheet',
         blocks: [
           {
-            kind: 'table',
-            title: '五大特質與五大角色對照表',
-            badge: '兩欄獨立',
-            table: {
-              rowHead: '項次',
-              cols: [
-                { id: 'trait', label: '人格特質（個性）' },
-                { id: 'role', label: '組織角色（功能）' }
+            kind: 'splitPills',
+            title: '一、五大特質 vs 五大角色（各自獨立清單）',
+            data: {
+              groups: [
+                {
+                  title: '人格特質（內在個性）',
+                  badge: '5 項',
+                  tone: 'blue',
+                  sub: '創業者本身具備的心理與行為傾向',
+                  items: [
+                    { title: '自主性', desc: '具高度決策與主導權，能獨立拍板並整合資源執行計畫。' },
+                    { title: '預警性（前瞻性）', desc: '敏銳洞察環境變化與潛在商機，提前布局因應策略。' },
+                    { title: '競爭積極性', desc: '面對市場競爭態度進取、企圖心強，持續創造新價值。' },
+                    { title: '風險承擔性', desc: '願面對不確定性與挑戰，勇於承擔結果並化解危機。' },
+                    { title: '創新性', desc: '突破既有框架，持續嘗試新點子、新產品或新營運模式。' }
+                  ]
+                },
+                {
+                  title: '組織角色（對外與對內功能）',
+                  badge: '5 項',
+                  tone: 'green',
+                  sub: '企業家對組織、夥伴與社會扮演的職責',
+                  items: [
+                    { title: '決策者（仲裁者）', desc: '決定企業發展方向，並排解內部衝突與歧見。' },
+                    { title: '資源整合者', desc: '有效統籌資金、人力、技術與資訊等各項資源。' },
+                    { title: '資訊傳遞者', desc: '負責內外部情報交流，並與產業或政府溝通政策。' },
+                    { title: '人際關係維繫者', desc: '擔任聯絡與協商窗口，維護客戶、供應商及夥伴關係。' },
+                    { title: '公益者', desc: '落實社會責任，回饋社區與關注環境永續。' }
+                  ]
+                }
               ],
-              rows: [
-                { label: '1', values: { trait: { text: '自主性（獨立掌握決定權）', tone: 'blue' }, role: { text: '決策者／仲裁者（拍板方向・化解歧見）', tone: 'green' } } },
-                { label: '2', values: { trait: { text: '預警性／前瞻性（提前察覺變化）', tone: 'blue' }, role: { text: '資源整合者（統籌資金人力技術）', tone: 'green' } } },
-                { label: '3', values: { trait: { text: '競爭積極性（主動搶先機）', tone: 'blue' }, role: { text: '資訊傳遞者（內外溝通政策情報）', tone: 'green' } } },
-                { label: '4', values: { trait: { text: '風險承擔性（面對不確定負責）', tone: 'blue' }, role: { text: '人際關係維繫者（聯絡協商夥伴）', tone: 'green' } } },
-                { label: '5', values: { trait: { text: '創新性（新點子・新模式）', tone: 'blue' }, role: { text: '公益者（回饋社會與環境）', tone: 'green' } } }
-              ],
-              note: '左右兩欄彼此獨立，僅並列呈現，非一對一對應關係。'
+              note: '以上兩欄各自獨立，僅並列整理，非一對一對應關係。'
             }
           },
           {
             kind: 'cards',
-            title: '企業家對社會的三大貢獻',
+            title: '二、熊彼得五種創新模式',
+            badge: '知識延伸',
+            tone: 'purple',
+            items: [
+              { badge: '1', tone: 'purple', color: 'var(--link-4)', title: '新產品', desc: '推出過去未曾出現的全新商品或服務。' },
+              { badge: '2', tone: 'purple', color: 'var(--link-4)', title: '新技術', desc: '導入新的生產工法、製程或數位技術。' },
+              { badge: '3', tone: 'purple', color: 'var(--link-4)', title: '新市場', desc: '開拓原本尚未開發的新客群或地區市場。' },
+              { badge: '4', tone: 'purple', color: 'var(--link-4)', title: '新原料', desc: '採用替代性原料或新能源來投入生產。' },
+              { badge: '5', tone: 'purple', color: 'var(--link-4)', title: '新產業組織', desc: '建立新的商業組織形式或平台媒合架構。' }
+            ]
+          },
+          {
+            kind: 'cards',
+            title: '三、企業家對社會的三大貢獻',
             items: [
               { badge: '商品服務', title: '提升生活品質', desc: '生產優良產品、提供便利優質服務。' },
               { badge: '就業安定', title: '創造就業機會', desc: '提供工作崗位，促進社會穩定與家庭所得。' },
@@ -59,65 +87,73 @@ window.COMMERCIAL_CHAPTERS.push({
       subtitle: '區分「工作性質」與「工作型態」兩組獨立分類，並完整比較網路開業平台方與經營者的收入模式',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'sheet',
+        blocks: [
           {
-            title: '表一：SOHO 族依「工作性質」分類（做什麼專業內容）',
-            badge: '4 種專長取向',
-            rowHead: '工作性質',
-            cols: [
-              { id: 'core', label: '核心能力與工作內容' },
-              { id: 'ex', label: '舉例' }
-            ],
-            rows: [
-              { label: '創意型 SOHO', values: { core: { text: '運用設計美感、發想與創作能力執行企劃或產出作品', tone: 'purple' }, ex: '品牌視覺設計・影音剪輯・商業插畫' } },
-              { label: '資訊型 SOHO', values: { core: { text: '具備程式撰寫、軟硬體整合與網路系統維運專長', tone: 'blue' }, ex: '網站前後端開發・App 開發・系統維護' } },
-              { label: '諮詢型 SOHO', values: { core: { text: '憑藉特定領域專業知識與經驗，提供顧問建議或輔導', tone: 'green' }, ex: '財務稅務顧問・職涯諮詢・企業診斷' } },
-              { label: '業務型 SOHO', values: { core: { text: '以商品或服務的推廣、客戶開發及媒合簽約為核心', tone: 'amber' }, ex: '保險理財規劃・不動產仲介・代理推廣' } }
-            ],
-            note: '分類重點：依「工作性質」著重專業技能領域（例如創意型設計或資訊型寫程式），與以下「工作型態」屬於兩條彼此獨立的分類軸，不可混為一談。'
+            kind: 'mindTree',
+            title: '一、SOHO 族兩種獨立分類方式',
+            badge: '雙軸分開看',
+            tone: 'purple',
+            data: {
+              root: 'SOHO（家庭辦公室／小型居家辦公）',
+              rootSub: '以下兩條分類軸彼此獨立，可交叉組合',
+              branches: [
+                {
+                  title: '依「工作性質」分類',
+                  badge: '4 種專長',
+                  tone: 'blue',
+                  sub: '看從事哪一類專業內容',
+                  children: [
+                    { title: '創意型 SOHO', desc: '運用設計美感、發想與創作能力執行企劃或產出作品', example: '品牌視覺設計・影音剪輯・商業插畫', tone: 'blue' },
+                    { title: '資訊型 SOHO', desc: '具備程式撰寫、軟硬體整合與網路系統維運專長', example: '網站開發・App 製作・系統維護', tone: 'blue' },
+                    { title: '諮詢型 SOHO', desc: '憑藉特定領域專業知識與經驗提供顧問建議或輔導', example: '財稅顧問・職涯諮詢・企業診斷', tone: 'blue' },
+                    { title: '業務型 SOHO', desc: '以商品或服務推廣、客戶開發及媒合簽約為核心', example: '保險規劃・不動產仲介・代理銷售', tone: 'blue' }
+                  ]
+                },
+                {
+                  title: '依「工作型態（自主程度）」分類',
+                  badge: '4 種僱傭關係',
+                  tone: 'purple',
+                  sub: '看有沒有聘人、有沒有正職與僱傭關係',
+                  children: [
+                    { title: '創業型 SOHO', badge: '有聘少數員工', desc: '自行創業並聘僱少數員工（常見為 10 人以下），須負責團隊管理與損益', example: '5 人設計工作室・小型軟體團隊', tone: 'purple' },
+                    { title: '自雇型 SOHO', badge: '一人工作室', desc: '未聘請員工，身兼經營者與執行者，獨立接案自負盈虧，自主度最高', example: '獨立攝影師・專職自由譯者', tone: 'purple' },
+                    { title: '兼差型 SOHO', badge: '下班兼差', desc: '另有正職工作，利用下班或假日額外接案增加收入，風險較低', example: '平日任職行政・週末接案做簡報', tone: 'purple' },
+                    { title: '在職型 SOHO', badge: '遠端受僱', desc: '受僱於特定企業並領固定薪資，採遠距連線居家辦公（又稱受雇型）', example: '遠端全職工程師・居家線上客服', tone: 'purple' }
+                  ]
+                }
+              ],
+              note: 'SOHO 優缺點：優點＝工時地點彈性、省通勤成本、依專長發展；缺點＝收入較不穩定、缺乏企業福利與團隊支援、須高度自律。\n相似名詞：自由工作者（Freelancer，無長期固定雇主按件計酬）／斜槓族（Slasher，同時具備兩項以上專業身分）／宅經濟（居家工作與居家消費帶動之商機）。'
+            }
           },
           {
-            title: '表二：SOHO 族依「工作型態（自主程度）」分類（僱傭與營運方式）',
-            badge: '4 種僱傭關係',
-            rowHead: '工作型態',
-            cols: [
-              { id: 'rel', label: '僱傭關係與人數規模' },
-              { id: 'feature', label: '營運模式與主要特徵' },
-              { id: 'ex', label: '舉例' }
-            ],
-            rows: [
-              { label: '創業型 SOHO', values: { rel: { text: '自行創業・聘有少數員工（常為 10 人以下）', tone: 'purple' }, feature: '具備小型企業規模，須負責團隊管理與損益', ex: '5 人設計工作室・小型軟體開發團隊' } },
-              { label: '自雇型 SOHO', values: { rel: { text: '未聘請員工・一人身兼經營者與執行者', tone: 'blue' }, feature: '獨立向客戶承接案件並自負盈虧，營運自主度最高', ex: '獨立接案攝影師・專職自由譯者' } },
-              { label: '兼差型 SOHO', values: { rel: { text: '另有正職工作・利用下班或假日額外接案', tone: 'green' }, feature: '正職之外增加第二份收入，風險較全職接案低', ex: '平日任職公司行政・週末接案設計簡報' } },
-              { label: '在職型 SOHO', values: { rel: { text: '受僱於特定企業・以遠距連線方式居家辦公', tone: 'amber' }, feature: '本質上屬受僱員工（受雇型），領取公司固定薪資', ex: '遠端全職工程師・居家線上客服專員' } }
-            ],
-            note: 'SOHO 優缺點：優點為工時地點彈性、省通勤成本、依興趣專長發展；缺點為收入起伏較大、缺乏企業福利保障與團隊支援、須高度自律。\n相似名詞區分：自由工作者（Freelancer，無長期固定雇主、按件計酬）／斜槓族（Slasher，同時具備兩項以上專業身分）／宅經濟（居家工作與居家消費帶動的商機）。'
-          },
-          {
-            title: '表三：網路開業型態、扮演角色與收入來源總表',
+            kind: 'table',
+            title: '二、網路開業型態、扮演角色與收入來源總表',
             badge: '平台方 vs 經營者／創作者',
-            rowHead: '開業型態',
-            cols: [
-              { id: 'role', label: '扮演角色' },
-              { id: 'rev', label: '主要收入來源' },
-              { id: 'desc', label: '運作模式說明' }
-            ],
-            rows: [
-              { label: '入口網站經營', values: { role: '網站平台方', rev: { text: '廠商廣告費', tone: 'blue' }, desc: '彙整搜尋引擎、即時資訊與分類內容吸引流量，向廠商收取版位廣告費' } },
-              { label: '網路商店（開店平台）', values: { role: '系統平台方', rev: { text: '廠商廣告費・部分收成交手續費／管理費', tone: 'purple' }, desc: '架設整合式電商交易系統，提供商家進駐開店並處理金流物流串接' } },
-              { label: '網路商店（開設商店）', values: { role: '商店賣家／品牌', rev: { text: '銷貨收入・部分收會員費', tone: 'green' }, desc: '自行建置官網或租用平台開店販售商品，並可透過付費會員制度經營回購' } },
-              { label: '網路拍賣（拍賣平台）', values: { role: '拍賣平台方', rev: { text: '廠商廣告費・部分收成交手續費／刊登費', tone: 'purple' }, desc: '提供買賣雙方競標或直購媒合空間，依成交金額抽成或收取商品刊登費' } },
-              { label: '網路拍賣（拍賣賣家）', values: { role: '個人／商家賣家', rev: { text: '銷貨收入', tone: 'green' }, desc: '利用拍賣網站上架新品或二手物，透過競價或直購完成交易賺取貨款' } },
-              { label: '社群網站（社群平台）', values: { role: '社群平台方', rev: { text: '廠商廣告費・部分收會員費', tone: 'blue' }, desc: '打造即時互動與內容分享空間，向投放精準廣告的廠商收費或推出付費會員功能' } },
-              { label: '社群專頁／意見領袖', values: { role: '網紅・網美・KOL', rev: { text: '業配費等商業合作報酬', tone: 'amber' }, desc: '經營社群累積追蹤者與影響力，接受廠商委託置入或開箱推薦商品' } },
-              { label: '線上遊戲經營', values: { role: '遊戲營運商', rev: { text: '銷貨收入（軟體／遊玩權限／點數／虛擬寶物）', tone: 'green' }, desc: '採軟體買斷、點數扣時或免費遊玩搭售虛擬寶物與商城道具等方式獲利' } },
-              { label: '網路直播（直播平台）', values: { role: '直播平台方', rev: { text: '廠商廣告費・觀眾贊助費・頻道訂閱費', tone: 'purple' }, desc: '建置低延遲影音串流系統與打賞／訂閱機制，收款後依約定比例分潤予創作者' } },
-              { label: '網路直播（直播主）', values: { role: '直播創作者／帶貨主', rev: { text: '與平台分潤（贊助／訂閱）・業配費・直播銷貨收入', tone: 'amber' }, desc: '開播互動累積粉絲以獲打賞訂閱分潤，並可接廠商合作或在直播中直接銷售商品' } },
-              { label: '影音／Podcast（平台）', values: { role: '內容平台方', rev: { text: '廠商廣告費・觀眾贊助費・頻道訂閱費・會員費', tone: 'purple' }, desc: '提供影音或音頻節目的託管、推播與無廣告付費訂閱會員服務' } },
-              { label: '影音／Podcast（創作者）', values: { role: 'YouTuber／Podcaster', rev: { text: '與平台分潤・業配費・觀眾抖內（贊助）', tone: 'amber' }, desc: '製作影音或音頻節目累積固定受眾，結合平台廣告分潤、工商置入與粉絲打賞' } }
-            ],
-            note: '網路開業核心優勢：可大幅節省實體店面租金、水電與現場人力成本，並突破地域與營業時間限制，觸及更多跨區客群。\n重要名詞辨析：網紅／網美（在網路擁有高人氣與話題度者）／KOL（關鍵意見領袖，具備特定領域影響力、能帶動受眾消費決策者）／業配（廠商付費請創作者置入或體驗推廣商品）／抖內（Donate，觀眾自願金錢贊助創作者）／Podcast（可線上收聽與訂閱下載的音頻節目，製作者稱 Podcaster）。'
+            tone: 'green',
+            table: {
+              rowHead: '開業型態',
+              cols: [
+                { id: 'role', label: '扮演角色' },
+                { id: 'rev', label: '主要收入來源' },
+                { id: 'desc', label: '運作模式說明' }
+              ],
+              rows: [
+                { label: '入口網站經營', values: { role: '網站平台方', rev: { text: '廠商廣告費', tone: 'blue' }, desc: '彙整搜尋引擎、即時資訊與分類內容吸引流量，向廠商收取版位廣告費' } },
+                { label: '網路商店（開店平台）', values: { role: '系統平台方', rev: { text: '廠商廣告費・部分收成交手續費／管理費', tone: 'purple' }, desc: '架設整合式電商交易系統，提供商家進駐開店並處理金流物流串接' } },
+                { label: '網路商店（開設商店）', values: { role: '商店賣家／品牌', rev: { text: '銷貨收入・部分收會員費', tone: 'green' }, desc: '自行建置官網或租用平台開店販售商品，並可透過付費會員制度經營回購' } },
+                { label: '網路拍賣（拍賣平台）', values: { role: '拍賣平台方', rev: { text: '廠商廣告費・部分收成交手續費／刊登費', tone: 'purple' }, desc: '提供買賣雙方競標或直購媒合空間，依成交金額抽成或收取商品刊登費' } },
+                { label: '網路拍賣（拍賣賣家）', values: { role: '個人／商家賣家', rev: { text: '銷貨收入', tone: 'green' }, desc: '利用拍賣網站上架新品或二手物，透過競價或直購完成交易賺取貨款' } },
+                { label: '社群網站（社群平台）', values: { role: '社群平台方', rev: { text: '廠商廣告費・部分收會員費', tone: 'blue' }, desc: '打造即時互動與內容分享空間，向投放精準廣告的廠商收費或推出付費會員功能' } },
+                { label: '社群專頁／意見領袖', values: { role: '網紅・網美・KOL', rev: { text: '業配費等商業合作報酬', tone: 'amber' }, desc: '經營社群累積追蹤者與影響力，接受廠商委託置入或開箱推薦商品' } },
+                { label: '線上遊戲經營', values: { role: '遊戲營運商', rev: { text: '銷貨收入（軟體／遊玩權限／點數／虛擬寶物）', tone: 'green' }, desc: '採軟體買斷、點數扣時或免費遊玩搭售虛擬寶物與商城道具等方式獲利' } },
+                { label: '網路直播（直播平台）', values: { role: '直播平台方', rev: { text: '廠商廣告費・觀眾贊助費・頻道訂閱費', tone: 'purple' }, desc: '建置低延遲影音串流系統與打賞／訂閱機制，收款後依約定比例分潤予創作者' } },
+                { label: '網路直播（直播主）', values: { role: '直播創作者／帶貨主', rev: { text: '與平台分潤（贊助／訂閱）・業配費・直播銷貨收入', tone: 'amber' }, desc: '開播互動累積粉絲以獲打賞訂閱分潤，並可接廠商合作或在直播中直接銷售商品' } },
+                { label: '影音／Podcast（平台）', values: { role: '內容平台方', rev: { text: '廠商廣告費・觀眾贊助費・頻道訂閱費・會員費', tone: 'purple' }, desc: '提供影音或音頻節目的託管、推播與無廣告付費訂閱會員服務' } },
+                { label: '影音／Podcast（創作者）', values: { role: 'YouTuber／Podcaster', rev: { text: '與平台分潤・業配費・觀眾抖內（贊助）', tone: 'amber' }, desc: '製作影音或音頻節目累積固定受眾，結合平台廣告分潤、工商置入與粉絲打賞' } }
+              ],
+              note: '網路開業優勢：節省店面租金、水電與現場人力成本，突破地域與時間限制接觸更多客群。\n名詞辨析：網紅／網美（具網路知名度者）／KOL（關鍵意見領袖，能影響受眾消費決策者）／業配（廠商付費合作推廣）／抖內（Donate，觀眾自願贊助）／Podcast（線上音頻節目，製作者稱 Podcaster）。'
+            }
           }
         ]
       }
@@ -125,73 +161,200 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'risks',
       shortTitle: '創業風險',
-      title: '創業風險內外差異表 & 雙環總覽',
+      title: '創業風險分類：外部環境風險 vs 內部管理風險',
       subtitle: '外部環境風險（不可直控）與內部管理風險（可改善）',
       mnemonic: '外部不可控（市場・法律・災害）／內部可管理改善（經營・資金・合夥）',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'splitPills',
+        groups: [
           {
-            rowHead: '風險類型',
-            cols: [
-              { id: 'side', label: '內／外部' },
-              { id: 'cause', label: '主要成因' },
-              { id: 'ex', label: '原創情境' },
-              { id: 'ctrl', label: '企業可控度' }
-            ],
-            rows: [
-              { label: '市場風險', values: { side: { text: '外部風險', tone: 'red' }, cause: '景氣波動・需求改變・競爭飽和', ex: '同業大量湧入造成價格戰', ctrl: { text: '低（需順勢應變）', tone: 'amber' } } },
-              { label: '法律風險', values: { side: { text: '外部風險', tone: 'red' }, cause: '政策與法規修正', ex: '環保新規要求全面更換包材', ctrl: { text: '低（須合規調整）', tone: 'amber' } } },
-              { label: '災害風險', values: { side: { text: '外部風險', tone: 'red' }, cause: '天災・疫病・火災・職災', ex: '颱風地震導致物流停擺', ctrl: { text: '低（可投保轉嫁）', tone: 'amber' } } },
-              { label: '經營風險', values: { side: { text: '內部風險', tone: 'blue' }, cause: '管理不善・技術不足・策略失誤', ex: '人員流動率過高影響品質', ctrl: { text: '高（可優化制度）', tone: 'green' } } },
-              { label: '資金風險', values: { side: { text: '內部風險', tone: 'blue' }, cause: '現金周轉失靈・財務配置不當', ex: '帳款收不回導致發薪困難', ctrl: { text: '高（加強財控）', tone: 'green' } } },
-              { label: '合夥風險', values: { side: { text: '內部風險', tone: 'blue' }, cause: '團隊理念不合・權責不清', ex: '創辦人意見歧異而拆夥', ctrl: { text: '高（明定契約）', tone: 'green' } } }
+            title: '外部風險（外在環境）',
+            badge: '可控度低',
+            tone: 'red',
+            sub: '企業無法直接決定，須順勢應變或投保轉嫁',
+            items: [
+              { title: '市場風險', badge: '不可直控', tone: 'red', desc: '景氣波動、消費需求改變或競爭者大量湧入致市場飽和。', example: '同業密集展店引發價格戰。' },
+              { title: '法律風險', badge: '須合規', tone: 'amber', desc: '政府政策、稅制或產業法規突然修正提高遵循成本。', example: '環保新規要求全面改用可分解包材。' },
+              { title: '災害風險', badge: '可投保', tone: 'amber', desc: '天災、疫病、火災或職災造成人員傷亡與營運中斷。', example: '強震與颱風導致倉儲與物流停擺。' }
+            ]
+          },
+          {
+            title: '內部風險（自身管理）',
+            badge: '可控度高',
+            tone: 'blue',
+            sub: '可透過制度設計、財務控管與溝通協商加以改善',
+            items: [
+              { title: '經營風險', badge: '優化管理', tone: 'green', desc: '管理不善、技術能力不足、決策或行銷策略失誤。', example: '人員流動率過高使服務品質不穩。' },
+              { title: '資金風險', badge: '強化財控', tone: 'green', desc: '現金周轉失靈、應收帳款收不回或財務槓桿過高。', example: '客戶拖欠貨款造成發薪困難。' },
+              { title: '合夥風險', badge: '明定契約', tone: 'green', desc: '創辦團隊理念不合、權責與利潤分配不清。', example: '股東意見歧異導致中途拆夥。' }
             ]
           }
-        ]
+        ],
+        note: '常見風險因應方式：風險規避（避開高風險業務）、風險降低／控制（加強預防與內控）、風險自留（小額損失自行承擔）、風險移轉（投保企業保險轉嫁給保險人）。'
       }
     },
     {
       id: 'insurance',
       shortTitle: '企業保險',
-      title: '保險四大關係人 & 保險分類對照表',
-      subtitle: '保險四大關係人與財產／人身保險分類',
+      title: '企業保險：四大關係人・財產與人身保險完整分類樹',
+      subtitle: '涵蓋財產保險 5 大類、人身保險 4 大類＋職災保險、兩大責任險與賠償限額',
+      hot: true,
       diagram: {
         type: 'sheet',
         blocks: [
           {
-            kind: 'table',
-            title: '保險契約四大關係人',
-            table: {
-              rowHead: '角色',
-              cols: [
-                { id: 'duty', label: '權利／義務' },
-                { id: 'ex', label: '常見例子' }
+            kind: 'flowBand',
+            title: '一、保險契約四大關係人關係圖',
+            badge: '得互為同一人',
+            tone: 'blue',
+            data: {
+              lanes: [
+                {
+                  label: '契約與資金流',
+                  tone: 'amber',
+                  sub: '誰訂約繳錢 → 誰收錢理賠',
+                  nodes: [
+                    { title: '要保人', sub: '簽約・負交付保費義務', tone: 'amber', edge: '交付保費' },
+                    { title: '保險人（承保人）', sub: '保險公司（職災險為勞保局）', tone: 'blue', edge: '支付保險金' },
+                    { title: '受益人', sub: '依約享有賠償／給付請求權', tone: 'purple' }
+                  ]
+                },
+                {
+                  label: '保障標的',
+                  tone: 'green',
+                  sub: '誰承受風險損害',
+                  nodes: [
+                    { title: '被保險人', sub: '事故發生時遭受損害之主體・享有賠償請求權', tone: 'green', arrowDir: 'both', edge: '可約定同一人' },
+                    { title: '要保人／受益人', sub: '實務上要保人、被保險人、受益人得為同一人', tone: 'gray' }
+                  ]
+                }
               ],
-              rows: [
-                { label: '保險人', values: { duty: { text: '收取保費・事故發生時理賠', tone: 'blue' }, ex: '產險公司・壽險公司（勞保為勞保局）' } },
-                { label: '要保人', values: { duty: { text: '簽訂契約・負繳交保費義務', tone: 'amber' }, ex: '提出投保申請的個人或企業' } },
-                { label: '被保險人', values: { duty: { text: '保險事故發生之受保障主體', tone: 'green' }, ex: '投保員工或企業資產主體' } },
-                { label: '受益人', values: { duty: { text: '享有保險金／賠償請求權', tone: 'purple' }, ex: '契約指定領取理賠金者' } }
+              note: '區辨重點：保險人有「保費請求權」，事故發生時負「理賠義務」；要保人負「繳費義務」；被保險人是「受保障主體」；受益人領取「保險金」。'
+            }
+          },
+          {
+            kind: 'mindTree',
+            title: '二、保險種類完整分類樹（依《保險法》）',
+            badge: '財產 5 大類・人身 4＋1 類',
+            tone: 'green',
+            data: {
+              root: '我國保險法保險分類',
+              rootSub: '依保險標的區分為財產保險與人身保險',
+              branches: [
+                {
+                  title: '財產保險（產物保險）',
+                  badge: '5 大類',
+                  tone: 'blue',
+                  sub: '以財產及相關利益（含應負責任）為保險標的',
+                  children: [
+                    {
+                      title: '火災保險',
+                      desc: '保標的：火災造成損害之動產與不動產（不含土地）',
+                      tags: ['延伸：颱風險', '延伸：地震險', '延伸：水災險'],
+                      tone: 'blue'
+                    },
+                    {
+                      title: '海上保險',
+                      desc: '保標的：海上航行危險所致損害之財產（船舶、貨物）；依約可延展至內河、湖泊或內陸水道與陸上',
+                      tone: 'blue'
+                    },
+                    {
+                      title: '陸空保險',
+                      desc: '保標的：陸上、內河及航空運輸過程中發生危險造成損害之財產',
+                      tone: 'blue'
+                    },
+                    {
+                      title: '保證保險',
+                      desc: '保標的：員工不誠實行為或債務人不履行債務造成損失之賠償責任',
+                      tone: 'blue'
+                    },
+                    {
+                      title: '責任保險（第三人責任險）',
+                      badge: '常見 5 種',
+                      desc: '保標的：對保險契約雙方（要保人・保險人）以外之「第三人」造成體傷或財損應負之賠償責任',
+                      tone: 'purple',
+                      children: [
+                        { title: '產品責任險', desc: '產品設計／製造／標示不當致第三人體傷或財損（不含單純效果不佳或不好吃）', tone: 'purple' },
+                        { title: '公共意外責任險', desc: '營業處所或公共活動意外致第三人體傷或財損（商場、影城、大型餐廳依法必保）', tone: 'purple' },
+                        { title: '其他常見責任險', tags: ['汽車責任險', '工程保險', '旅遊不便險'], tone: 'gray' }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  title: '人身保險',
+                  badge: '4 大類＋職災',
+                  tone: 'green',
+                  sub: '以人的生命或身體（死亡・疾病・意外）為保險標的',
+                  children: [
+                    {
+                      title: '人壽保險',
+                      badge: '3 子類',
+                      desc: '保標的：人的生命',
+                      tone: 'green',
+                      children: [
+                        { title: '死亡保險', desc: '保險期間內身故給付；含定期壽險、終身壽險', tone: 'green' },
+                        { title: '生存保險', desc: '保險期限屆滿仍生存時給付', tone: 'green' },
+                        { title: '生死合險', desc: '結合死亡與生存兩種給付條件', tone: 'green' }
+                      ]
+                    },
+                    {
+                      title: '健康保險',
+                      desc: '保標的：人身健康（疾病、分娩及其所致失能或死亡）',
+                      tone: 'green'
+                    },
+                    {
+                      title: '傷害保險',
+                      desc: '保標的：人身安全（意外傷害及其所致失能或死亡）',
+                      tone: 'green'
+                    },
+                    {
+                      title: '年金保險',
+                      desc: '保標的：於保險期間內依約一次或分期給付一定金額',
+                      tone: 'green'
+                    },
+                    {
+                      title: '職業災害保險（強制社會保險）',
+                      badge: '勞保局承保',
+                      desc: '性質近似健康＋傷害險；依《勞工職業災害保險及保護法》保障年滿 15 歲以上勞工',
+                      tags: ['職業傷害（含通勤往返）', '職業病', '給付：傷病・醫療・失能・死亡・失蹤'],
+                      tone: 'amber'
+                    }
+                  ]
+                }
               ]
             }
           },
           {
             kind: 'table',
-            title: '財產保險 vs 人身保險比較',
+            title: '三、企業最常見兩大責任險細節比較',
+            badge: '理賠界線',
+            tone: 'purple',
             table: {
-              rowHead: '保險大類',
+              rowHead: '比較項目',
               cols: [
-                { id: 'target', label: '保障對象' },
-                { id: 'types', label: '常見險種' }
+                { id: 'prod', label: '產品責任險' },
+                { id: 'pub', label: '公共意外責任險' }
               ],
               rows: [
-                { label: '財產保險', values: { target: '有形資產毀損・對第三人賠償責任', types: '火災保險、貨物運輸險、公共意外責任險' } },
-                { label: '人身保險', values: { target: '生命、健康、傷病、失能、死亡', types: '勞工保險（年滿 15 歲勞工）、團體醫療與意外險' } }
-              ]
-            },
-            callout: '企業投保核心功能：以可預期的保費成本，將突發重大損失轉嫁給保險人，維持營運連續性。'
+                { label: '要保人', values: { prod: '製造・生產・分裝・裝配・加工廠商及進口商', pub: '公共場所業主・活動主辦單位' } },
+                { label: '保險標的', values: { prod: '產品缺陷致第三人體傷或財損之賠償責任', pub: '營業處所／活動場地意外致第三人體傷或財損' } },
+                { label: '理賠範圍', values: { prod: '設計錯誤、製造瑕疵、說明標示不當造成之體傷財損', pub: '員工執行業務時、建築物通道設備致第三人傷亡財損' } },
+                { label: '常見誤區／注意', values: { prod: { text: '不含品質差、廣告不實或功效不如預期（未致傷損）', tone: 'red' }, pub: { text: '百貨、影城、大型餐廳等公共場所依法須強制投保', tone: 'amber' } } },
+                { label: '舉例', values: { prod: '✓ 飲料未標示高溫燙傷・餐點中毒／✕ 護膚品效果不如廣告', pub: '✓ 地板濕滑未放警示牌滑倒・招牌鬆脫砸傷顧客' } }
+              ],
+              note: '賠償責任限額看 4 層：每人體傷上限／每意外事故體傷上限（所有受害者加總）／每意外事故財損上限／保險期間最高累計賠償上限。'
+            }
+          },
+          {
+            kind: 'cards',
+            title: '四、企業保險兩大功能與法定常見險種',
+            items: [
+              { badge: '發生前', tone: 'blue', color: 'var(--link-0)', title: '風險移轉', desc: '在風險發生前，以可預期保費將重大損失風險轉嫁給保險人承擔。' },
+              { badge: '發生後', tone: 'green', color: 'var(--success)', title: '風險融資', desc: '在事故發生後，取得保險理賠金彌補財務損失，維持營運不中斷。' },
+              { badge: '依法應保', tone: 'amber', color: 'var(--warning)', title: '常見企業投保項目', desc: '勞工保險（含職災保險）、產品責任險、公共意外責任險，另視需求投保財產險或關鍵人員壽險。' }
+            ]
           }
         ]
       }
@@ -199,33 +362,69 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'crisis',
       shortTitle: '危機處理',
-      title: '危機處理三階段重點對照表',
-      subtitle: '潛伏期・爆發與處置期・善後期之關鍵行動',
+      title: '危機處理三階段流程與關鍵行動',
+      subtitle: '發生前（潛伏期）→ 發生時（爆發期・處置期）→ 發生後（善後期）',
       hot: true,
       diagram: {
-        type: 'diffTable',
-        tables: [
+        type: 'stepTimeline',
+        stages: [
           {
-            rowHead: '關鍵項目',
-            cols: [
-              { id: 'before', label: '1. 潛伏期（發生前）' },
-              { id: 'during', label: '2. 爆發與處置期（發生時）' },
-              { id: 'after', label: '3. 善後期（發生後）' }
+            step: '1',
+            title: '潛伏期',
+            time: '危機發生前',
+            goal: '預先防備',
+            tone: 'blue',
+            points: [
+              '預防危機發生：檢視自身弱點與外部威脅，提前採取補強措施',
+              '研擬緊急應變計畫：建立危機處理 SOP、即時通報機制、設立應變小組並備齊應變資源',
+              '進行危機處理演練：依 SOP 定期模擬演練，修正過程中發現的缺失'
             ],
-            rows: [
-              { label: '核心目標', values: { before: { text: '防患未然', tone: 'blue' }, during: { text: '即時止血', tone: 'red' }, after: { text: '檢討修復', tone: 'green' } } },
-              { label: '標準工作', values: { before: '建立預警・擬定應變 SOP', during: '啟動應變小組・優先護人身安全', after: '分析成因・修訂流程防再犯' } },
-              { label: '溝通與演練', values: { before: '定期舉辦危機應變演練', during: '統一窗口誠實對外說明', after: '公開改善進度・重建品牌信任' } },
-              { label: '舉例', values: { before: '食品廠定期演練通報回收', during: '異常批次立即停售與退費', after: '升級檢驗設備並公布報告' } }
-            ]
+            example: '食品廠定期模擬異物混入之通報、封存與回收演練。'
+          },
+          {
+            step: '2',
+            title: '爆發期與處置期',
+            time: '危機發生時',
+            goal: '立即啟動應變',
+            tone: 'red',
+            groups: [
+              {
+                title: '爆發期（立即判斷與通報）',
+                points: [
+                  '迅速啟動危機處理小組：掌握原因與現況、研判危害程度並擬定解決方案',
+                  '儘速確認危機所在：善用預警通報系統讓訊息暢通，即時傳達應變行動'
+                ]
+              },
+              {
+                title: '處置期（控制損害・轉危為安關鍵）',
+                points: [
+                  '避免危機擴大：跨部門協調支援與分工，優先保護人員與消費者安全',
+                  '誠懇道歉與協商：坦誠面對責任並妥善與受害者談判協調，避免衝突升級',
+                  '統一對外發言窗口：一致說明原因、進度與改善方向，降低不實揣測'
+                ]
+              }
+            ],
+            example: '檢出異常批次後立即全面停售退費，由單一發言人召開說明會。'
+          },
+          {
+            step: '3',
+            title: '善後期',
+            time: '危機發生後',
+            goal: '記取教訓・重建信任',
+            tone: 'green',
+            points: [
+              '進行復原善後：安撫員工與利害關係人、恢復正常營運，重建企業形象與商譽',
+              '評估危機處理績效：記錄成因與應變過程，檢討成效並訂定防再犯制度與精進應變能力'
+            ],
+            example: '升級檢驗流程、定期公開第三方法規稽核報告以挽回顧客信心。'
           }
         ]
       }
     },
     {
       id: 'swot',
-      shortTitle: 'SWOT 矩陣',
-      title: 'SWOT 交叉策略矩陣 & 四類因素速查',
+      shortTitle: '願景與 SWOT',
+      title: '企業願景與 SWOT 四象限交叉策略矩陣',
       subtitle: '內部（S・W）與外部（O・T）交叉策略',
       mnemonic: 'SO 增・WO 扭・ST 多・WT 防（內 S/W × 外 O/T）',
       hot: true,
@@ -233,29 +432,40 @@ window.COMMERCIAL_CHAPTERS.push({
         type: 'sheet',
         blocks: [
           {
-            kind: 'table',
-            title: '一、先分內外再分利弊（SWOT 因素判斷）',
-            table: {
-              rowHead: '面向',
-              cols: [
-                { id: 'good', label: '有利條件' },
-                { id: 'bad', label: '不利條件' }
-              ],
-              rows: [
-                { label: '內部環境（企業自身）', values: { good: { text: 'S 優勢（專利・資金充裕・品牌強）', tone: 'green' }, bad: { text: 'W 劣勢（設備老舊・行銷弱・資金缺）', tone: 'red' } } },
-                { label: '外部環境（市場大環境）', values: { good: { text: 'O 機會（市場成長・政策補助・對手退出）', tone: 'blue' }, bad: { text: 'T 威脅（新進對手・替代品・景氣衰退）', tone: 'amber' } } }
+            kind: 'cards',
+            title: '一、企業願景的意義與特質',
+            items: [
+              { badge: '方向', tone: 'blue', title: '前瞻藍圖', desc: '描繪企業中長期希望達成的理想狀態，作為策略擬定依據。' },
+              { badge: '共識', tone: 'green', title: '凝聚與激勵', desc: '具體明確且具挑戰性，能凝聚組織成員共識並指引資源配置。' }
+            ]
+          },
+          {
+            kind: 'quadGrid',
+            title: '二、SWOT 因素判斷（內／外 × 有利／不利）',
+            data: {
+              xLabels: ['有利條件', '不利條件'],
+              yLabels: ['內部環境\n（企業自身）', '外部環境\n（市場大環境）'],
+              cells: [
+                { code: 'S 優勢', title: 'Strengths（內・利）', tone: 'green', items: ['獨家專利或核心技術', '品牌形象佳、忠誠客群多', '資金充裕、人才素質高'] },
+                { code: 'W 劣勢', title: 'Weaknesses（內・弊）', tone: 'red', items: ['設備老舊、產能不足', '行銷與通路能力薄弱', '資金短缺或流程效率低'] },
+                { code: 'O 機會', title: 'Opportunities（外・利）', tone: 'blue', items: ['目標市場快速成長', '政府推動補助與利多政策', '競爭對手退出市場'] },
+                { code: 'T 威脅', title: 'Threats（外・弊）', tone: 'amber', items: ['新競爭者湧入或價格戰', '替代品大量出現', '景氣衰退或法規趨嚴'] }
               ]
             }
           },
           {
-            kind: 'cards',
-            title: '二、四大交叉策略行動',
-            items: [
-              { badge: 'SO・增長性策略', tone: 'green', color: 'var(--success)', title: '優勢 ＋ 機會', desc: '內外皆佳：擴大投資、增產或拓新市場。', example: '強研發運動品牌趁健康潮擴推智慧系列。' },
-              { badge: 'WO・扭轉性策略', tone: 'blue', color: 'var(--link-0)', title: '劣勢 ＋ 機會', desc: '外有機會但己有短板：尋求結盟、補強弱點。', example: '缺通路的新創飲品與超商合作上架。' },
-              { badge: 'ST・多元化策略', tone: 'purple', color: 'var(--link-4)', title: '優勢 ＋ 威脅', desc: '自身強但外部險峻：善用強項跨新領域分散風險。', example: '製造能力強的電腦廠跨足車用零件。' },
-              { badge: 'WT・防禦性策略', tone: 'red', color: 'var(--danger)', title: '劣勢 ＋ 威脅', desc: '內外交迫：縮編降本、關閉虧損點止血。', example: '客流銳減且高租金分店先關店保現金。' }
-            ]
+            kind: 'quadGrid',
+            title: '三、四大交叉策略行動（TOWS 策略配對）',
+            data: {
+              xLabels: ['搭 O 機會（外・利）', '對 T 威脅（外・弊）'],
+              yLabels: ['用 S 優勢\n（內・利）', '補 W 劣勢\n（內・弊）'],
+              cells: [
+                { code: 'SO 增長性', title: '優勢 ＋ 機會', tone: 'green', desc: '內外皆佳：擴大投資、增產研發或積極拓展新市場。', example: '研發強的運動品牌趁健康風潮推出智慧系列。' },
+                { code: 'ST 多元化', title: '優勢 ＋ 威脅', tone: 'purple', desc: '自身強但外部險峻：善用核心優勢跨入新領域以分散風險。', example: '製造能力強的電腦廠跨足車用電子零件。' },
+                { code: 'WO 扭轉性', title: '劣勢 ＋ 機會', tone: 'blue', desc: '外有機會但己有短板：透過策略聯盟或外部資源補強弱點。', example: '缺實體通路的新創飲品與便利商店合作上架。' },
+                { code: 'WT 防禦性', title: '劣勢 ＋ 威脅', tone: 'red', desc: '內外交迫：縮編降本、關閉虧損據點或撤退止血。', example: '客流下降且高租金分店先關閉以保存現金。' }
+              ]
+            }
           }
         ]
       }
@@ -268,6 +478,11 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c2-p02', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '預警性（前瞻性）', b: '提前察覺市場變化趨勢' },
     { id: 'c2-p03', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '資源整合者（角色）', b: '統籌資金、人力與技術' },
     { id: 'c2-p03b', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '決策者（仲裁者）', b: '拍板方向・化解歧見' },
+    { id: 'c2-p03c', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '新產品（熊彼得創新）', b: '推出前所未見的新商品或服務' },
+    { id: 'c2-p03d', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '新技術（熊彼得創新）', b: '導入新製程工法或數位科技' },
+    { id: 'c2-p03e', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '新市場（熊彼得創新）', b: '開拓未開發的新客群或區域' },
+    { id: 'c2-p03f', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '新原料（熊彼得創新）', b: '採用替代性原料或新能源' },
+    { id: 'c2-p03g', topicId: 'entrepreneur', unit: 'u2-entrepreneur', unitName: '企業家特質與角色', a: '新產業組織（熊彼得創新）', b: '打造新營運架構或媒合平台' },
     // u2-startup（完整涵蓋 SOHO 四性質、四型態與網路開業）
     { id: 'c2-p04a', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '創意型 SOHO', b: '圖文設計・影音與音樂創作' },
     { id: 'c2-p04b', topicId: 'startup-modes', unit: 'u2-startup', unitName: 'SOHO 與網路開業', a: '資訊型 SOHO', b: '軟體開發・網頁與網管維護' },
@@ -306,10 +521,25 @@ window.COMMERCIAL_CHAPTERS.push({
     { id: 'c2-p12', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '資金風險（內部）', b: '現金周轉不靈' },
     { id: 'c2-p13', topicId: 'risks', unit: 'u2-risks', unitName: '創業風險（外/內）', a: '合夥風險（內部）', b: '創辦團隊理念不合拆夥' },
     // u2-insurance（只考保險關係人）
-    { id: 'c2-p14', topicId: 'insurance', unit: 'u2-insurance', unitName: '保險四大關係人', a: '要保人', b: '簽約投保並繳交保費者' },
-    { id: 'c2-p15', topicId: 'insurance', unit: 'u2-insurance', unitName: '保險四大關係人', a: '受益人', b: '事故後有權領取保險金者' },
-    { id: 'c2-p16', topicId: 'insurance', unit: 'u2-insurance', unitName: '保險四大關係人', a: '被保險人', b: '風險事故發生之受保障主體' },
-    { id: 'c2-p16b', topicId: 'insurance', unit: 'u2-insurance', unitName: '保險四大關係人', a: '保險人', b: '承擔風險並負責理賠者' },
+    { id: 'c2-p14', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '要保人', b: '簽約投保並繳交保費者' },
+    { id: 'c2-p15', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '受益人', b: '事故後有權領取保險金者' },
+    { id: 'c2-p16', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '被保險人', b: '風險事故發生之受保障主體' },
+    { id: 'c2-p16b', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '保險人', b: '承擔風險並負責理賠者' },
+    { id: 'c2-p16c', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '火災保險（財產險）', b: '火災致動產與不動產損害（不含土地）' },
+    { id: 'c2-p16d', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '海上保險（財產險）', b: '航行船舶與貨物之危險損害' },
+    { id: 'c2-p16e', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '陸空保險（財產險）', b: '陸上・內河・航空運輸財產損害' },
+    { id: 'c2-p16f', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '保證保險（財產險）', b: '員工不誠實或債務人不履約損失' },
+    { id: 'c2-p16g', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '產品責任險', b: '產品瑕疵致第三人體傷或財損責任' },
+    { id: 'c2-p16h', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '公共意外責任險', b: '營業場地意外致第三人體傷財損' },
+    { id: 'c2-p16i', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '死亡保險（人壽險）', b: '保險期間身故給付（定期／終身）' },
+    { id: 'c2-p16j', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '生存保險（人壽險）', b: '期滿被保險人仍生存始給付' },
+    { id: 'c2-p16k', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '生死合險（人壽險）', b: '同時涵蓋死亡與生存兩種條件' },
+    { id: 'c2-p16l', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '健康保險（人身險）', b: '疾病或分娩所致失能・死亡給付' },
+    { id: 'c2-p16m', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '傷害保險（人身險）', b: '意外傷害所致失能・死亡給付' },
+    { id: 'c2-p16n', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '年金保險（人身險）', b: '期間內一次或分期定額給付' },
+    { id: 'c2-p16o', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '職業災害保險', b: '勞保局承保・15 歲以上勞工職傷病' },
+    { id: 'c2-p16p', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '風險移轉（保險功能）', b: '事故前將損失風險移由保險人承擔' },
+    { id: 'c2-p16q', topicId: 'insurance', unit: 'u2-insurance', unitName: '企業保險與險種', a: '風險融資（保險功能）', b: '發生後領取保險金彌補損失' },
     // u2-crisis（只考危機處理三階段）
     { id: 'c2-p17', topicId: 'crisis', unit: 'u2-crisis', unitName: '危機處理三階段', a: '危機潛伏期（發生前）', b: '擬定 SOP・事先進行演練' },
     { id: 'c2-p18', topicId: 'crisis', unit: 'u2-crisis', unitName: '危機處理三階段', a: '危機爆發期（發生時）', b: '立即啟動應變小組通知' },
@@ -427,6 +657,24 @@ window.COMMERCIAL_CHAPTERS.push({
         { text: '正職員工線上打卡在家辦公', bucket: '在職型（遠端受僱）' },
         { text: '一人工作室自負盈虧', bucket: '自雇型（一人老闆）' },
         { text: '小團隊創辦工作室聘 2 人', bucket: '創業型（有聘人）' }
+      ]
+    },
+    {
+      id: 'c2-s07',
+      topicId: 'insurance',
+      unit: 'u2-insurance',
+      unitName: '企業保險與險種',
+      title: '保險大類：財產保險 vs 人身保險',
+      buckets: ['財產保險（產險）', '人身保險（壽／健／傷／職災）'],
+      items: [
+        { text: '火災保險（含地震・水災・颱風險）', bucket: '財產保險（產險）' },
+        { text: '海上保險（船舶與貨物）', bucket: '財產保險（產險）' },
+        { text: '陸空保險（陸路・內河・航空貨物）', bucket: '財產保險（產險）' },
+        { text: '保證保險（員工不誠實・債務不履約）', bucket: '財產保險（產險）' },
+        { text: '產品責任險・公共意外責任險', bucket: '財產保險（產險）' },
+        { text: '人壽保險（死亡・生存・生死合險）', bucket: '人身保險（壽／健／傷／職災）' },
+        { text: '健康保險・傷害保險', bucket: '人身保險（壽／健／傷／職災）' },
+        { text: '年金保險・職業災害保險', bucket: '人身保險（壽／健／傷／職災）' }
       ]
     }
   ]
