@@ -286,6 +286,49 @@
       ? '<div class="mnemonic-strip"><span class="mnemonic-label">重點</span><span class="mnemonic-text">' + esc(topic.mnemonic) + '</span></div>'
       : '';
 
+    var hookHtml = topic.hook
+      ? '<p class="lesson-hook">' + esc(topic.hook) + '</p>'
+      : '';
+
+    var goalsHtml = (topic.goals || []).length
+      ? '<ul class="lesson-goals">' + topic.goals.map(function (g) {
+          return '<li>' + esc(g) + '</li>';
+        }).join('') + '</ul>'
+      : '';
+
+    var labHtml = topic.lab
+      ? '<section class="lesson-block">' +
+        '<div class="lesson-sec-head"><h3>互動模擬</h3></div>' +
+        '<div id="lab-mount"></div>' +
+        '</section>'
+      : '';
+
+    var examplesHtml = (topic.examples || []).length
+      ? '<section class="lesson-block">' +
+        '<div class="lesson-sec-head"><h3>生活舉例</h3></div>' +
+        '<div class="lesson-ex-grid">' + topic.examples.map(function (ex) {
+          return '<div class="lesson-ex-card"><strong>' + esc(ex.title) + '</strong><p>' + esc(ex.desc) + '</p></div>';
+        }).join('') + '</div></section>'
+      : '';
+
+    var mythsHtml = (topic.misconceptions || []).length
+      ? '<section class="lesson-block">' +
+        '<div class="lesson-sec-head"><h3>常見誤區</h3></div>' +
+        '<div class="lesson-myth-grid">' + topic.misconceptions.map(function (m) {
+          return '<div class="lesson-myth-card">' +
+            '<div class="lesson-myth-wrong">✕ ' + esc(m.wrong) + '</div>' +
+            '<div class="lesson-myth-right">✓ ' + esc(m.right) + '</div>' +
+            '</div>';
+        }).join('') + '</div></section>'
+      : '';
+
+    var recapHtml = (topic.recap || []).length
+      ? '<section class="lesson-block">' +
+        '<div class="lesson-sec-head"><h3>翻卡複習</h3></div>' +
+        '<div id="recap-mount"></div>' +
+        '</section>'
+      : '';
+
     appEl.innerHTML =
       '<div style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
       '<div class="page-header">' +
@@ -302,9 +345,15 @@
       '<div class="visual-stage-head">' +
       '<div><h2>' + esc(topic.title) + '</h2>' + (topic.subtitle ? '<p>' + esc(topic.subtitle) + '</p>' : '') + '</div>' +
       '</div>' +
+      hookHtml +
+      goalsHtml +
       mnemonicHtml +
       '<div id="visual-mount"></div>' +
+      labHtml +
+      examplesHtml +
+      mythsHtml +
       quizBarHtml +
+      recapHtml +
       '<div class="visual-footer">' +
       '<div class="visual-nav-group">' +
       (prevTopic ? '<a href="#/chapter/' + ch.id + '/' + prevTopic.id + '" class="btn btn-sm">← 上一節</a>' : '') +
@@ -316,6 +365,12 @@
       '</div>';
 
     window.renderVisualDiagram(document.getElementById('visual-mount'), topic.diagram);
+    if (topic.lab && window.renderInteractiveLab) {
+      window.renderInteractiveLab(document.getElementById('lab-mount'), topic.lab);
+    }
+    if ((topic.recap || []).length && window.renderRecapDeck) {
+      window.renderRecapDeck(document.getElementById('recap-mount'), topic.recap);
+    }
   }
 
   /* ---------- View 3: Sub-Topic First Quiz Hub ---------- */
