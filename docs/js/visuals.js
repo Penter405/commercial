@@ -868,11 +868,17 @@
       var tables = data.tables || [data];
       var diffOnly = false;
       var blurMode = false;
+      var filterQuery = '';
 
-      // Track selected columns per table for PK filtering
+      // Track selected columns and Excel-style sort state per table
       var colSelections = tables.map(function (t) {
         return (t.cols || []).map(function (c) { return c.id; });
       });
+      var sortStates = tables.map(function () {
+        return { col: null, dir: 0 }; // col: '__label__' | colId, dir: 0 (orig) | 1 (asc) | -1 (desc)
+      });
+
+      var hasSearchable = tables.some(function (t) { return (t.rows || []).length >= 4; });
 
       function formatCell(val) {
         if (val == null) return '<span class="dt-cell-inner">—</span>';
@@ -890,19 +896,57 @@
         return val.text || '';
       }
 
-      function draw() {
-        var topToggles =
-          '<div class="dt-toolbar">' +
-          '<div class="dt-toggles">' +
-          '<button type="button" class="dt-toggle-btn ' + (diffOnly ? 'active' : '') + ' js-diff-toggle">' +
-          (diffOnly ? '✓ 只看差異' : '凸顯差異') + '</button>' +
-          '<button type="button" class="dt-toggle-btn ' + (blurMode ? 'active' : '') + ' js-blur-toggle">' +
-          (blurMode ? '✓ 遮字背誦中' : '遮字背誦') + '</button>' +
-          '</div></div>';
+      function compareText(a, b, dir) {
+        var ae = !a || a === '—';
+        var be = !b || b === '—';
+        if (ae && be) return 0;
+        if (ae) return 1; // push blanks to bottom like Excel
+        if (be) return -1;
+        return String(a).localeCompare(String(b), 'zh-Hant', { numeric: true }) * dir;
+      }
 
-        var tablesHtml = tables.map(function (tbl, tIdx) {
+      function getProcessedRows(tbl, tIdx, shownCols) {
+        var q = filterQuery.trim().toLowerCase();
+        var rows = (tbl.rows || []).slice();
+        if (q) {
+          rows = rows.filter(function (row) {
+            if (String(row.label || '').toLowerCase().indexOf(q) >= 0) return true;
+            return shownCols.some(function (c) {
+              var v = row.values[c.id];
+              var txt = (cellSignature(v) + ' ' + (v && v.sub ? v.sub : '')).toLowerCase();
+              return txt.indexOf(q) >= 0;
+            });
+          });
+        }
+        var st = sortStates[tIdx];
+        if (st && st.col && st.dir !== 0) {
+          rows.sort(function (r1, r2) {
+            var v1 = st.col === '__label__' ? (r1.label || '') : cellSignature(r1.values[st.col]);
+            var v2 = st.col === '__label__' ? (r2.label || '') : cellSignature(r2.values[st.col]);
+            return compareText(v1, v2, st.dir);
+          });
+        }
+        return rows;
+      }
+
+      function sortArrow(st, key) {
+        if (st.col !== key || st.dir === 0) return '<span class="dt-sort-ico" aria-hidden="true">⇅</span>';
+        return st.dir === 1
+          ? '<span class="dt-sort-ico active" aria-hidden="true">▲</span>'
+          : '<span class="dt-sort-ico active" aria-hidden="true">▼</span>';
+      }
+
+      function sortAria(st, key) {
+        if (st.col !== key || st.dir === 0) return 'none';
+        return st.dir === 1 ? 'ascending' : 'descending';
+      }
+
+      function buildTablesHtml() {
+        return tables.map(function (tbl, tIdx) {
           var selIds = colSelections[tIdx];
           var shownCols = (tbl.cols || []).filter(function (c) { return selIds.indexOf(c.id) >= 0; });
+          var st = sortStates[tIdx];
+          var isSorted = st.col && st.dir !== 0;
 
           var chips = (tbl.cols || []).length > 2
             ? '<div class="dt-chips" style="margin-bottom:8px;">' + tbl.cols.map(function (c) {
@@ -911,59 +955,139 @@
               }).join('') + '</div>'
             : '';
 
-          var head = '<thead><tr><th>' + esc(tbl.rowHead || '比較項目') + '</th>' + shownCols.map(function (c) {
-            return '<th>' + esc(c.label) + (c.sub ? '<div style="font-size:11px;font-weight:500;color:var(--text-muted);">' + esc(c.sub) + '</div>' : '') + '</th>';
-          }).join('') + '</tr></thead>';
+          var head = '<thead><tr>' +
+            '<th aria-sort="' + sortAria(st, '__label__') + '"><button type="button" class="dt-sort-btn ' + (st.col === '__label__' && st.dir !== 0 ? 'is-sorted' : '') + '" data-sort-t="' + tIdx + '" data-sort-col="__label__"><span>' + esc(tbl.rowHead || '比較項目') + '</span>' + sortArrow(st, '__label__') + '</button></th>' +
+            shownCols.map(function (c) {
+              var cls = st.col === c.id && st.dir !== 0 ? 'is-sorted' : '';
+              return '<th aria-sort="' + sortAria(st, c.id) + '"><button type="button" class="dt-sort-btn ' + cls + '" data-sort-t="' + tIdx + '" data-sort-col="' + esc(c.id) + '"><span>' + esc(c.label) + (c.sub ? '<span class="dt-th-sub">' + esc(c.sub) + '</span>' : '') + '</span>' + sortArrow(st, c.id) + '</button></th>';
+            }).join('') +
+            '</tr></thead>';
 
-          var body = '<tbody>' + (tbl.rows || []).map(function (row) {
-            var sigs = shownCols.map(function (c) { return cellSignature(row.values[c.id]); });
-            var uniq = {};
-            sigs.forEach(function (s) { uniq[s] = true; });
-            var isDiff = Object.keys(uniq).length > 1;
-            var rowCls = isDiff ? 'is-diff' : 'is-same';
-            var diffBadge = (diffOnly && isDiff && shownCols.length >= 2) ? '<span class="dt-diff-mark">異</span>' : '';
-            var cells = shownCols.map(function (c) {
-              var blurCls = blurMode ? 'dt-cell-blur' : '';
-              return '<td class="' + blurCls + '">' + formatCell(row.values[c.id]) + '</td>';
-            }).join('');
-            return '<tr class="' + rowCls + '"><th>' + esc(row.label) + diffBadge + '</th>' + cells + '</tr>';
-          }).join('') + '</tbody>';
+          var rows = getProcessedRows(tbl, tIdx, shownCols);
+          var bodyRows = rows.length
+            ? rows.map(function (row) {
+                var sigs = shownCols.map(function (c) { return cellSignature(row.values[c.id]); });
+                var uniq = {};
+                sigs.forEach(function (s) { uniq[s] = true; });
+                var isDiff = Object.keys(uniq).length > 1;
+                var rowCls = isDiff ? 'is-diff' : 'is-same';
+                var diffBadge = (diffOnly && isDiff && shownCols.length >= 2) ? '<span class="dt-diff-mark">異</span>' : '';
+                var cells = shownCols.map(function (c) {
+                  var blurCls = blurMode ? 'dt-cell-blur' : '';
+                  return '<td class="' + blurCls + '">' + formatCell(row.values[c.id]) + '</td>';
+                }).join('');
+                return '<tr class="' + rowCls + '"><th>' + esc(row.label) + diffBadge + '</th>' + cells + '</tr>';
+              }).join('')
+            : '<tr class="dt-empty-row"><td colspan="' + (shownCols.length + 1) + '">沒有符合「' + esc(filterQuery) + '」的資料列</td></tr>';
 
-          return (tbl.title ? '<div class="dt-section-title"><span>' + esc(tbl.title) + '</span>' + (tbl.badge ? '<span class="pill pill-accent">' + esc(tbl.badge) + '</span>' : '') + '</div>' : '') +
+          var titleBar = (tbl.title || isSorted)
+            ? '<div class="dt-section-title"><span>' + esc(tbl.title || '') + '</span>' +
+              (tbl.badge ? '<span class="pill pill-accent">' + esc(tbl.badge) + '</span>' : '') +
+              (isSorted ? '<button type="button" class="dt-reset-sort" data-reset-t="' + tIdx + '">還原排序</button>' : '') +
+              '</div>'
+            : '';
+
+          return titleBar +
             chips +
-            '<div class="dt-scroll ' + (diffOnly ? 'diff-only' : '') + '"><table class="dt-table">' + head + body + '</table></div>' +
+            '<div class="dt-scroll ' + (diffOnly ? 'diff-only' : '') + '"><table class="dt-table">' + head + '<tbody>' + bodyRows + '</tbody></table></div>' +
             (tbl.note ? '<div class="sheet-callout">' + esc(tbl.note) + '</div>' : '');
         }).join('');
+      }
 
-        el.innerHTML = topToggles + tablesHtml + (data.note ? renderDetailPanel(data.note) : '');
-
-        el.querySelector('.js-diff-toggle').addEventListener('click', function () {
-          diffOnly = !diffOnly;
-          draw();
-        });
-        el.querySelector('.js-blur-toggle').addEventListener('click', function () {
-          blurMode = !blurMode;
-          draw();
-        });
-        el.querySelectorAll('.compare-chip').forEach(function (btn) {
+      function bindTableEvents(root) {
+        root.querySelectorAll('.compare-chip').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var tIdx = Number(btn.getAttribute('data-t'));
             var cid = btn.getAttribute('data-col');
             var arr = colSelections[tIdx];
             var i = arr.indexOf(cid);
             if (i >= 0) {
-              if (arr.length > 2) arr.splice(i, 1);
+              if (arr.length > 2) {
+                arr.splice(i, 1);
+                if (sortStates[tIdx].col === cid) sortStates[tIdx] = { col: null, dir: 0 };
+              }
             } else {
               arr.push(cid);
             }
-            draw();
+            updateTables();
           });
         });
-        el.querySelectorAll('.dt-cell-blur').forEach(function (td) {
+        root.querySelectorAll('[data-sort-col]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tIdx = Number(btn.getAttribute('data-sort-t'));
+            var col = btn.getAttribute('data-sort-col');
+            var st = sortStates[tIdx];
+            if (st.col !== col) {
+              sortStates[tIdx] = { col: col, dir: 1 };
+            } else if (st.dir === 1) {
+              sortStates[tIdx] = { col: col, dir: -1 };
+            } else {
+              sortStates[tIdx] = { col: null, dir: 0 };
+            }
+            updateTables();
+          });
+        });
+        root.querySelectorAll('[data-reset-t]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tIdx = Number(btn.getAttribute('data-reset-t'));
+            sortStates[tIdx] = { col: null, dir: 0 };
+            updateTables();
+          });
+        });
+        root.querySelectorAll('.dt-cell-blur').forEach(function (td) {
           td.addEventListener('click', function () { td.classList.toggle('revealed'); });
         });
       }
-      draw();
+
+      function updateTables() {
+        var wrap = el.querySelector('.js-dt-tables');
+        if (!wrap) return;
+        wrap.innerHTML = buildTablesHtml();
+        bindTableEvents(wrap);
+      }
+
+      function init() {
+        var searchBox = hasSearchable
+          ? '<div class="dt-filter-box">' +
+            '<input type="search" class="dt-filter-input js-dt-filter" placeholder="篩選關鍵字…" aria-label="篩選表格列" value="' + esc(filterQuery) + '" />' +
+            '</div>'
+          : '';
+
+        var topToggles =
+          '<div class="dt-toolbar">' +
+          searchBox +
+          '<div class="dt-toggles">' +
+          '<button type="button" class="dt-toggle-btn ' + (diffOnly ? 'active' : '') + ' js-diff-toggle">' +
+          (diffOnly ? '✓ 只看差異' : '凸顯差異') + '</button>' +
+          '<button type="button" class="dt-toggle-btn ' + (blurMode ? 'active' : '') + ' js-blur-toggle">' +
+          (blurMode ? '✓ 遮字背誦中' : '遮字背誦') + '</button>' +
+          '</div></div>';
+
+        el.innerHTML = topToggles + '<div class="js-dt-tables">' + buildTablesHtml() + '</div>' + (data.note ? renderDetailPanel(data.note) : '');
+        bindTableEvents(el.querySelector('.js-dt-tables'));
+
+        el.querySelector('.js-diff-toggle').addEventListener('click', function () {
+          diffOnly = !diffOnly;
+          this.classList.toggle('active', diffOnly);
+          this.textContent = diffOnly ? '✓ 只看差異' : '凸顯差異';
+          updateTables();
+        });
+        el.querySelector('.js-blur-toggle').addEventListener('click', function () {
+          blurMode = !blurMode;
+          this.classList.toggle('active', blurMode);
+          this.textContent = blurMode ? '✓ 遮字背誦中' : '遮字背誦';
+          updateTables();
+        });
+
+        var inp = el.querySelector('.js-dt-filter');
+        if (inp) {
+          inp.addEventListener('input', function () {
+            filterQuery = inp.value;
+            updateTables();
+          });
+        }
+      }
+      init();
     },
 
     /* ---------- Side-by-Side Route Flow Cards (e.g. 過境 vs 轉口, BOT) ---------- */

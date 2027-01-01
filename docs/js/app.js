@@ -160,10 +160,82 @@
     themeKey: null // null = pick random cohesive theme
   };
 
+  var MISSION_TYPE_META = {
+    judge: { label: '審判判決', tone: 'blue' },
+    spotError: { label: '挑錯抓包', tone: 'amber' },
+    triage: { label: '雙軸診斷', tone: 'purple' },
+    story: { label: '生存闖關', tone: 'red' }
+  };
+
+  function buildMissionCardsHtml(list) {
+    return list.map(function (m) {
+      var st = window.MissionStore ? window.MissionStore.get(m.id) : null;
+      var meta = MISSION_TYPE_META[m.type] || { label: '任務', tone: 'blue' };
+      var stars = st && st.passed ? ('★'.repeat(st.stars) + '☆'.repeat(3 - st.stars)) : '';
+      return '<a href="#/mission/' + esc(m.id) + '" class="ms-card ' + (st && st.passed ? 'is-cleared' : '') + '">' +
+        '<div class="ms-card-top">' +
+        '<span class="hl-pill hl-' + meta.tone + '">' + esc(m.chShort) + '・' + esc(meta.label) + '</span>' +
+        (stars ? '<span class="ms-card-stars">' + stars + '</span>' : '<span class="ms-card-role">' + esc(m.role) + '</span>') +
+        '</div>' +
+        '<h3>' + esc(m.title) + '</h3>' +
+        '<p>' + esc(m.goalText) + '</p>' +
+        '</a>';
+    }).join('');
+  }
+
+  /* ---------- View 0: Missions Hub & Arena ---------- */
+  function renderMissionsHub() {
+    setNavActive('missions');
+    var all = window.MISSIONS_CATALOG || [];
+    var cleared = window.MissionStore ? window.MissionStore.getClearedCount() : 0;
+    var ch2List = all.filter(function (m) { return m.ch === 'ch02'; });
+    var otherList = all.filter(function (m) { return m.ch !== 'ch02'; });
+
+    appEl.innerHTML =
+      '<div class="page-header">' +
+      '<div>' +
+      '<div class="breadcrumb"><a href="#/">章節地圖</a><span>/</span><span>實戰任務</span></div>' +
+      '<h1>實戰任務（已破 ' + cleared + ' / ' + all.length + ' 關）</h1>' +
+      '</div>' +
+      '<a href="#/quiz" class="btn btn-sm">速刷配對</a>' +
+      '</div>' +
+      '<div class="section-head"><h2>CH2 全套判斷任務（6 關）</h2></div>' +
+      '<section class="ms-grid">' + buildMissionCardsHtml(ch2List) + '</section>' +
+      '<div class="section-head" style="margin-top:22px;"><h2>CH1・CH3～CH6 代表案件（5 關）</h2></div>' +
+      '<section class="ms-grid">' + buildMissionCardsHtml(otherList) + '</section>';
+  }
+
+  function renderMissionArena(missionId) {
+    setNavActive('missions');
+    var m = window.MissionStore ? window.MissionStore.getById(missionId) : null;
+    if (!m) { renderMissionsHub(); return; }
+    var meta = MISSION_TYPE_META[m.type] || { label: '任務', tone: 'blue' };
+    var ch = findChapter(m.ch);
+    appEl.innerHTML =
+      '<div style="--ch-color:' + (ch ? ch.color : 'var(--accent)') + ';--ch-soft:' + (ch ? ch.softColor : 'var(--accent-soft)') + ';">' +
+      '<div class="page-header">' +
+      '<div>' +
+      '<div class="breadcrumb"><a href="#/missions">實戰任務</a><span>/</span><span>' + esc(m.chShort) + '・' + esc(meta.label) + '</span></div>' +
+      '<h1>' + esc(m.title) + '</h1>' +
+      '<p style="margin:4px 0 0;color:var(--text-secondary);font-size:13.5px;">' + esc(m.brief) + '</p>' +
+      '</div>' +
+      (m.topicId ? '<a href="#/chapter/' + esc(m.ch) + '/' + esc(m.topicId) + '" class="btn btn-sm">查看速查圖解</a>' : '') +
+      '</div>' +
+      '<div class="ms-goal-strip"><span class="hl-pill hl-' + meta.tone + '">目標</span><span>' + esc(m.goalText) + '</span></div>' +
+      '<div id="mission-mount"></div>' +
+      '</div>';
+    window.renderMission(document.getElementById('mission-mount'), m, {
+      onComplete: function () { location.hash = '#/missions'; }
+    });
+  }
+
   /* ---------- View 1: Home / Chapter Map ---------- */
   function renderHome() {
     setNavActive('home');
     var mistakeCount = window.Store.getMistakeCount();
+    var allMissions = window.MISSIONS_CATALOG || [];
+    var cleared = window.MissionStore ? window.MissionStore.getClearedCount() : 0;
+    var featuredMissions = allMissions.slice(0, 6);
 
     var cards = chapters.map(function (ch) {
       var rCount = window.Store.getChapterReadCount(ch);
@@ -187,12 +259,12 @@
         '</div>' +
         '<div class="chapter-tags">' + unitChips + '</div>' +
         '<div class="chapter-progress">' +
-        '<div class="progress-row"><span>圖解 ' + rCount + '/' + tCount + '</span><span>熟記 ' + m.mastered + '/' + m.total + '</span></div>' +
+        '<div class="progress-row"><span>已開 ' + rCount + '/' + tCount + '</span><span>熟記 ' + m.mastered + '/' + m.total + '</span></div>' +
         '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
         '</div>' +
         '<div class="chapter-card-actions">' +
-        '<a href="#/chapter/' + ch.id + '" class="btn btn-soft btn-sm">圖解</a>' +
-        '<a href="#/quiz/' + ch.id + '" class="btn btn-primary btn-sm">測驗</a>' +
+        '<a href="#/chapter/' + ch.id + '" class="btn btn-primary btn-sm">先猜再學</a>' +
+        '<a href="#/quiz/' + ch.id + '" class="btn btn-soft btn-sm">速刷配對</a>' +
         '</div>' +
         '</article>';
     }).join('');
@@ -200,30 +272,23 @@
     appEl.innerHTML =
       '<section class="hero-v2">' +
       '<div class="hero-v2-main">' +
-      '<h1>商業概論</h1>' +
+      '<h1>商業概論｜已破 ' + cleared + ' / ' + allMissions.length + ' 關</h1>' +
       '<div class="hero-actions">' +
-      '<button type="button" class="btn btn-primary" id="hero-random-quiz">隨機測驗</button>' +
-      '<a href="#/quiz" class="btn">小主題測驗</a>' +
+      '<a href="#/missions" class="btn btn-primary">開始實戰任務</a>' +
+      '<a href="#/quiz" class="btn">速刷配對</a>' +
       '<a href="#/mistakes" class="btn">錯題重連（' + mistakeCount + '）</a>' +
       '</div>' +
       '</div>' +
       '</section>' +
+      '<div class="section-head"><h2>直接闖關：判斷・抓包・經營模擬（CH2）</h2><a href="#/missions" class="btn btn-sm">看全部 ' + allMissions.length + ' 關 →</a></div>' +
+      '<section class="ms-grid" style="margin-bottom:22px;">' + buildMissionCardsHtml(featuredMissions) + '</section>' +
       '<div class="section-head"><h2>章節（CH1～CH6）</h2><button type="button" class="btn btn-sm" id="reset-progress-btn">重設進度</button></div>' +
       '<section class="chapter-grid">' + cards + '</section>';
 
-    document.getElementById('hero-random-quiz').addEventListener('click', function () {
-      var pickable = getTopicCatalog('all').filter(function (th) { return th.pairs.length >= 3; });
-      var chosen = shuffle(pickable)[0];
-      if (chosen) {
-        location.hash = '#/quiz/play/' + chosen.key + '/ab';
-      } else {
-        location.hash = '#/quiz';
-      }
-    });
-
     document.getElementById('reset-progress-btn').addEventListener('click', function () {
-      if (window.confirm('確定要清除所有圖解已讀紀錄與錯題本嗎？')) {
+      if (window.confirm('確定要清除所有紀錄、任務進度與錯題本嗎？')) {
         window.Store.resetAll();
+        if (window.MissionStore) window.MissionStore.reset();
         renderHome();
       }
     });
@@ -329,6 +394,34 @@
         '</section>'
       : '';
 
+    var linkedMission = window.MissionStore ? window.MissionStore.getByTopic(ch.id, topic.id) : null;
+    var hasActiveFirst = Boolean(linkedMission || topic.lab);
+
+    var missionCtaHtml = linkedMission
+      ? (function () {
+          var meta = MISSION_TYPE_META[linkedMission.type] || { label: '任務', tone: 'blue' };
+          var st = window.MissionStore.get(linkedMission.id);
+          var badge = st && st.passed ? ('已破關 ' + '★'.repeat(st.stars)) : ('目標：' + linkedMission.goalText);
+          return '<section class="lesson-mission-banner">' +
+            '<div class="lesson-mission-info">' +
+            '<span class="hl-pill hl-' + meta.tone + '">' + esc(meta.label) + '</span>' +
+            '<strong>' + esc(linkedMission.title) + '</strong>' +
+            '<small>' + esc(badge) + '</small>' +
+            '</div>' +
+            '<a href="#/mission/' + esc(linkedMission.id) + '" class="btn btn-primary btn-sm">' + (st && st.passed ? '再挑戰' : '直接開始') + '</a>' +
+            '</section>';
+        })()
+      : '';
+
+    var diagramBlockHtml = hasActiveFirst
+      ? '<details class="ref-drawer lesson-block">' +
+        '<summary class="ref-drawer-sum"><span>速查圖解與整理表</span><small>做完再對照，或點此展開</small></summary>' +
+        '<div class="ref-drawer-body">' +
+        mnemonicHtml +
+        '<div id="visual-mount"></div>' +
+        '</div></details>'
+      : (mnemonicHtml + '<div id="visual-mount"></div>');
+
     appEl.innerHTML =
       '<div style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
       '<div class="page-header">' +
@@ -338,7 +431,7 @@
       '<span class="chapter-icon-badge">' + window.uiIcon(ch.icon || 'spark', 18) + '</span>' +
       '<h1>' + esc(ch.title) + '</h1>' +
       '</div></div>' +
-      '<a href="#/quiz/' + ch.id + '" class="btn btn-sm">本章測驗</a>' +
+      '<a href="#/missions" class="btn btn-sm">實戰任務</a>' +
       '</div>' +
       '<nav class="topic-tabs" aria-label="章節圖解分頁">' + tabsHtml + '</nav>' +
       '<section class="visual-stage">' +
@@ -346,20 +439,19 @@
       '<div><h2>' + esc(topic.title) + '</h2>' + (topic.subtitle ? '<p>' + esc(topic.subtitle) + '</p>' : '') + '</div>' +
       '</div>' +
       hookHtml +
-      goalsHtml +
-      mnemonicHtml +
-      '<div id="visual-mount"></div>' +
+      missionCtaHtml +
       labHtml +
+      diagramBlockHtml +
       examplesHtml +
       mythsHtml +
-      quizBarHtml +
       recapHtml +
+      quizBarHtml +
       '<div class="visual-footer">' +
       '<div class="visual-nav-group">' +
       (prevTopic ? '<a href="#/chapter/' + ch.id + '/' + prevTopic.id + '" class="btn btn-sm">← 上一節</a>' : '') +
       (nextTopic ? '<a href="#/chapter/' + ch.id + '/' + nextTopic.id + '" class="btn btn-sm">下一節 →</a>' : '') +
       '</div>' +
-      '<a href="#/quiz" class="btn btn-sm">瀏覽全部小主題</a>' +
+      '<a href="#/quiz" class="btn btn-sm">速刷配對總覽</a>' +
       '</div>' +
       '</section>' +
       '</div>';
@@ -703,6 +795,8 @@
     var hash = (location.hash || '#/').replace(/^#/, '');
     var parts = hash.split('/').filter(Boolean);
     if (parts.length === 0) renderHome();
+    else if (parts[0] === 'missions') renderMissionsHub();
+    else if (parts[0] === 'mission' && parts[1]) renderMissionArena(parts[1]);
     else if (parts[0] === 'chapter' && parts[1]) renderChapter(parts[1], parts[2] || null);
     else if (parts[0] === 'quiz' && parts[1] === 'play') renderQuizPlay(null, null, null, parts[2] || null, parts[3] || null);
     else if (parts[0] === 'quiz' && parts[1]) renderQuizLobby(parts[1]);
