@@ -18,7 +18,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'conditions',
       shortTitle: '意義・條件・要素',
       title: '商業的意義、四項成立條件與五大要素',
-      subtitle: '全部攤開一目了然！先看狹義 vs 廣義，再看「成立 ✓ vs 不成立 ✕」對照。',
+      subtitle: '狹義與廣義定義，以及成立商業行為的四項條件',
       mnemonic: '關鍵檢查：營利目的 ＋ 對價交換 ＋ 雙方合意 ＋ 合法合規',
       hot: true,
       diagram: {
@@ -71,7 +71,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'utilities',
       shortTitle: '生產與效用',
       title: '四種生產與六種效用全景對照',
-      subtitle: '直接看出每種生產「做什麼動作」以及「創增哪一種效用」。',
+      subtitle: '生產分類、創增效用與交易方式演進',
       mnemonic: '商業三效用：零售＝產權｜運輸＝地域（空間）｜倉儲與金融＝時間',
       hot: true,
       diagram: {
@@ -83,7 +83,7 @@ window.COMMERCIAL_CHAPTERS.push({
               { id: 'action', label: '做什麼事' },
               { id: 'utility', label: '創增效用' },
               { id: 'industry', label: '代表行業' },
-              { id: 'ex', label: '原創短例' }
+              { id: 'ex', label: '舉例' }
             ],
             rows: [
               { label: '原始生產', values: { action: '直接利用自然資源', utility: { text: '原始（本源）效用', tone: 'blue' }, industry: '農・林・漁・牧・礦', ex: '茶農採收茶葉' } },
@@ -102,7 +102,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'evolution-money',
       shortTitle: '交易與貨幣演進',
       title: '貨幣六時期 × 經濟學「是 / 不是貨幣」紅綠燈表',
-      subtitle: '一眼分辨綠燈「是貨幣」與紅燈「非貨幣」陷阱！',
+      subtitle: '貨幣本質、貨幣種類與非貨幣（支票・卡片・虛擬貨幣）區分',
       mnemonic: '非貨幣三兄弟：支票（單張票據）・塑膠貨幣（卡）・虛擬貨幣（比特幣）',
       hot: true,
       diagram: {
@@ -146,7 +146,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'evolution-prod',
       shortTitle: '產銷與經濟演進',
       title: '產銷經營五時期 & 商業價值四時期對照表',
-      subtitle: '兩張表並列直看，一秒抓出「分離的是消還是銷」以及「附加價值高低」。',
+      subtitle: '產銷經營五時期與經濟價值四時期',
       mnemonic: '手工業分離「消」費・茅舍分離「銷」售・工廠誕生「複式簿記」',
       hot: true,
       diagram: {
@@ -175,7 +175,7 @@ window.COMMERCIAL_CHAPTERS.push({
               { id: 'lv', label: '產業層級' },
               { id: 'prod', label: '生產／產品特色' },
               { id: 'val', label: '訴求與附加價值' },
-              { id: 'ex', label: '原創短例' }
+              { id: 'ex', label: '舉例' }
             ],
             rows: [
               { label: '農業經濟', values: { lv: '第一級', prod: '原始生產・初級品', val: { text: '自給自足（低價值）', tone: 'gray' }, ex: '種稻自食' } },
@@ -190,8 +190,8 @@ window.COMMERCIAL_CHAPTERS.push({
     {
       id: 'orgs',
       shortTitle: '商業組織與法人',
-      title: '商號 & 五種公司全景差異對照表（勝過紙本！）',
-      subtitle: '可點「凸顯差異列」只看不同點、點上方標籤抓 2 家 PK、或按「遮字背誦」點格自測！',
+      title: '商號與五種公司差異對照表',
+      subtitle: '獨資・合夥・有限合夥與五種公司法定要件比較',
       mnemonic: '無限＝連帶無限・全體同意轉｜有限＝出資額為限・過半同意轉｜股份＝自由轉・1股1權',
       hot: true,
       diagram: {
@@ -243,7 +243,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'capital-trade',
       shortTitle: '資本・貿易・經營',
       title: '過境 vs 轉口視覺路線圖 & 五種經營商差異表',
-      subtitle: '直接看箭頭流程分辨「純借道」與「加工改包」，再用差異表秒分五商！',
+      subtitle: '過境與轉口貿易流程、BOT 模式及五種經營方式',
       mnemonic: '過境＝借道不加工｜轉口＝加工再改裝｜BOT＝興建→營運→移轉',
       hot: true,
       diagram: {
@@ -308,7 +308,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'traits',
       shortTitle: '現代特質與科技',
       title: '現代商業九大特質 & 七大科技創新總覽',
-      subtitle: '全部九大特質與七項數位科技直接攤開，免點來點去！',
+      subtitle: '現代商業九大特質與七項常用科技',
       mnemonic: '九大核心：分工・標準化・資本大眾・國際・業際整合・人性管理・客製・多角・數位',
       hot: true,
       diagram: {
@@ -351,7 +351,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'social-csr-dev',
       shortTitle: '社會角色・CSR演進',
       title: '商業四大社會角色 VS CSR 三大發展時期',
-      subtitle: '左右並列看清「四個角色對象」與「CSR 負責範圍怎麼一步步變大」。',
+      subtitle: '企業四個利害面向與企業社會責任（CSR）範圍演變',
       hot: true,
       diagram: {
         type: 'versus',
@@ -381,7 +381,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'csr',
       shortTitle: 'CSR 四層判斷',
       title: 'CSR 四層責任判斷速查表（最容易考「倫理 vs 自由裁量」）',
-      subtitle: '看最後一欄：沒做到「會被罵」＝倫理；沒做到「不會被罵」＝自由裁量！',
+      subtitle: '經濟・法律・倫理・自由裁量四層責任比較',
       mnemonic: '經濟（錢）・法律（法）・倫理（社會期待）・自由裁量（自願行善）',
       hot: true,
       diagram: {
@@ -409,7 +409,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'ethics',
       shortTitle: '企業倫理',
       title: '企業倫理對象（內／外）與五大不道德行為',
-      subtitle: '一次看清「內部 2 類 vs 外部 5 類」對象與紅牌違規行為。',
+      subtitle: '內部與外部利害關係人及商業倫理重點',
       diagram: {
         type: 'sheet',
         blocks: [
@@ -486,7 +486,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'social-ent',
       shortTitle: '社區・公益・社會企業',
       title: 'CSR 企業 vs 社會企業 vs 非營利組織差異高亮表',
-      subtitle: '按下「凸顯差異列」，瞬間看出社會企業「目標同 NPO、手段同企業」！',
+      subtitle: '社會企業、非營利組織（NPO）與一般企業比較',
       hot: true,
       diagram: {
         type: 'diffTable',
@@ -502,7 +502,7 @@ window.COMMERCIAL_CHAPTERS.push({
               { label: '核心營運目標', values: { csr: { text: '賺取利潤＋改善社會', tone: 'blue' }, se: { text: '改善社會問題', tone: 'green' }, npo: { text: '改善社會問題', tone: 'green' } } },
               { label: '經營／資金來源', values: { csr: { text: '商業營運獲利', tone: 'amber' }, se: { text: '商業營運自給自足', tone: 'amber' }, npo: { text: '收受捐款及補助', tone: 'purple' } } },
               { label: '盈餘分配方式', values: { csr: '分配股東＋提撥公益', se: '多再投入運作擴大公益', npo: '全數投入使命不得分配' } },
-              { label: '原創短例', values: { csr: '獲利提撥贊助偏鄉體育', se: '聘弱勢經營烘焙坊循環培訓', npo: '兒少關懷與慈善基金會' } }
+              { label: '舉例', values: { csr: '獲利提撥贊助偏鄉體育', se: '聘弱勢經營烘焙坊循環培訓', npo: '兒少關懷與慈善基金會' } }
             ],
             note: '社區三大任務：環境保護・社會參與・教育文化｜公益動機：利他（回饋社會）與利己（塑造形象）；方式：資金贊助與親身投入志工。'
           }

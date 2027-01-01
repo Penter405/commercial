@@ -160,54 +160,9 @@
     themeKey: null // null = pick random cohesive theme
   };
 
-  /* ---------- Mini Exam Weight Donut SVG ---------- */
-  function buildWeightDonut() {
-    var slices = [
-      { label: 'CH1 商業基本', pct: 8, color: 'var(--ch1)' },
-      { label: 'CH2 企業家創業', pct: 11.5, color: 'var(--ch2)' },
-      { label: 'CH3 商業現代化', pct: 11, color: 'var(--ch3)' },
-      { label: 'CH4 經營型態', pct: 9.5, color: 'var(--ch4)' },
-      { label: 'CH5 連鎖與微型', pct: 9, color: 'var(--ch5)' },
-      { label: 'CH6 行銷管理', pct: 15, color: 'var(--ch6)' },
-      { label: 'CH7-10 預留', pct: 36, color: 'var(--border)' }
-    ];
-    var r = 46, c = 2 * Math.PI * r, offset = 0;
-    var segs = slices.map(function (s) {
-      var len = (s.pct / 100) * c;
-      var el = '<circle cx="60" cy="60" r="' + r + '" fill="none" stroke="' + s.color +
-        '" stroke-width="14" stroke-dasharray="' + len.toFixed(2) + ' ' + c.toFixed(2) +
-        '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 60 60)" />';
-      offset += len;
-      return el;
-    }).join('');
-
-    var legend = slices.slice(0, 6).map(function (s) {
-      return '<div class="donut-legend-row"><span class="donut-legend-dot" style="background:' + s.color + ';"></span>' +
-        '<span>' + s.label + '</span><strong style="margin-left:auto;">' + s.pct + '%</strong></div>';
-    }).join('');
-
-    return '<div class="hero-donut-box">' +
-      '<svg viewBox="0 0 120 120" width="112" height="112" aria-label="統測命題佔比">' +
-      segs +
-      '<text x="60" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="var(--text)">64%</text>' +
-      '<text x="60" y="73" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text-muted)">已收錄佔比</text>' +
-      '</svg>' +
-      '<div class="donut-legend">' + legend + '</div>' +
-      '</div>';
-  }
-
   /* ---------- View 1: Home / Chapter Map ---------- */
   function renderHome() {
     setNavActive('home');
-    var totalTopics = 0, readTopics = 0, totalPairs = 0, masteredPairs = 0, totalSorts = 0;
-    chapters.forEach(function (ch) {
-      totalTopics += (ch.topics || []).length;
-      readTopics += window.Store.getChapterReadCount(ch);
-      totalSorts += (ch.sorts || []).length;
-      var m = window.Store.getChapterMastery(ch);
-      totalPairs += m.total;
-      masteredPairs += m.mastered;
-    });
     var mistakeCount = window.Store.getMistakeCount();
 
     var cards = chapters.map(function (ch) {
@@ -216,7 +171,7 @@
       var pct = tCount ? Math.round((rCount / tCount) * 100) : 0;
       var m = window.Store.getChapterMastery(ch);
       var unitChips = getTopicCatalog(ch.id).slice(0, 6).map(function (u) {
-        return '<a href="#/quiz/play/' + esc(u.key) + '/ab" class="chapter-topic-link" title="直接考「' + esc(u.title) + '」">' + esc(u.title) + '</a>';
+        return '<a href="#/quiz/play/' + esc(u.key) + '/ab" class="chapter-topic-link" title="測驗「' + esc(u.title) + '」">' + esc(u.title) + '</a>';
       }).join('');
 
       return '<article class="chapter-card" style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
@@ -225,7 +180,6 @@
         '<span class="chapter-icon-badge">' + window.uiIcon(ch.icon || 'spark', 18) + '</span>' +
         '<span class="chapter-num">' + esc(ch.shortTitle) + '</span>' +
         '</div>' +
-        '<span class="chapter-weight">統測 ' + esc(ch.weight) + '</span>' +
         '</div>' +
         '<div>' +
         '<h3 class="chapter-title">' + esc(ch.title) + '</h3>' +
@@ -237,8 +191,8 @@
         '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
         '</div>' +
         '<div class="chapter-card-actions">' +
-        '<a href="#/chapter/' + ch.id + '" class="btn btn-soft btn-sm">圖解學習</a>' +
-        '<a href="#/quiz/' + ch.id + '" class="btn btn-primary btn-sm">挑小主題測驗</a>' +
+        '<a href="#/chapter/' + ch.id + '" class="btn btn-soft btn-sm">圖解</a>' +
+        '<a href="#/quiz/' + ch.id + '" class="btn btn-primary btn-sm">測驗</a>' +
         '</div>' +
         '</article>';
     }).join('');
@@ -246,28 +200,16 @@
     appEl.innerHTML =
       '<section class="hero-v2">' +
       '<div class="hero-v2-main">' +
-      '<h1>商業概論圖解與配對</h1>' +
-      '<p>專為視覺記憶設計：每節用不同圖解呈現（心智圖、雙環圖、光譜尺規、同心圓、雙曲線、PK 對決），測驗<strong>鎖定同一主題</strong>出題，支援連線、串連、分類歸隊、翻牌與短詞快選。</p>' +
+      '<h1>商業概論</h1>' +
       '<div class="hero-actions">' +
-      '<button type="button" class="btn btn-primary" id="hero-random-quiz">隨機挑戰一個主題</button>' +
-      '<a href="#/quiz" class="btn">挑選主題與題型</a>' +
+      '<button type="button" class="btn btn-primary" id="hero-random-quiz">隨機測驗</button>' +
+      '<a href="#/quiz" class="btn">小主題測驗</a>' +
       '<a href="#/mistakes" class="btn">錯題重連（' + mistakeCount + '）</a>' +
       '</div>' +
       '</div>' +
-      buildWeightDonut() +
       '</section>' +
-      '<section class="stats-strip">' +
-      '<div class="stat-card"><div class="stat-label">圖解進度</div><div class="stat-value">' + readTopics + '<small>/ ' + totalTopics + ' 節</small></div></div>' +
-      '<div class="stat-card"><div class="stat-label">配對熟記數</div><div class="stat-value">' + masteredPairs + '<small>/ ' + totalPairs + ' 組</small></div></div>' +
-      '<div class="stat-card"><div class="stat-label">分類歸隊題組</div><div class="stat-value">' + totalSorts + '<small>關</small></div></div>' +
-      '<div class="stat-card"><div class="stat-label">待重連錯題</div><div class="stat-value">' + mistakeCount + '<small>組</small></div></div>' +
-      '</section>' +
-      '<div class="section-head"><h2>章節地圖（CH1～CH6）</h2><button type="button" class="btn btn-sm" id="reset-progress-btn">重設進度</button></div>' +
-      '<section class="chapter-grid">' + cards + '</section>' +
-      '<div class="future-strip">' +
-      '<span>預留擴充：<strong>CH7～CH10</strong>（剩餘 36% 命題範圍）匯入後即可無痛加入。</span>' +
-      '<span class="pill">6 種測驗模式 × 15+ 圖解格式</span>' +
-      '</div>';
+      '<div class="section-head"><h2>章節（CH1～CH6）</h2><button type="button" class="btn btn-sm" id="reset-progress-btn">重設進度</button></div>' +
+      '<section class="chapter-grid">' + cards + '</section>';
 
     document.getElementById('hero-random-quiz').addEventListener('click', function () {
       var pickable = getTopicCatalog('all').filter(function (th) { return th.pairs.length >= 3; });
@@ -341,7 +283,7 @@
     var quizBarHtml = unitQuizRows ? '<div class="visual-quiz-bar">' + unitQuizRows + '</div>' : '';
 
     var mnemonicHtml = topic.mnemonic
-      ? '<div class="mnemonic-strip"><span class="mnemonic-label">口訣速記</span><span class="mnemonic-text">' + esc(topic.mnemonic) + '</span></div>'
+      ? '<div class="mnemonic-strip"><span class="mnemonic-label">重點</span><span class="mnemonic-text">' + esc(topic.mnemonic) + '</span></div>'
       : '';
 
     appEl.innerHTML =
@@ -352,15 +294,13 @@
       '<div class="page-title-row">' +
       '<span class="chapter-icon-badge">' + window.uiIcon(ch.icon || 'spark', 18) + '</span>' +
       '<h1>' + esc(ch.title) + '</h1>' +
-      '<span class="pill pill-accent">統測佔比 ' + esc(ch.weight) + '</span>' +
       '</div></div>' +
-      '<a href="#/quiz/' + ch.id + '" class="btn btn-sm">本章所有小主題測驗</a>' +
+      '<a href="#/quiz/' + ch.id + '" class="btn btn-sm">本章測驗</a>' +
       '</div>' +
       '<nav class="topic-tabs" aria-label="章節圖解分頁">' + tabsHtml + '</nav>' +
       '<section class="visual-stage">' +
       '<div class="visual-stage-head">' +
-      '<div><h2>' + esc(topic.title) + '</h2><p>' + esc(topic.subtitle || '') + '</p></div>' +
-      (topic.hot ? '<span class="pill pill-warning">高頻重點</span>' : '') +
+      '<div><h2>' + esc(topic.title) + '</h2>' + (topic.subtitle ? '<p>' + esc(topic.subtitle) + '</p>' : '') + '</div>' +
       '</div>' +
       mnemonicHtml +
       '<div id="visual-mount"></div>' +
@@ -459,10 +399,9 @@
       '<div class="page-header">' +
       '<div>' +
       '<div class="breadcrumb"><a href="#/">章節地圖</a><span>/</span><span>小主題測驗</span></div>' +
-      '<h1>選擇一個「小主題」直接開考</h1>' +
-      '<p style="margin:4px 0 0;color:var(--text-secondary);font-size:13.5px;">例如選 <strong>CH2 ▸ 創業風險（外/內）</strong>，整場測驗就<strong>只會考創業風險</strong>，絕不跳出其他小主題。每張卡直接點題型即可開始！</p>' +
+      '<h1>小主題測驗</h1>' +
       '</div>' +
-      '<button type="button" class="btn btn-primary btn-sm" id="hub-random-unit">隨機挑一小主題</button>' +
+      '<button type="button" class="btn btn-primary btn-sm" id="hub-random-unit">隨機一題組</button>' +
       '</div>' +
       '<div class="quiz-filter-bar"><div class="seg-row">' + chTabs + '</div></div>' +
       groupsHtml;
@@ -550,9 +489,8 @@
       '<div class="breadcrumb"><a href="#/quiz/' + theme.chapterId + '">' + esc(theme.chapterShort) + ' 小主題</a><span>/</span><a href="#/chapter/' + theme.chapterId + '/' + theme.topicId + '">查看圖解</a></div>' +
       '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
       '<h1 style="margin:0;font-size:22px;">' + esc(theme.fullTitle) + '</h1>' +
-      '<span class="pill pill-accent">' + (isDesktop ? '💻 電腦全題版（一次考完 ' + theme.pairs.length + ' 組）' : '📱 手機精簡版（每局最多 6 組）') + '</span>' +
       '<span class="unit-rec-badge ' + (recDone ? 'done' : '') + ' js-round-badge">' +
-      (recDone ? '已考完所有觀念 ' : '建議 ' + recRounds + ' 次・已涵蓋 ') + covInfo.covered + '/' + covInfo.total + ' 觀念（' + doneRounds + ' 輪）</span>' +
+      (recDone ? '已涵蓋 ' : '建議 ' + recRounds + ' 次・') + covInfo.covered + '/' + covInfo.total + '（' + doneRounds + ' 輪）</span>' +
       '</div></div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
       modeSwitchHtml +
@@ -574,7 +512,7 @@
       if (badge) {
         var ok = newCov.covered >= newCov.total && newCov.total > 0;
         badge.classList.toggle('done', ok);
-        badge.textContent = (ok ? '已考完所有觀念 ' : '建議 ' + recRounds + ' 次・已涵蓋 ') + newCov.covered + '/' + newCov.total + ' 觀念（' + newDone + ' 輪）';
+        badge.textContent = (ok ? '已涵蓋 ' : '建議 ' + recRounds + ' 次・') + newCov.covered + '/' + newCov.total + '（' + newDone + ' 輪）';
       }
     };
 

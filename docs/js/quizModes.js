@@ -89,7 +89,7 @@
 
       container.innerHTML =
         '<div class="quiz-hint-bar">' +
-        '<span>分類任務：<strong>' + esc(challenge.title) + '</strong>（先點選上方卡片，再點下方對應分類框；點已放入的卡片可退回）</span>' +
+        '<span><strong>' + esc(challenge.title) + '</strong></span>' +
         '<span class="pill">剩餘 ' + unplaced.length + ' 張</span>' +
         '</div>' +
         '<div class="sort-wrap">' +
@@ -219,7 +219,7 @@
       var doneHtml = done
         ? '<div class="result-banner"><div class="result-head">' +
           '<div><div class="result-score perfect">完成 ' + pairs.length + ' 組翻牌配對！</div>' +
-          '<div style="font-size:13px;color:var(--text-secondary);">共嘗試 ' + attempts + ' 次翻牌，所有卡牌每局隨機打亂。</div></div>' +
+          '<div style="font-size:13px;color:var(--text-secondary);">翻牌 ' + attempts + ' 次</div></div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
           '<button type="button" class="btn btn-primary js-new">再玩一局（重新洗牌）</button>' +
           (config.onNextTopic ? '<button type="button" class="btn js-next-topic">換下一個主題</button>' : '') +
@@ -228,7 +228,7 @@
 
       container.innerHTML =
         '<div class="quiz-hint-bar">' +
-        '<span>翻開兩張卡片，將同一主題的 <strong>A 概念</strong> 與 <strong>B 特徵</strong> 配成對。</span>' +
+        '<span>配對同主題 A 與 B</span>' +
         '<span class="pill">已配對 ' + matchedCount + ' / ' + pairs.length + '</span>' +
         '</div>' +
         '<div class="memory-grid">' + gridHtml + '</div>' +

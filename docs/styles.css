@@ -1928,46 +1928,41 @@ a:focus-visible,
    v2 Upgrade — Richer Infographic Components & Multi-Mode Quiz Styles
    ============================================================================ */
 
-/* ---------- Hero Donut & Chapter Visuals ---------- */
+/* ---------- Compact Home Header ---------- */
 .hero-v2 {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.75fr);
-  gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 24px 26px;
+  border-radius: 16px;
+  padding: 18px 22px;
   box-shadow: var(--shadow-sm);
-  margin-bottom: 22px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-v2::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(600px circle at 95% 0%, var(--accent-soft), transparent 55%);
-  pointer-events: none;
+  margin-bottom: 20px;
 }
 
 .hero-v2-main {
-  position: relative;
-  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
 }
 
 .hero-v2-main h1 {
-  margin: 0 0 8px;
-  font-size: 28px;
+  margin: 0;
+  font-size: 24px;
   letter-spacing: -0.025em;
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .hero-v2-main p {
-  margin: 0 0 18px;
+  margin: 0;
   color: var(--text-secondary);
-  font-size: 14.5px;
+  font-size: 14px;
   max-width: 560px;
 }
 
@@ -3032,15 +3027,14 @@ a:focus-visible,
 
 /* ============================================================================
    v4 Visual Cheat-Sheet, Diff-Highlight Table & Route Comparison Components
-   Goal: Beat static PDF clarity — everything visible at once + interactive diff
-         highlight + column PK filter + click-to-peek active recall blur!
+   Interactive comparison table toolbar & controls
    ============================================================================ */
 
 .dt-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 10px;
   margin-bottom: 12px;
 }

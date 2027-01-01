@@ -49,7 +49,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'chain-types',
       shortTitle: '五大連鎖組織',
       title: '五大連鎖組織全景 PK 表（RC / FC2 / FC1 / VC / CC）',
-      subtitle: '按「凸顯差異列」或「遮字背誦」，一秒看懂店面所有權、決策權、費用與利潤！',
+      subtitle: '直營・自願・委託・特許加盟之權責與費用比較',
       mnemonic: '關鍵區分：FC1 店面自備・決策歸總部｜FC2 總部出硬體・利潤共享',
       hot: true,
       diagram: {
@@ -79,7 +79,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: '3s',
       shortTitle: '3S 原則',
       title: '連鎖經營 3S 三支柱圖',
-      subtitle: '一次攤開簡單化・專業化・標準化的定義、手段與舉例。',
+      subtitle: '簡單化・專業化・標準化（3S 原則）',
       mnemonic: '簡（手冊流程）・專（總部分工）・標（CIS / SOP / 中央廚房）',
       hot: true,
       diagram: {
@@ -91,7 +91,7 @@ window.COMMERCIAL_CHAPTERS.push({
               { id: 'eng', label: '英文' },
               { id: 'goal', label: '核心精神' },
               { id: 'tool', label: '常用做法' },
-              { id: 'ex', label: '原創短例' }
+              { id: 'ex', label: '舉例' }
             ],
             rows: [
               { label: '簡單化', values: { eng: 'Simplification', goal: { text: '化繁為簡', tone: 'blue' }, tool: '工作手冊・簡化作業程序', ex: '圖解沖泡比例表讓新人快速上手' } },
@@ -106,7 +106,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'alliance',
       shortTitle: '異業結盟',
       title: '異業結盟七大型態 & 成功關鍵速查表',
-      subtitle: '不須逐一點擊，直接看七種結盟的「目的 × 具體手段 × 關鍵提醒」！',
+      subtitle: '七種異業結盟方式之目的與運作特徵',
       hot: true,
       diagram: {
         type: 'sheet',
@@ -120,7 +120,7 @@ window.COMMERCIAL_CHAPTERS.push({
               cols: [
                 { id: 'goal', label: '主要目的' },
                 { id: 'how', label: '常見合作方式' },
-                { id: 'ex', label: '原創短例' }
+                { id: 'ex', label: '舉例' }
               ],
               rows: [
                 { label: '生產製造型', values: { goal: { text: '提高產製效能', tone: 'blue' }, how: '委託代工・統一採購・合資設廠', ex: '兩品牌合資設立烘焙工廠降本' } },
@@ -150,7 +150,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'micro',
       shortTitle: '微型企業',
       title: '微型企業籌設三階段 & 營運計畫書六要素',
-      subtitle: '員工（不含負責人）未滿 5 人之企業，三階段一次看懂。',
+      subtitle: '員工（不含負責人）未滿 5 人之企業發展三階段',
       diagram: {
         type: 'diffTable',
         tables: [

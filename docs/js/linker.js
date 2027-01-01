@@ -615,7 +615,7 @@
       }
 
       return '<div class="quiz-hint-bar">' +
-        '<span>操作：<strong>點擊配對</strong>（先點左欄再點右欄）或直接<strong>拖曳圓點畫線</strong>；選項順序每局隨機打亂。</span>' +
+        '<span>點擊或拖曳連線</span>' +
         '<span class="pill">已連 <strong class="js-link-count">0 / ' + totalRequiredLinks() + '</strong></span>' +
         '</div>' +
         '<div class="linker-board-wrap">' +
@@ -1044,7 +1044,7 @@
 
     container.innerHTML =
       '<div class="quiz-hint-bar">' +
-      '<span>多對一連線：<strong>' + esc(challenge.title || '歸納連線') + '</strong>（左側每項皆連到右側<strong>同一個正確分類</strong>，右欄可接收多條線！）</span>' +
+      '<span><strong>' + esc(challenge.title || '多對一連線') + '</strong>（可多對一）</span>' +
       '<span class="pill">已連 <strong class="js-link-count">0 / ' + leftItems.length + '</strong></span>' +
       '</div>' +
       '<div class="linker-board-wrap">' +

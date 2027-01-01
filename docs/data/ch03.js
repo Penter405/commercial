@@ -15,7 +15,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'consumer-law',
       shortTitle: '現代化與消保',
       title: '消保法關鍵天數 & 四種特種交易速查表',
-      subtitle: '直接攤開法定審閱期（30 天內）、猶豫期（7 天）與 7 類例外品項。',
+      subtitle: '定型化契約審閱期、通訊／訪問交易猶豫期及例外商品',
       hot: true,
       diagram: {
         type: 'sheet',
@@ -62,7 +62,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'five-flows',
       shortTitle: '五流總覽比較',
       title: '現代化商業「五流」全景對照表',
-      subtitle: '一次並排看清商流・物流・金流・資訊流・服務流的「流什麼、關鍵機能與差異」。',
+      subtitle: '商流・物流・金流・資訊流・服務流之標的與機能',
       hot: true,
       diagram: {
         type: 'diffTable',
@@ -91,7 +91,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'payment-tools',
       shortTitle: '金流工具比較',
       title: '現代金流支付工具全景 PK 表',
-      subtitle: '按下「凸顯差異列」或「遮字背誦」，馬上分清 Debit、Credit、Charge！',
+      subtitle: '簽帳金融卡・信用卡・簽帳卡與電子支付工具比較',
       mnemonic: 'Debit＝立刻扣款｜Credit＝有額度可循環｜Charge＝無額度須全繳',
       hot: true,
       diagram: {
@@ -122,7 +122,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'info-tools',
       shortTitle: '資訊流科技',
       title: '資訊流八大技術規格差異表',
-      subtitle: '把條碼、RFID、NFC、POS、EDI、VAN、CAPS、巨量資料排排站比較！',
+      subtitle: '條碼・RFID・NFC・POS・EDI・VAN・CAPS 等自動化技術',
       mnemonic: 'RFID＝盤點/ETC（免對準批次）｜NFC＝極短距支付｜CAPS＝亮燈揀貨',
       hot: true,
       diagram: {
@@ -153,7 +153,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'service-tri',
       shortTitle: '服務三角形',
       title: '服務行銷三角形（全展開三邊＋四特性）',
-      subtitle: '把公司、員工、顧客三個箭頭關係直接並列，加上服務業四大特性。',
+      subtitle: '內部・外部・互動行銷關係與服務業四大特性',
       diagram: {
         type: 'sheet',
         blocks: [

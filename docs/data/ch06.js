@@ -15,7 +15,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'stp',
       shortTitle: 'STP 與目標市場',
       title: 'STP 流程 & 三種目標市場選擇策略對照',
-      subtitle: '直接並列比較「無差異（大眾）／差異化（分眾）／集中式（利基）」的產品與市場配置！',
+      subtitle: '無差異・差異化・集中式目標市場策略',
       hot: true,
       diagram: {
         type: 'sheet',
@@ -66,7 +66,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'segmentation',
       shortTitle: '市場區隔變數',
       title: '市場區隔四大變數 & 五大有效條件對照表',
-      subtitle: '一眼分辨地理、人口統計、心理與行為變數，不用逐一展開。',
+      subtitle: '地理・人口統計・心理・行為四類市場區隔變數',
       mnemonic: '有效五條件：可衡量・可接近・足量・可行動・可差異',
       hot: true,
       diagram: {
@@ -80,7 +80,7 @@ window.COMMERCIAL_CHAPTERS.push({
               cols: [
                 { id: 'basis', label: '判斷基準' },
                 { id: 'items', label: '常見項目' },
-                { id: 'ex', label: '原創短例' }
+                { id: 'ex', label: '舉例' }
               ],
               rows: [
                 { label: '地理環境變數', values: { basis: '自然與人文環境', items: '區域・都市規模・氣候・地形', ex: '寒帶國家熱賣厚羽絨外套' } },
@@ -108,7 +108,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'product-levels',
       shortTitle: '產品五層次',
       title: '產品五層次全覽（核心 → 潛在）',
-      subtitle: '由內而外五層一次看清「抽象需求・實體功能・顧客期待・額外優勢・未來創新」。',
+      subtitle: '核心・基本・期望・附加・潛在五層次產品概念',
       hot: true,
       diagram: {
         type: 'diffTable',
@@ -118,7 +118,7 @@ window.COMMERCIAL_CHAPTERS.push({
             cols: [
               { id: 'nature', label: '定位重點' },
               { id: 'desc', label: '關鍵定義' },
-              { id: 'ex', label: '原創舉例（空氣清淨機）' }
+              { id: 'ex', label: '舉例（空氣清淨機）' }
             ],
             rows: [
               { label: '① 核心產品', values: { nature: { text: '最內層・抽象利益', tone: 'red' }, desc: '顧客真正想滿足的根本需求或解決的問題', ex: '呼吸乾淨安心的空氣' } },
@@ -135,7 +135,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'plc',
       shortTitle: '產品生命週期',
       title: '產品生命週期（PLC）雙曲線 & 四階段全表',
-      subtitle: '上方圖解看虧損區與雙高峰，下方總表一次比較四階段所有指標！',
+      subtitle: '導入・成長・成熟・衰退四階段銷售與行銷重點',
       mnemonic: '廣告順序：導入「告知」→ 成長「說服」→ 成熟「提醒」→ 衰退「減少」',
       hot: true,
       diagram: {
@@ -182,7 +182,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'pricing',
       shortTitle: '訂價策略',
       title: '五大訂價策略全景分類表 & 公式',
-      subtitle: '一次看清成本・顧客・競爭・新產品・促銷五大類，直接按下「遮字背誦」驗收！',
+      subtitle: '成本・顧客・競爭・新產品・促銷五大訂價法',
       hot: true,
       diagram: {
         type: 'diffTable',
@@ -192,7 +192,7 @@ window.COMMERCIAL_CHAPTERS.push({
             cols: [
               { id: 'cat', label: '所屬導向' },
               { id: 'rule', label: '核心邏輯／公式' },
-              { id: 'ex', label: '原創短例' }
+              { id: 'ex', label: '舉例' }
             ],
             rows: [
               { label: '成本加成訂價', values: { cat: { text: '成本導向', tone: 'blue' }, rule: '單位成本 × (1 ＋ 加成百分比)', ex: '成本穩定商品直接加固定毛利率' } },
@@ -218,7 +218,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'channel-promo',
       shortTitle: '通路策略',
       title: '通路長度（短 vs 長）& 通路密度（三種配銷）比較',
-      subtitle: '上面比「經過幾層中間商」，下面比「同一區域開幾間點」！',
+      subtitle: '通路長度考量因素與密集・選擇・獨家配銷策略',
       hot: true,
       diagram: {
         type: 'diffTable',
@@ -258,7 +258,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'promo-4c',
       shortTitle: '推廣與 4C',
       title: '促銷組合五工具比較 & 4P ↔ 4C 對應表',
-      subtitle: '直接看「面對面 vs 非面對面」與「付費 vs 非付費」，秒分五種促銷工具！',
+      subtitle: '人員銷售・廣告・公共關係・銷售促進・直效行銷比較',
       mnemonic: '4P → 4C：產品→需求・價格→成本・通路→便利・推廣→溝通',
       diagram: {
         type: 'sheet',

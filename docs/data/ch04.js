@@ -15,7 +15,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'kind-vs-type',
       shortTitle: '業種 vs 業態',
       title: '業種店 VS 業態店差異對照表',
-      subtitle: '五個維度直接並列：按下「凸顯差異列」或「遮字背誦」秒分兩者！',
+      subtitle: '業種與業態之定義、分類依據與經營重點',
       mnemonic: '業種＝看賣什麼（替廠商賣貨）／業態＝看怎麼賣（替顧客挑貨）',
       hot: true,
       diagram: {
@@ -33,7 +33,7 @@ window.COMMERCIAL_CHAPTERS.push({
               { label: '核心理念', values: { kind: '以推銷特定商品為主', type: '以滿足顧客多元需求為主' } },
               { label: '商家角色', values: { kind: { text: '銷售代理（替廠商賣）', tone: 'purple' }, type: { text: '採購代理（替顧客挑）', tone: 'green' } } },
               { label: '經營重心', values: { kind: '專精商品知識', type: '掌握顧客情報與行銷' } },
-              { label: '原創短例', values: { kind: '五金行・眼鏡店・麵包店', type: '便利商店・量販店・百貨・購物中心' } }
+              { label: '舉例', values: { kind: '五金行・眼鏡店・麵包店', type: '便利商店・量販店・百貨・購物中心' } }
             ]
           }
         ]
@@ -43,7 +43,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'store-retail',
       shortTitle: '零售業比較',
       title: '六大有店鋪零售業全景差異表',
-      subtitle: '自由勾選 2～3 家 PK 並排，直接比對營業時間、周轉率、價格帶與主力商品。',
+      subtitle: '百貨・量販・超市・超商等零售型態比較',
       hot: true,
       diagram: {
         type: 'diffTable',
@@ -74,7 +74,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'mlm-vs-pyramid',
       shortTitle: '傳銷 vs 老鼠會',
       title: '多層次傳銷（合法）VS 老鼠會（違法）對照表',
-      subtitle: '依《多層次傳銷管理法》，一眼分辨合法銷售與違法吸金的四大界線！',
+      subtitle: '依《多層次傳銷管理法》區分合法傳銷與違法變質',
       mnemonic: '合法＝賣商品＋報備＋可退貨／違法＝拉人頭＋高額入會費＋無報備',
       hot: true,
       diagram: {
@@ -115,7 +115,7 @@ window.COMMERCIAL_CHAPTERS.push({
               cols: [
                 { id: 'form', label: '交付方式' },
                 { id: 'sync', label: '即時互動？' },
-                { id: 'ex', label: '原創短例' }
+                { id: 'ex', label: '舉例' }
               ],
               rows: [
                 { label: '實體商品', values: { form: '物流宅配／超商取貨', sync: '—', ex: '運動鞋、藍牙耳機、常溫零食' } },
@@ -140,7 +140,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'fresh-logistics',
       shortTitle: '生鮮與物流中心',
       title: '物流中心三大經營型態差異表 & 生鮮處理五步驟',
-      subtitle: '兩欄直覺判斷：這家物流中心「接不接外部單？」、「自己有沒有買賣商品？」。',
+      subtitle: '各類物流中心之服務對象與商品買賣特性',
       hot: true,
       diagram: {
         type: 'sheet',
@@ -192,7 +192,7 @@ window.COMMERCIAL_CHAPTERS.push({
       id: 'wholesalers',
       shortTitle: '盤商・代理・經銷',
       title: '盤商・代理商・經銷商差異表 & 四類代理商',
-      subtitle: '直接看「商品所有權」與「獲利來源」，一秒不再混淆！',
+      subtitle: '代理商與經銷商之所有權、風險與報酬差異',
       mnemonic: '判斷關鍵：代理商無商品所有權（領佣金）／經銷商買斷取得所有權（賺價差）',
       hot: true,
       diagram: {

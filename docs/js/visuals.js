@@ -50,7 +50,7 @@
     }).join('');
     var badge = item.badge ? '<span class="pill pill-accent">' + esc(item.badge) + '</span>' : '';
     var example = item.example
-      ? '<p style="margin-top:8px;"><strong>原創短例：</strong>' + esc(item.example) + '</p>'
+      ? '<p style="margin-top:8px;"><strong>舉例：</strong>' + esc(item.example) + '</p>'
       : '';
     return '<div class="detail-panel">' +
       '<div class="detail-panel-head">' +
@@ -893,12 +893,11 @@
       function draw() {
         var topToggles =
           '<div class="dt-toolbar">' +
-          '<span style="font-size:12.5px;color:var(--text-muted);">點選欄位可篩選 PK 對象；右方一鍵凸顯差異或遮住考自己。</span>' +
           '<div class="dt-toggles">' +
           '<button type="button" class="dt-toggle-btn ' + (diffOnly ? 'active' : '') + ' js-diff-toggle">' +
-          (diffOnly ? '✓ 只凸顯差異中' : '凸顯差異列') + '</button>' +
+          (diffOnly ? '✓ 只看差異' : '凸顯差異') + '</button>' +
           '<button type="button" class="dt-toggle-btn ' + (blurMode ? 'active' : '') + ' js-blur-toggle">' +
-          (blurMode ? '✓ 遮字背誦中（點格偷看）' : '遮字背誦') + '</button>' +
+          (blurMode ? '✓ 遮字背誦中' : '遮字背誦') + '</button>' +
           '</div></div>';
 
         var tablesHtml = tables.map(function (tbl, tIdx) {
