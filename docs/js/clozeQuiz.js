@@ -90,6 +90,56 @@
       pushCardList(vItems, '重點對照', '項目', '說明');
     } else if (diagram.type === 'layerStack') {
       pushCardList(diagram.layers || [], '層次重點', '層級', '核心說明');
+    } else if (diagram.type === 'splitPills') {
+      var spItems = [];
+      (diagram.groups || []).forEach(function (g) {
+        (g.items || []).forEach(function (it) {
+          spItems.push({ title: it.title, group: g.title, desc: it.desc || '' });
+        });
+      });
+      if (spItems.length >= 2) {
+        sources.push({
+          kind: 'list',
+          title: diagram.title || '分類對照',
+          rowHead: '項目',
+          cols: [{ id: 'grp', label: '所屬分類' }, { id: 'desc', label: '說明' }],
+          rows: spItems.map(function (it) {
+            return { label: it.title, values: { grp: { text: it.group, tone: 'blue' }, desc: it.desc } };
+          })
+        });
+      }
+    } else if (diagram.type === 'stepTimeline') {
+      var stStages = diagram.stages || [];
+      if (stStages.length >= 2) {
+        pushCardList(
+          stStages.map(function (st) {
+            return { title: st.title, desc: st.goal || (st.points && st.points[0]) || '' };
+          }),
+          diagram.title || '階段流程',
+          '階段',
+          '核心目標'
+        );
+      }
+    } else if (diagram.type === 'mindTree') {
+      var mtItems = [];
+      (diagram.branches || []).forEach(function (br) {
+        (br.children || []).forEach(function (ch) {
+          mtItems.push({ title: ch.title, group: br.title, desc: ch.desc || '' });
+        });
+      });
+      if (mtItems.length >= 2) {
+        sources.push({
+          kind: 'list',
+          title: diagram.title || '分類樹重點',
+          rowHead: '項目',
+          cols: [{ id: 'grp', label: '所屬分支' }, { id: 'desc', label: '核心說明' }],
+          rows: mtItems.map(function (it) {
+            return { label: it.title, values: { grp: { text: it.group, tone: 'blue' }, desc: it.desc } };
+          })
+        });
+      }
+    } else if (diagram.type === 'quadGrid') {
+      pushCardList(diagram.cells || [], diagram.title || '四象限重點', '象限', '重點說明');
     } else if (diagram.type === 'sheet') {
       (diagram.blocks || []).forEach(function (b) {
         if (b.kind === 'table' && b.table) {
@@ -110,6 +160,59 @@
         } else if (b.kind === 'versus') {
           var vs = [].concat((b.left && b.left.items) || [], (b.right && b.right.items) || []);
           pushCardList(vs, b.title, '項目', '說明');
+        } else if (b.kind === 'splitPills' && b.data) {
+          var bsp = [];
+          (b.data.groups || []).forEach(function (g) {
+            (g.items || []).forEach(function (it) {
+              bsp.push({ title: it.title, group: g.title, desc: it.desc || '' });
+            });
+          });
+          if (bsp.length >= 2) {
+            sources.push({
+              kind: 'list',
+              title: b.title || '分類對照',
+              rowHead: '項目',
+              cols: [{ id: 'grp', label: '所屬分類' }, { id: 'desc', label: '說明' }],
+              rows: bsp.map(function (it) {
+                return { label: it.title, values: { grp: { text: it.group, tone: 'blue' }, desc: it.desc } };
+              })
+            });
+          }
+        } else if (b.kind === 'mindTree' && b.data) {
+          var bmt = [];
+          (b.data.branches || []).forEach(function (br) {
+            (br.children || []).forEach(function (ch) {
+              bmt.push({ title: ch.title, group: br.title, desc: ch.desc || '' });
+            });
+          });
+          if (bmt.length >= 2) {
+            sources.push({
+              kind: 'list',
+              title: b.title || '分類樹重點',
+              rowHead: '項目',
+              cols: [{ id: 'grp', label: '所屬分支' }, { id: 'desc', label: '核心說明' }],
+              rows: bmt.map(function (it) {
+                return { label: it.title, values: { grp: { text: it.group, tone: 'blue' }, desc: it.desc } };
+              })
+            });
+          }
+        } else if (b.kind === 'quadGrid' && b.data && (b.data.cells || []).length >= 2) {
+          pushCardList(
+            b.data.cells.map(function (c) {
+              return { title: c.code || c.title, desc: c.desc || (c.items && c.items.join('・')) || '' };
+            }),
+            b.title,
+            '代碼',
+            '關鍵內容'
+          );
+        } else if (b.kind === 'flowBand' && b.data && (b.data.lanes || []).length) {
+          var fbNodes = [];
+          (b.data.lanes || []).forEach(function (ln) {
+            (ln.nodes || []).forEach(function (nd) {
+              fbNodes.push({ title: nd.title, desc: nd.sub || '' });
+            });
+          });
+          pushCardList(fbNodes, b.title, '角色／節點', '說明');
         }
       });
     }

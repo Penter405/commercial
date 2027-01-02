@@ -290,11 +290,12 @@
     var prevTopic = idx > 0 ? topics[idx - 1] : null;
     var nextTopic = idx < topics.length - 1 ? topics[idx + 1] : null;
 
-    /* ----- CH1: Clean 2-Zone Layout (知識區 ｜ 測驗區: 多對一 + 挖空 + 翻卡) ----- */
-    if (ch.id === 'ch01') {
+    /* ----- CH1–CH6: Clean 2-Zone Layout (知識區 ｜ 測驗區: 多對一 + 挖空 + 翻卡) ----- */
+    if (ch.id === 'ch01' || ch.id === 'ch02' || ch.id === 'ch03' || ch.id === 'ch04' || ch.id === 'ch05' || ch.id === 'ch06') {
       var activeZone = sectionTab === 'quiz' ? 'quiz' : 'knowledge';
       var topicSorts = (ch.sorts || []).filter(function (s) { return s.topicId === topic.id; })
         .map(function (s) { return Object.assign({ chapterId: ch.id }, s); });
+      var linkedMs = window.MissionStore ? window.MissionStore.getByTopic(ch.id, topic.id) : null;
 
       var zoneTabsHtml =
         '<div class="kz-tabs" role="tablist" aria-label="知識區與測驗區">' +
@@ -335,7 +336,12 @@
           ? '<section class="kz-section"><div class="kz-sec-head"><h3>翻卡複習</h3></div><div id="recap-mount"></div></section>'
           : '';
 
-        zoneBodyHtml = m2oBlock + clozeBlock + recapBlock;
+        var missionLinkBlock = linkedMs
+          ? '<section class="kz-section"><div class="kz-sec-head"><h3>進階實戰任務</h3>' +
+            '<a href="#/mission/' + esc(linkedMs.id) + '" class="btn btn-sm">' + esc(linkedMs.title) + ' →</a></div></section>'
+          : '';
+
+        zoneBodyHtml = m2oBlock + clozeBlock + recapBlock + missionLinkBlock;
       }
 
       appEl.innerHTML =
@@ -587,7 +593,7 @@
         var isDone = cov.covered >= cov.total && cov.total > 0;
 
         var modeBtns = [];
-        if (ch.id === 'ch01') {
+        if (ch.id === 'ch01' || ch.id === 'ch02' || ch.id === 'ch03' || ch.id === 'ch04' || ch.id === 'ch05' || ch.id === 'ch06') {
           if (u.sorts.length >= 1) {
             modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/m2o" class="unit-mode-btn primary">多對一</a>');
           }
