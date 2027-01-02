@@ -7,7 +7,8 @@
 (function () {
   var appEl = document.getElementById('app');
   var mistakeBadge = document.getElementById('mistake-badge');
-  var themeToggle = document.getElementById('theme-toggle');
+  var settingsToggle = document.getElementById('settings-toggle');
+  var settingsMenu = document.getElementById('settings-menu');
   var deviceToggle = document.getElementById('device-mode-toggle');
   var activeInstance = null;
 
@@ -232,58 +233,23 @@
   /* ---------- View 1: Home / Chapter Map ---------- */
   function renderHome() {
     setNavActive('home');
-    var mistakeCount = window.Store.getMistakeCount();
-    var allMissions = window.MISSIONS_CATALOG || [];
-    var cleared = window.MissionStore ? window.MissionStore.getClearedCount() : 0;
-    var featuredMissions = allMissions.slice(0, 6);
 
-    var cards = chapters.map(function (ch) {
+    var rows = chapters.map(function (ch) {
       var rCount = window.Store.getChapterReadCount(ch);
       var tCount = (ch.topics || []).length;
-      var pct = tCount ? Math.round((rCount / tCount) * 100) : 0;
-      var m = window.Store.getChapterMastery(ch);
-      var unitChips = getTopicCatalog(ch.id).slice(0, 6).map(function (u) {
-        return '<a href="#/quiz/play/' + esc(u.key) + '/ab" class="chapter-topic-link" title="測驗「' + esc(u.title) + '」">' + esc(u.title) + '</a>';
-      }).join('');
-
-      return '<article class="chapter-card" style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
-        '<div class="chapter-card-top">' +
-        '<div style="display:flex;align-items:center;gap:10px;">' +
-        '<span class="chapter-icon-badge">' + window.uiIcon(ch.icon || 'spark', 18) + '</span>' +
-        '<span class="chapter-num">' + esc(ch.shortTitle) + '</span>' +
-        '</div>' +
-        '</div>' +
-        '<div>' +
-        '<h3 class="chapter-title">' + esc(ch.title) + '</h3>' +
-        '<p class="chapter-sub">' + esc(ch.summary) + '</p>' +
-        '</div>' +
-        '<div class="chapter-tags">' + unitChips + '</div>' +
-        '<div class="chapter-progress">' +
-        '<div class="progress-row"><span>已開 ' + rCount + '/' + tCount + '</span><span>熟記 ' + m.mastered + '/' + m.total + '</span></div>' +
-        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
-        '</div>' +
-        '<div class="chapter-card-actions">' +
-        '<a href="#/chapter/' + ch.id + '" class="btn btn-primary btn-sm">先猜再學</a>' +
-        '<a href="#/quiz/' + ch.id + '" class="btn btn-soft btn-sm">速刷配對</a>' +
-        '</div>' +
-        '</article>';
+      return '<a href="#/chapter/' + ch.id + '" class="lf-ch-row">' +
+        '<span class="lf-ch-num">' + esc(ch.shortTitle) + '</span>' +
+        '<span class="lf-ch-title">' + esc(ch.title) + '</span>' +
+        '<span class="lf-ch-meta">' + rCount + '/' + tCount + '</span>' +
+        '<span class="lf-ch-arrow" aria-hidden="true">›</span>' +
+        '</a>';
     }).join('');
 
     appEl.innerHTML =
-      '<section class="hero-v2">' +
-      '<div class="hero-v2-main">' +
-      '<h1>商業概論｜已破 ' + cleared + ' / ' + allMissions.length + ' 關</h1>' +
-      '<div class="hero-actions">' +
-      '<a href="#/missions" class="btn btn-primary">開始實戰任務</a>' +
-      '<a href="#/quiz" class="btn">速刷配對</a>' +
-      '<a href="#/mistakes" class="btn">錯題重連（' + mistakeCount + '）</a>' +
-      '</div>' +
-      '</div>' +
-      '</section>' +
-      '<div class="section-head"><h2>直接闖關：判斷・抓包・經營模擬（CH2）</h2><a href="#/missions" class="btn btn-sm">看全部 ' + allMissions.length + ' 關 →</a></div>' +
-      '<section class="ms-grid" style="margin-bottom:22px;">' + buildMissionCardsHtml(featuredMissions) + '</section>' +
-      '<div class="section-head"><h2>章節（CH1～CH6）</h2><button type="button" class="btn btn-sm" id="reset-progress-btn">重設進度</button></div>' +
-      '<section class="chapter-grid">' + cards + '</section>';
+      '<div class="lf-home">' +
+      '<div class="lf-ch-list">' + rows + '</div>' +
+      '<button type="button" class="lf-link lf-reset-link" id="reset-progress-btn">重設進度</button>' +
+      '</div>';
 
     document.getElementById('reset-progress-btn').addEventListener('click', function () {
       if (window.confirm('確定要清除所有紀錄、任務進度與錯題本嗎？')) {
@@ -324,7 +290,6 @@
 
     var isPilot = window.LessonFlow && window.LessonFlow.isPilot(ch.id, topic.id);
     if (isPilot) {
-      document.body.classList.add('is-lf-pilot');
       var pilotTabsHtml = topics.map(function (t, i) {
         return '<a href="#/chapter/' + ch.id + '/' + t.id + '" class="topic-tab ' + (i === idx ? 'active' : '') + '">' +
           esc(t.shortTitle || t.title) + '</a>';
@@ -816,9 +781,24 @@
   }
 
   /* ---------- Router ---------- */
+  function syncThemeButtons() {
+    var cur = window.Store.getTheme();
+    document.querySelectorAll('[data-theme-set]').forEach(function (btn) {
+      var on = btn.getAttribute('data-theme-set') === cur;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function closeSettings() {
+    if (!settingsMenu || !settingsToggle) return;
+    settingsMenu.hidden = true;
+    settingsToggle.setAttribute('aria-expanded', 'false');
+  }
+
   function route() {
     cleanup();
-    document.body.classList.remove('is-lf-pilot');
+    closeSettings();
     var hash = (location.hash || '#/').replace(/^#/, '');
     var parts = hash.split('/').filter(Boolean);
     if (parts.length === 0) renderHome();
@@ -833,7 +813,27 @@
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  themeToggle.addEventListener('click', function () { window.Store.toggleTheme(); });
+  if (settingsToggle && settingsMenu) {
+    settingsToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var willOpen = settingsMenu.hidden;
+      settingsMenu.hidden = !willOpen;
+      settingsToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (willOpen) syncThemeButtons();
+    });
+    settingsMenu.querySelectorAll('[data-theme-set]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        window.Store.setTheme(btn.getAttribute('data-theme-set'));
+        syncThemeButtons();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!settingsMenu.hidden && !e.target.closest('.settings-wrap')) closeSettings();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !settingsMenu.hidden) closeSettings();
+    });
+  }
   if (deviceToggle) {
     deviceToggle.addEventListener('click', function () {
       window.Store.toggleDeviceMode();
@@ -843,6 +843,7 @@
   }
   window.Store.subscribe(updateMistakeBadge);
   window.addEventListener('hashchange', route);
+  syncThemeButtons();
   updateDeviceButton();
   updateMistakeBadge();
   route();

@@ -59,11 +59,15 @@
       return document.documentElement.getAttribute('data-theme') || 'light';
     },
 
-    toggleTheme: function () {
-      var next = this.getTheme() === 'dark' ? 'light' : 'dark';
+    setTheme: function (theme) {
+      var next = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
       return next;
+    },
+
+    toggleTheme: function () {
+      return this.setTheme(this.getTheme() === 'dark' ? 'light' : 'dark');
     },
 
     getDeviceMode: function () {

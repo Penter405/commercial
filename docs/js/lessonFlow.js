@@ -61,7 +61,7 @@
     return list;
   }
 
-  function renderTable(table, blur) {
+  function renderTable(table, blur, asCards) {
     var cols = table.cols || [];
     var head = '<thead><tr><th>' + esc(table.rowHead || '條件') + '</th>' +
       cols.map(function (c) { return '<th>' + esc(c.label) + '</th>'; }).join('') +
@@ -76,10 +76,10 @@
       }).join('');
       return '<tr><th>' + esc(r.label) + '</th>' + tds + '</tr>';
     }).join('') + '</tbody>';
-    return '<table class="lf-table">' + head + body + '</table>';
+    return '<div class="lf-table-scroll"><table class="lf-table' + (asCards ? ' as-cards' : '') + '">' + head + body + '</table></div>';
   }
 
-  function renderLayer2(topic, blur) {
+  function renderLayer2(topic, blur, asCards) {
     var blocks = ((topic.diagram && topic.diagram.blocks) || []).slice().sort(function (a, b) {
       return (b.kind === 'table' ? 1 : 0) - (a.kind === 'table' ? 1 : 0);
     });
@@ -87,8 +87,11 @@
       if (b.kind === 'table' && b.table) {
         return '<div class="lf-block">' +
           '<div class="lf-row-head"><h4>' + esc(b.title || '') + '</h4>' +
-          '<button type="button" class="lf-link js-blur">' + (blur ? '顯示' : '遮字') + '</button></div>' +
-          renderTable(b.table, blur) + '</div>';
+          '<div class="lf-row-tools">' +
+          '<button type="button" class="lf-link js-view">' + (asCards ? '表格' : '卡片') + '</button>' +
+          '<button type="button" class="lf-link js-blur">' + (blur ? '顯示' : '遮字') + '</button>' +
+          '</div></div>' +
+          renderTable(b.table, blur, asCards) + '</div>';
       }
       if (b.kind === 'cards' && (b.items || []).length) {
         return '<div class="lf-block"><h4>' + esc(b.title || '') + '</h4>' +
@@ -166,6 +169,7 @@
       var cIdx = 0;
       var qInit = [], qQueue = [], qIdx = 0, qPick = null, qOpts = [], qDone = {}, qFirst = {}, qGap = 0, qSaved = false;
       var readBlur = false;
+      var readCards = false;
 
       function optsFor(t) {
         return shuffle([t].concat(shuffle(allPairs.filter(function (p) { return p.id !== t.id; })).slice(0, 3)));
@@ -186,7 +190,7 @@
         if (mode === 'read') {
           var oneLine = String(topic.mnemonic || '').replace(/^關鍵檢查：/, '').trim() || topic.subtitle || '';
           return '<div class="lf-summary">' + esc(oneLine) + '</div>' +
-            '<details class="lf-layer" data-l="2"><summary>對照表</summary><div class="lf-layer-body">' + renderLayer2(topic, readBlur) + '</div></details>' +
+            '<details class="lf-layer" data-l="2"><summary>對照表</summary><div class="lf-layer-body">' + renderLayer2(topic, readBlur, readCards) + '</div></details>' +
             '<details class="lf-layer" data-l="3"><summary>舉例、常見誤區</summary><div class="lf-layer-body">' + renderLayer3(topic) + '</div></details>';
         }
 
@@ -347,6 +351,13 @@
           var om = {};
           container.querySelectorAll('details.lf-layer[data-l]').forEach(function (d) { if (d.open) om[d.getAttribute('data-l')] = true; });
           readBlur = !readBlur;
+          draw(om);
+        });
+        var vb = container.querySelector('.js-view');
+        if (vb) vb.addEventListener('click', function () {
+          var om = {};
+          container.querySelectorAll('details.lf-layer[data-l]').forEach(function (d) { if (d.open) om[d.getAttribute('data-l')] = true; });
+          readCards = !readCards;
           draw(om);
         });
         container.querySelectorAll('.lf-td.is-blur').forEach(function (td) {
