@@ -868,6 +868,7 @@
       var tables = data.tables || [data];
       var diffOnly = false;
       var blurMode = false;
+      var cardView = false;
       var filterQuery = '';
 
       // Track selected columns and Excel-style sort state per table
@@ -974,7 +975,11 @@
                 var diffBadge = (diffOnly && isDiff && shownCols.length >= 2) ? '<span class="dt-diff-mark">異</span>' : '';
                 var cells = shownCols.map(function (c) {
                   var blurCls = blurMode ? 'dt-cell-blur' : '';
-                  return '<td class="' + blurCls + '">' + formatCell(row.values[c.id]) + '</td>';
+                  var cleanLbl = String(c.label || '').replace(/\s*[✓✕]\s*/g, '').trim();
+                  var valObj = row.values[c.id];
+                  var cellTone = valObj && typeof valObj === 'object' ? (valObj.tone || '') : '';
+                  var toneCls = cellTone === 'green' ? ' dt-tone-green' : (cellTone === 'red' ? ' dt-tone-red' : '');
+                  return '<td class="' + blurCls + toneCls + '" data-label="' + esc(cleanLbl) + '">' + formatCell(valObj) + '</td>';
                 }).join('');
                 return '<tr class="' + rowCls + '"><th>' + esc(row.label) + diffBadge + '</th>' + cells + '</tr>';
               }).join('')
@@ -989,7 +994,7 @@
 
           return titleBar +
             chips +
-            '<div class="dt-scroll ' + (diffOnly ? 'diff-only' : '') + '"><table class="dt-table">' + head + '<tbody>' + bodyRows + '</tbody></table></div>' +
+            '<div class="dt-scroll ' + (diffOnly ? 'diff-only' : '') + (cardView ? ' is-cards' : '') + '"><table class="dt-table' + (cardView ? ' as-cards' : '') + '">' + head + '<tbody>' + bodyRows + '</tbody></table></div>' +
             (tbl.note ? '<div class="sheet-callout">' + esc(tbl.note) + '</div>' : '');
         }).join('');
       }
@@ -1057,6 +1062,8 @@
           '<div class="dt-toolbar">' +
           searchBox +
           '<div class="dt-toggles">' +
+          '<button type="button" class="dt-toggle-btn ' + (cardView ? 'active' : '') + ' js-view-toggle">' +
+          (cardView ? '表格' : '卡片') + '</button>' +
           '<button type="button" class="dt-toggle-btn ' + (diffOnly ? 'active' : '') + ' js-diff-toggle">' +
           (diffOnly ? '✓ 只看差異' : '凸顯差異') + '</button>' +
           '<button type="button" class="dt-toggle-btn ' + (blurMode ? 'active' : '') + ' js-blur-toggle">' +
@@ -1066,6 +1073,12 @@
         el.innerHTML = topToggles + '<div class="js-dt-tables">' + buildTablesHtml() + '</div>' + (data.note ? renderDetailPanel(data.note) : '');
         bindTableEvents(el.querySelector('.js-dt-tables'));
 
+        el.querySelector('.js-view-toggle').addEventListener('click', function () {
+          cardView = !cardView;
+          this.classList.toggle('active', cardView);
+          this.textContent = cardView ? '表格' : '卡片';
+          updateTables();
+        });
         el.querySelector('.js-diff-toggle').addEventListener('click', function () {
           diffOnly = !diffOnly;
           this.classList.toggle('active', diffOnly);
@@ -1394,6 +1407,8 @@
           RENDERERS.layerStack(mount, b.data);
         } else if (b.kind === 'splitPills') {
           RENDERERS.splitPills(mount, b.data);
+        } else if (b.kind === 'versus') {
+          RENDERERS.versus(mount, b);
         }
       });
     }

@@ -263,7 +263,7 @@
   }
 
   /* ---------- View 2: Chapter Graphical Learn ---------- */
-  function renderChapter(chapterId, topicId) {
+  function renderChapter(chapterId, topicId, sectionTab) {
     setNavActive('home');
     var ch = findChapter(chapterId) || chapters[0];
     if (!ch) return renderHome();
@@ -290,28 +290,124 @@
     var prevTopic = idx > 0 ? topics[idx - 1] : null;
     var nextTopic = idx < topics.length - 1 ? topics[idx + 1] : null;
 
-    var isPilot = window.LessonFlow && window.LessonFlow.isPilot(ch.id, topic.id);
-    if (isPilot) {
-      var pilotTabsHtml = topics.map(function (t, i) {
-        return '<a href="#/chapter/' + ch.id + '/' + t.id + '" class="topic-tab ' + (i === idx ? 'active' : '') + '">' +
-          esc(t.shortTitle || t.title) + '</a>';
-      }).join('');
+    /* ----- CH1: Clean 2-Zone Layout (知識區 ｜ 測驗區: 多對一 + 挖空 + 翻卡) ----- */
+    if (ch.id === 'ch01') {
+      var activeZone = sectionTab === 'quiz' ? 'quiz' : 'knowledge';
+      var topicSorts = (ch.sorts || []).filter(function (s) { return s.topicId === topic.id; })
+        .map(function (s) { return Object.assign({ chapterId: ch.id }, s); });
 
-      appEl.innerHTML =
-        '<div class="lf-page">' +
-        '<nav class="topic-tabs lf-tabs" aria-label="小主題分頁">' + pilotTabsHtml + '</nav>' +
-        '<div id="lf-mount"></div>' +
+      var zoneTabsHtml =
+        '<div class="kz-tabs" role="tablist" aria-label="知識區與測驗區">' +
+        '<a href="#/chapter/' + ch.id + '/' + topic.id + '" role="tab" aria-selected="' + (activeZone === 'knowledge' ? 'true' : 'false') + '" class="kz-tab ' + (activeZone === 'knowledge' ? 'active' : '') + '">知識區</a>' +
+        '<a href="#/chapter/' + ch.id + '/' + topic.id + '/quiz" role="tab" aria-selected="' + (activeZone === 'quiz' ? 'true' : 'false') + '" class="kz-tab ' + (activeZone === 'quiz' ? 'active' : '') + '">測驗區</a>' +
         '</div>';
 
-      var tabsEl = appEl.querySelector('.lf-tabs');
-      var activeTabEl = tabsEl && tabsEl.querySelector('.topic-tab.active');
-      if (tabsEl && activeTabEl) {
-        tabsEl.scrollLeft = Math.max(0, activeTabEl.offsetLeft - (tabsEl.clientWidth - activeTabEl.clientWidth) / 2);
+      var zoneBodyHtml = '';
+      if (activeZone === 'knowledge') {
+        var ch1Mnemonic = topic.mnemonic
+          ? '<div class="mnemonic-strip"><span class="mnemonic-label">重點</span><span class="mnemonic-text">' + esc(topic.mnemonic) + '</span></div>'
+          : '';
+        var ch1Myths = (topic.misconceptions || []).length
+          ? '<details class="kz-fold"><summary>常見誤區（' + topic.misconceptions.length + '）</summary>' +
+            '<div class="kz-fold-body"><div class="lesson-myth-grid">' + topic.misconceptions.map(function (m) {
+              return '<div class="lesson-myth-card">' +
+                '<div class="lesson-myth-wrong">✕ ' + esc(m.wrong) + '</div>' +
+                '<div class="lesson-myth-right">✓ ' + esc(m.right) + '</div>' +
+                '</div>';
+            }).join('') + '</div></div></details>'
+          : '';
+        zoneBodyHtml = ch1Mnemonic + '<div id="visual-mount"></div>' + ch1Myths;
+      } else {
+        var sortSelectHtml = topicSorts.length > 1
+          ? '<div class="kz-sort-pills">' + topicSorts.map(function (s, si) {
+              return '<button type="button" class="dt-toggle-btn ' + (si === 0 ? 'active' : '') + '" data-sort-idx="' + si + '">' + esc(s.title) + '</button>';
+            }).join('') + '</div>'
+          : '';
+
+        var m2oBlock = topicSorts.length
+          ? '<section class="kz-section"><div class="kz-sec-head"><h3>多對一連線</h3></div>' +
+            sortSelectHtml + '<div id="m2o-mount"></div></section>'
+          : '';
+
+        var clozeBlock = '<section class="kz-section"><div class="kz-sec-head"><h3>知識挖空（隨機排序）</h3></div><div id="cloze-mount"></div></section>';
+
+        var recapBlock = (topic.recap || []).length
+          ? '<section class="kz-section"><div class="kz-sec-head"><h3>翻卡複習</h3></div><div id="recap-mount"></div></section>'
+          : '';
+
+        zoneBodyHtml = m2oBlock + clozeBlock + recapBlock;
       }
 
-      window.LessonFlow.render(document.getElementById('lf-mount'), {
-        chapter: ch, topic: topic, units: chUnits, prevTopic: prevTopic, nextTopic: nextTopic
-      });
+      appEl.innerHTML =
+        '<div style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
+        '<div class="page-header kz-page-head">' +
+        '<div>' +
+        '<div class="breadcrumb"><a href="#/">章節地圖</a><span>/</span><span>' + esc(ch.shortTitle) + '・' + esc(ch.title) + '</span></div>' +
+        '<h1 class="kz-topic-h1">' + esc(topic.title) + '</h1>' +
+        (topic.subtitle ? '<p class="kz-topic-sub">' + esc(topic.subtitle) + '</p>' : '') +
+        '</div>' +
+        '</div>' +
+        '<nav class="topic-tabs kz-topic-tabs" aria-label="章節小主題分頁">' + tabsHtml + '</nav>' +
+        '<section class="visual-stage kz-stage">' +
+        zoneTabsHtml +
+        zoneBodyHtml +
+        '<div class="visual-footer">' +
+        '<div class="visual-nav-group">' +
+        (prevTopic ? '<a href="#/chapter/' + ch.id + '/' + prevTopic.id + (activeZone === 'quiz' ? '/quiz' : '') + '" class="btn btn-sm">← 上一節</a>' : '') +
+        (nextTopic ? '<a href="#/chapter/' + ch.id + '/' + nextTopic.id + (activeZone === 'quiz' ? '/quiz' : '') + '" class="btn btn-sm">下一節 →</a>' : '') +
+        '</div>' +
+        (activeZone === 'knowledge'
+          ? '<a href="#/chapter/' + ch.id + '/' + topic.id + '/quiz" class="btn btn-primary btn-sm">去測驗區 →</a>'
+          : '<a href="#/chapter/' + ch.id + '/' + topic.id + '" class="btn btn-sm">回知識區</a>') +
+        '</div>' +
+        '</section>' +
+        '</div>';
+
+      var ch1TabsEl = appEl.querySelector('.kz-topic-tabs');
+      var ch1ActiveTab = ch1TabsEl && ch1TabsEl.querySelector('.topic-tab.active');
+      if (ch1TabsEl && ch1ActiveTab) {
+        ch1TabsEl.scrollLeft = Math.max(0, ch1ActiveTab.offsetLeft - (ch1TabsEl.clientWidth - ch1ActiveTab.clientWidth) / 2);
+      }
+
+      if (activeZone === 'knowledge') {
+        window.renderVisualDiagram(document.getElementById('visual-mount'), topic.diagram);
+      } else {
+        if (topicSorts.length) {
+          var m2oMount = document.getElementById('m2o-mount');
+          var curSortIdx = 0;
+          var mountM2O = function (si) {
+            if (activeInstance && typeof activeInstance.destroy === 'function') {
+              activeInstance.destroy();
+            }
+            curSortIdx = si;
+            var chg = topicSorts[si];
+            var uKey = chg.unit || (ch.id + ':' + topic.id);
+            activeInstance = window.createManyToOneLinker(m2oMount, {
+              challenge: chg,
+              onRoundComplete: function () { window.Store.recordUnitRound(uKey, [chg.id], 'sort'); },
+              onNewRound: function () { mountM2O(curSortIdx); },
+              onNextTopic: nextTopic ? function () { location.hash = '#/chapter/' + ch.id + '/' + nextTopic.id + '/quiz'; } : null,
+              onJumpTopic: function (cId, tId) { location.hash = '#/chapter/' + cId + '/' + tId; }
+            });
+          };
+          mountM2O(0);
+          appEl.querySelectorAll('[data-sort-idx]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              appEl.querySelectorAll('[data-sort-idx]').forEach(function (b) { b.classList.remove('active'); });
+              btn.classList.add('active');
+              mountM2O(Number(btn.getAttribute('data-sort-idx')));
+            });
+          });
+        }
+        if (window.createClozeQuiz) {
+          window.createClozeQuiz(document.getElementById('cloze-mount'), {
+            diagram: topic.diagram
+          });
+        }
+        if ((topic.recap || []).length && window.renderRecapDeck) {
+          window.renderRecapDeck(document.getElementById('recap-mount'), topic.recap);
+        }
+      }
       return;
     }
 
@@ -491,20 +587,27 @@
         var isDone = cov.covered >= cov.total && cov.total > 0;
 
         var modeBtns = [];
-        if (u.pairs.length >= 2) {
-          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/ab" class="unit-mode-btn primary">A→B</a>');
-          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/ba" class="unit-mode-btn">B→A</a>');
-        }
-        if (u.chains.length >= 2) {
-          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/abc" class="unit-mode-btn">三欄</a>');
-        }
-        if (u.sorts.length >= 1) {
-          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/m2o" class="unit-mode-btn">多對一</a>');
-          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/sort" class="unit-mode-btn">分類</a>');
-        }
-        if (u.pairs.length >= 2) {
-          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/memory" class="unit-mode-btn">翻牌</a>');
-          modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/flash" class="unit-mode-btn">快選</a>');
+        if (ch.id === 'ch01') {
+          if (u.sorts.length >= 1) {
+            modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/m2o" class="unit-mode-btn primary">多對一</a>');
+          }
+          modeBtns.push('<a href="#/chapter/' + ch.id + '/' + u.topicId + '/quiz" class="unit-mode-btn">挖空／翻卡</a>');
+        } else {
+          if (u.pairs.length >= 2) {
+            modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/ab" class="unit-mode-btn primary">A→B</a>');
+            modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/ba" class="unit-mode-btn">B→A</a>');
+          }
+          if (u.chains.length >= 2) {
+            modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/abc" class="unit-mode-btn">三欄</a>');
+          }
+          if (u.sorts.length >= 1) {
+            modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/m2o" class="unit-mode-btn">多對一</a>');
+            modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/sort" class="unit-mode-btn">分類</a>');
+          }
+          if (u.pairs.length >= 2) {
+            modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/memory" class="unit-mode-btn">翻牌</a>');
+            modeBtns.push('<a href="#/quiz/play/' + esc(u.key) + '/flash" class="unit-mode-btn">快選</a>');
+          }
         }
 
         return '<article class="unit-card" style="--ch-color:' + ch.color + ';--ch-soft:' + ch.softColor + ';">' +
@@ -808,7 +911,7 @@
     if (parts.length === 0) renderHome();
     else if (parts[0] === 'missions') renderMissionsHub();
     else if (parts[0] === 'mission' && parts[1]) renderMissionArena(parts[1]);
-    else if (parts[0] === 'chapter' && parts[1]) renderChapter(parts[1], parts[2] || null);
+    else if (parts[0] === 'chapter' && parts[1]) renderChapter(parts[1], parts[2] || null, parts[3] || null);
     else if (parts[0] === 'quiz' && parts[1] === 'play') renderQuizPlay(null, null, null, parts[2] || null, parts[3] || null);
     else if (parts[0] === 'quiz' && parts[1]) renderQuizLobby(parts[1]);
     else if (parts[0] === 'quiz') renderQuizLobby('all');
