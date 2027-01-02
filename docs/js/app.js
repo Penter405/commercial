@@ -322,6 +322,32 @@
     var prevTopic = idx > 0 ? topics[idx - 1] : null;
     var nextTopic = idx < topics.length - 1 ? topics[idx + 1] : null;
 
+    var isPilot = window.LessonFlow && window.LessonFlow.isPilot(ch.id, topic.id);
+    if (isPilot) {
+      document.body.classList.add('is-lf-pilot');
+      var pilotTabsHtml = topics.map(function (t, i) {
+        return '<a href="#/chapter/' + ch.id + '/' + t.id + '" class="topic-tab ' + (i === idx ? 'active' : '') + '">' +
+          esc(t.shortTitle || t.title) + '</a>';
+      }).join('');
+
+      appEl.innerHTML =
+        '<div class="lf-page">' +
+        '<nav class="topic-tabs lf-tabs" aria-label="小主題分頁">' + pilotTabsHtml + '</nav>' +
+        '<div id="lf-mount"></div>' +
+        '</div>';
+
+      var tabsEl = appEl.querySelector('.lf-tabs');
+      var activeTabEl = tabsEl && tabsEl.querySelector('.topic-tab.active');
+      if (tabsEl && activeTabEl) {
+        tabsEl.scrollLeft = Math.max(0, activeTabEl.offsetLeft - (tabsEl.clientWidth - activeTabEl.clientWidth) / 2);
+      }
+
+      window.LessonFlow.render(document.getElementById('lf-mount'), {
+        chapter: ch, topic: topic, units: chUnits, prevTopic: prevTopic, nextTopic: nextTopic
+      });
+      return;
+    }
+
     var unitQuizRows = chUnits.map(function (u) {
       var btns = [];
       if (u.pairs.length >= 2) {
@@ -792,6 +818,7 @@
   /* ---------- Router ---------- */
   function route() {
     cleanup();
+    document.body.classList.remove('is-lf-pilot');
     var hash = (location.hash || '#/').replace(/^#/, '');
     var parts = hash.split('/').filter(Boolean);
     if (parts.length === 0) renderHome();
