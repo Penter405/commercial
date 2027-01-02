@@ -4359,6 +4359,8 @@ body {
 
 /* Mobile 2-row topbar & scroll tabs */
 @media (max-width: 680px) {
+  .topbar { transition: transform 0.22s ease; will-change: transform; }
+  .topbar.is-hidden { transform: translateY(-100%); pointer-events: none; }
   .topbar-inner { height: auto; min-height: 52px; padding: 6px 10px 0; flex-wrap: wrap; row-gap: 2px; column-gap: 6px; }
   .brand { order: 1; flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 14px; }
   .brand-mark { display: none; }

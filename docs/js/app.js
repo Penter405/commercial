@@ -7,10 +7,12 @@
 (function () {
   var appEl = document.getElementById('app');
   var mistakeBadge = document.getElementById('mistake-badge');
+  var topbarEl = document.querySelector('.topbar');
   var settingsToggle = document.getElementById('settings-toggle');
   var settingsMenu = document.getElementById('settings-menu');
   var deviceToggle = document.getElementById('device-mode-toggle');
   var activeInstance = null;
+  var lastScrollY = 0;
 
   var chapters = window.COMMERCIAL_CHAPTERS || [];
 
@@ -799,6 +801,8 @@
   function route() {
     cleanup();
     closeSettings();
+    if (topbarEl) topbarEl.classList.remove('is-hidden');
+    lastScrollY = 0;
     var hash = (location.hash || '#/').replace(/^#/, '');
     var parts = hash.split('/').filter(Boolean);
     if (parts.length === 0) renderHome();
@@ -839,6 +843,29 @@
       window.Store.toggleDeviceMode();
       updateDeviceButton();
       route();
+    });
+  }
+  if (topbarEl) {
+    var scrollTick = false;
+    window.addEventListener('scroll', function () {
+      if (scrollTick) return;
+      scrollTick = true;
+      window.requestAnimationFrame(function () {
+        scrollTick = false;
+        var y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        var menuOpen = settingsMenu && !settingsMenu.hidden;
+        if (window.innerWidth > 680 || menuOpen || y <= 40) {
+          topbarEl.classList.remove('is-hidden');
+        } else {
+          var delta = y - lastScrollY;
+          if (delta > 8 && y > 80) topbarEl.classList.add('is-hidden');
+          else if (delta < -6) topbarEl.classList.remove('is-hidden');
+        }
+        lastScrollY = y;
+      });
+    }, { passive: true });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 680) topbarEl.classList.remove('is-hidden');
     });
   }
   window.Store.subscribe(updateMistakeBadge);
